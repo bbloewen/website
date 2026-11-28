@@ -257,6 +257,19 @@
     },
     {
       "datum": "28.11.2026",
+      "kategorie": "Spielbericht",
+      "tint": "tint-blue",
+      "icon": "trophy",
+      "titel": "76:64 in Speyer: Basketball Löwen Erfurt holen Auswärtssieg bei den Ahorn Camp Baskets",
+      "kurztext": "Die Basketball Löwen Erfurt gewinnen in Speyer 76:64 bei den Ahorn Camp Baskets. Tim glänzt mit 14 Punkten und 9 Rebounds. Dritter Saisonsieg.",
+      "url": "/news/artikel/2026-11-28_profis_76-64-in-speyer-basketball-loewen-erfurt-holen-auswaertssieg.html",
+      "bild": "/assets/img/news/305-151735-20261128220407.webp",
+      "topNews": false,
+      "team": "profis",
+      "thumb": "/assets/img/thumbs/news/305-151735-20261128220407.webp"
+    },
+    {
+      "datum": "28.11.2026",
       "kategorie": "Vorbericht",
       "tint": "tint-orange",
       "icon": "calendar",
