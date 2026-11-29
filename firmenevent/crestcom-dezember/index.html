@@ -795,11 +795,11 @@ window.goatcounter = { path: function (p) {
       kacheln.forEach(function (k) {
         var g = standVon(k.getAttribute('data-spiel'));
         var r = k.querySelector('input');
-        var zu = k.classList.contains('fe-zu') || (g && (!g.offen || g.voll || (g.restStandard < MA_MIN && g.restVip < VIP_N)));
+        // Ausgebuchte Spiele gibt es nicht (Marko 29.11.2026), geschlossen wird nur nach dem Anmeldeschluss
+        var zu = k.classList.contains('fe-zu') || (g && !g.offen);
         r.disabled = !!zu;
         k.classList.toggle('fe-voll', !!zu);
-        k.querySelector('.fe-spiel-rest').textContent = zu ? ((k.classList.contains('fe-zu') || (g && !g.offen)) ? 'Anmeldung geschlossen' : 'ausgebucht')
-          : (g && g.restStandard <= 30 ? 'noch ' + g.restStandard + ' Plätze' : '');
+        k.querySelector('.fe-spiel-rest').textContent = zu ? 'Anmeldung geschlossen' : '';
         if (!zu) offen++;
       });
       if (!offen) { zustand('cc-state-zu'); return; }
