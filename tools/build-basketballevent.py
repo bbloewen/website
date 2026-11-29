@@ -268,7 +268,7 @@ def ortpanel(aktion):
     return f"""      <div class="cc-match" aria-label="Ort und Ablauf">
         <div class="cc-match-row">
           <i data-lucide="calendar" class="icon-24"></i>
-          <div class="cc-match-text" id="fe-panel-wann"><strong>{len(aktion["_spiele"])} Heimspiele zur Auswahl</strong><span>{erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}, Einlass eine Stunde vor dem Anpfiff</span></div>
+          <div class="cc-match-text fe-laedt" id="fe-panel-wann"><strong>{len(aktion["_spiele"])} Heimspiele zur Auswahl</strong><span>{erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}, Einlass eine Stunde vor dem Anpfiff</span></div>
           <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
         </div>
         <div class="cc-match-row">
@@ -327,7 +327,7 @@ def formular(aktion, zeit):
         <form id="cc-form" novalidate>
           <div class="cc-form-head">
             <h2 class="t-h4">Jetzt anmelden</h2>
-            <p>{"Anmeldung jeweils bis zwei Tage vor dem Spiel" if mehrere else "Anmeldeschluss: " + zeit['schluss_lang']}</p>
+            <p>{je_freigabe("Anmeldung jeweils bis zwei Tage vor dem Spiel", "Anmeldeschluss: " + wert("schluss")) if mehrere else "Anmeldeschluss: " + zeit['schluss_lang']}</p>
           </div>{spielwahl}
           <input type="text" name="website" id="cc-website" class="cc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="umfrage" id="cc-umfrage" value="" />
@@ -472,6 +472,17 @@ def erwartung(aktion):
   </section>"""
 
 
+def je_freigabe(mehr, eins):
+    """Text je nach Zahl der in 305 angekreuzten Spiele (Migration 618, Marko 29.11.2026: mehrere Spiele nur zeigen,
+    wenn sie wirklich auswählbar sind). Bis zur Antwort des Servers ist beides verborgen; in `eins` füllt das Skript
+    <span data-fe-wert="schluss|einlass|zeit|lang"></span> aus dem angekreuzten Spiel."""
+    return f'<span data-fe-mehrere hidden>{mehr}</span><span data-fe-eins hidden>{eins}</span>'
+
+
+def wert(name):
+    return f'<span data-fe-wert="{name}"></span>'
+
+
 def faq(aktion, zeit):
     gast = bool(aktion.get("einladender"))
     mehrere = len(aktion["_spiele"]) > 1
@@ -487,14 +498,14 @@ def faq(aktion, zeit):
         ("Wie viele Tickets können wir anfordern?",
          f"Zwei VIP-Tickets für die Geschäftsführung und eine Begleitung, dazu {aktion['maMin']} bis "
          f"{aktion['maMax']} Tickets für Mitarbeitende in Block {aktion['block']} ({aktion['kategorie']}). "  +
-         (f"Die Plätze sind je Spiel begrenzt." if mehrere else f"Insgesamt gibt es für die Aktion {aktion['kontingent']} Tickets.")),
+         (je_freigabe("Die Plätze sind je Spiel begrenzt.", "Die Plätze sind begrenzt.") if mehrere else f"Insgesamt gibt es für die Aktion {aktion['kontingent']} Tickets.")),
         ("Wie bekommen wir die Tickets?",
          ("Wenige Minuten nach der Anmeldung kommen die Tickets per E-Mail an Ihren Ansprechpartner. "
           "Er kann sie an die Mitarbeitenden weitergeben. Am Spieltag schicken wir sie zur Sicherheit noch einmal.") if gast else
          (f"Wir stimmen Ihre Anmeldung mit {kurz} ab und senden die Tickets per E-Mail an Ihren "
           f"Ansprechpartner. Er kann sie an die Mitarbeitenden weitergeben.")),
         ("Wann sollten wir in der Halle sein?",
-         ("Die Riethsporthalle öffnet eine Stunde vor dem Anpfiff. " if mehrere else f"Die Riethsporthalle öffnet um {zeit['einlass']} Uhr, der Anpfiff ist um {zeit['zeit']} Uhr. ") +
+         (je_freigabe("Die Riethsporthalle öffnet eine Stunde vor dem Anpfiff. ", "Die Riethsporthalle öffnet um " + wert("einlass") + " Uhr, der Anpfiff ist um " + wert("zeit") + " Uhr. ") if mehrere else f"Die Riethsporthalle öffnet um {zeit['einlass']} Uhr, der Anpfiff ist um {zeit['zeit']} Uhr. ") +
          f"Wer rechtzeitig kommt, kann vor dem Spiel an der Regelkunde teilnehmen und sich in Ruhe "
          f"umsehen. Nach dem Spiel gibt es das Meet &amp; Greet mit den Profispielern."),
         ("Gibt es ein Meet &amp; Greet mit den Profispielern?",
@@ -507,7 +518,7 @@ def faq(aktion, zeit):
          f"Die Riethsporthalle liegt in der {HALLE_ADRESSE}. "
          f'<a href="{HALLE_MAPS}" target="_blank" rel="noopener">Route in Google Maps öffnen</a>.'),
         ("Bis wann müssen wir uns anmelden?",
-         ("Jeweils bis zwei Tage vor dem Spiel, 14 Uhr. " if mehrere else f"Anmeldeschluss ist {zeit['schluss_lang']}. ") + "Das Kontingent wird in der Reihenfolge der "
+         (je_freigabe("Jeweils bis zwei Tage vor dem Spiel, 14 Uhr. ", "Anmeldeschluss ist " + wert("schluss") + ". ") if mehrere else f"Anmeldeschluss ist {zeit['schluss_lang']}. ") + "Das Kontingent wird in der Reihenfolge der "
          f"Anmeldungen vergeben, eine frühe Anmeldung lohnt sich also."),
     ]
     zeilen = "\n".join(
@@ -671,8 +682,13 @@ def skript_einladung(aktion, spiel, zeit):
     var eins = sichtbar.length === 1;
     feldSpiele.classList.toggle('fe-eins', eins);
     feldSpiele.querySelector('legend').textContent = eins ? 'Ihr Spiel' : 'Ihr Wunschspiel *';
+    if (!frei) return;   // ohne Antwort des Servers bleibt alles verborgen, bis zeigeSpiele() aufräumt
     Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) {{ x.hidden = eins; }});
     Array.prototype.forEach.call(document.querySelectorAll('[data-fe-eins]'), function (x) {{ x.hidden = !eins; }});
+    if (eins) {{
+      var w = {{ schluss: sichtbar[0].getAttribute('data-schluss-text'), einlass: sichtbar[0].getAttribute('data-einlass'), zeit: sichtbar[0].getAttribute('data-zeit'), lang: sichtbar[0].getAttribute('data-lang') }};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fe-wert]'), function (x) {{ x.textContent = w[x.getAttribute('data-fe-wert')] || ''; }});
+    }}
     var wann = document.getElementById('fe-panel-wann');
     if (wann && sichtbar.length) {{
       var e0 = sichtbar[0], e1 = sichtbar[sichtbar.length - 1];
@@ -727,8 +743,14 @@ def skript_einladung(aktion, spiel, zeit):
   }}
   kacheln.forEach(function (k) {{ k.querySelector('input').addEventListener('change', wendeStandAn); }});
   wendeStandAn();
-  function zeigeSpiele() {{ if (feldSpiele) feldSpiele.classList.remove('fe-laedt'); }}
-  setTimeout(zeigeSpiele, 4000);
+  function zeigeSpiele() {{
+    if (!feldSpiele) return;
+    feldSpiele.classList.remove('fe-laedt');
+    var wann = document.getElementById('fe-panel-wann'); if (wann) wann.classList.remove('fe-laedt');
+    // Server nicht erreichbar: die Texte für mehrere Spiele zeigen (der Server prüft beim Absenden ohnehin)
+    if (!(stand && Array.isArray(stand.freigegeben))) Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) {{ x.hidden = false; }});
+  }}
+  setTimeout(zeigeSpiele, 6000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
     if (!s || s.ok !== true) {{ zeigeSpiele(); return; }}
     stand = s;
@@ -854,7 +876,8 @@ def skript_einladung(aktion, spiel, zeit):
 
   function zeigeUmfrage(u) {{
     var link = SEITE + '?u=' + u.id;
-    var text = '{quote(teiltext)}' + link;
+    var gew = document.querySelector('.fe-spiele.fe-eins .fe-spiel:not([hidden])');
+    var text = '{quote(teiltext)}'.replace('Heimspiel nach Wahl', gew ? gew.getAttribute('data-lang') : 'Heimspiel nach Wahl') + link;
     document.getElementById('cc-poll-link').value = link;
     document.getElementById('cc-poll-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     document.getElementById('cc-poll-mail').href = 'mailto:?subject=' + encodeURIComponent('{quote(betreff)}') + '&body=' + encodeURIComponent(text);
@@ -1029,7 +1052,7 @@ def baue_einladung(aktion, spiel, zeit):
         absaetze = ([e["anrede"]] if e.get("anrede") else []) + list(e["brief"])
         brief = "\n".join(f'          <p>{absatz}</p>' for absatz in absaetze)
         if e.get("wahl"):   # Satz zur Spielwahl: „mehrere“ bei Auswahl, „eins“ bei einem freigegebenen Spiel (Migration 618, Marko 29.11.2026)
-            brief += (f'\n          <p data-fe-mehrere>{e["wahl"]["mehrere"]}</p>'
+            brief += (f'\n          <p data-fe-mehrere hidden>{e["wahl"]["mehrere"]}</p>'
                       f'\n          <p data-fe-eins hidden>{e["wahl"]["eins"]}</p>')
         intro = f"""        {person_pille(p)}
         <h1>{e["titel"]}</h1>
@@ -1038,7 +1061,7 @@ def baue_einladung(aktion, spiel, zeit):
           <p class="fe-gruss">{html.escape(e.get("gruss", p["name"]))}<span>{html.escape(p.get("rolle", ""))}</span></p>
         </div>"""
         description = (f"Einladung von {p['name']}, Basketball Löwen Erfurt: Ihr Team live beim Heimspiel. "
-                       f"VIP-Tickets und Plätze für Mitarbeitende, Spiel nach Wahl.")[:158]
+                       f"VIP-Tickets und Plätze für Mitarbeitende.")[:158]
     else:
         intro = f"""        {sponsor_pille(s)}
         <h1><span class="kw">Firmenevent in Erfurt:<span class="swoosh" aria-hidden="true"></span></span> Ihr Team live beim Basketball.</h1>
@@ -1128,7 +1151,7 @@ def baue_einladung(aktion, spiel, zeit):
 def baue_umfrage(aktion, spiel, zeit):
     s = aktion["sponsor"]
     if len(aktion["_spiele"]) > 1:
-        fakten = (f"            <span>Heimspiel nach Wahl, {aktion['_spiele'][0]['zeit']['datum'][:6]} bis {aktion['_spiele'][-1]['zeit']['datum']}</span>\n"
+        fakten = (f"            <span>Heimspiel der Basketball Löwen Erfurt</span>\n"
                   f"            <span>{HALLE}, {HALLE_ADRESSE}</span>")
     else:
         fakten = (f"            <span>{zeit['wochentag']}, {zeit['datum']} · {zeit['zeit']} Uhr</span>\n"
@@ -1354,7 +1377,7 @@ def spiel_kacheln(aktion):
         g, z, cfg = sp["heim"], sp["zeit"], sp["cfg"]
         zeilen.append(
             f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}" '
-            f'data-lang="{html.escape(z["wochentag"] + ", " + z["datum"] + ", " + z["zeit"] + " Uhr")}" data-gegner="{html.escape(g["gegner"])}" data-einlass="{z["einlass"]}">\n'
+            f'data-lang="{html.escape(z["wochentag"] + ", " + z["datum"] + ", " + z["zeit"] + " Uhr")}" data-gegner="{html.escape(g["gegner"])}" data-einlass="{z["einlass"]}" data-zeit="{z["zeit"]}" data-schluss-text="{html.escape(z["schluss_lang"])}">\n'
             f'              <input type="radio" name="spiel" value="{g["slug"]}"{" checked" if i == 0 else ""} />\n'
             f'              <span class="fe-spiel-datum">{z["kurz"]}</span>\n'
             f'              <span class="fe-spiel-gegner">gegen {html.escape(g["gegner"])}</span>\n'

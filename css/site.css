@@ -3250,6 +3250,7 @@ a.training-group-header:hover { color: var(--color-brand-orange); }
 /* Freigabe aus 305 (Migration 618): nicht angekreuzte Spiele ausblenden, bei einem Spiel keine Auswahl */
 .fe-spiel[hidden] { display: none; }
 .fe-spiele.fe-laedt .fe-spiel { visibility: hidden; }
+.cc-match-text.fe-laedt { visibility: hidden; }
 .fe-spiele.fe-eins .fe-spiel { grid-template-columns: 1fr auto; grid-template-areas: "datum rest" "gegner rest"; cursor: default; }
 .fe-spiele.fe-eins .fe-spiel input { position: absolute; opacity: 0; pointer-events: none; }
 .cc-form-card select { width: 100%; padding: 11px 12px; }
