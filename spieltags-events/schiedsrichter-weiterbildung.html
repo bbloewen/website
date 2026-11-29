@@ -559,6 +559,7 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
 (function () {
   // Anmeldung zur Schiedsrichter-Weiterbildung (Spieltags-Event am 08.11.2026).
@@ -633,6 +634,8 @@
       if (antwort.ok) {
         document.getElementById('sr-danke-mail').textContent = payload.email;
         zustand('sr-state-danke');
+        // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+        if (window.LoewenNewsletter) LoewenNewsletter.anbieten(document.getElementById('sr-state-danke'), { vorname: payload.vorname, email: payload.email, quelle: 'spieltagsevent-schiedsrichter' });
         if (window.goatcounter && window.goatcounter.count) {
           window.goatcounter.count({ path: 'spieltagsevent-anmeldung-' + EVENT, title: 'Spieltags-Event Anmeldung', event: true });
         }
