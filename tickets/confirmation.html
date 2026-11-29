@@ -509,7 +509,7 @@
       var nlKey = 'bl_nl_' + (order.orderNumber || ''), nlBox = document.getElementById('confirmation-newsletter'), gezeigt = false;
       try { gezeigt = !!sessionStorage.getItem(nlKey); } catch (eNl) {}
       if (!window.LoewenNewsletter || !nlBox || gezeigt || !buyer.email) return;
-      LoewenNewsletter.anbieten(nlBox, { vorname: buyer.vorname || '', email: buyer.email, sie: false, quelle: 'ticketkauf', schliessen: function () { nlBox.hidden = true; try { sessionStorage.setItem(nlKey, '1'); } catch (eNl2) {} } });
+      LoewenNewsletter.anbieten(nlBox, { vorname: buyer.vorname || '', email: buyer.email, sie: false, quelle: 'ticketkauf', angemeldet: function () { try { sessionStorage.setItem(nlKey, '1'); } catch (eNl2) {} } });
     })();
     document.querySelector('#confirmation-order-number').previousElementSibling.textContent = (isDauerkarte || isClub100) ? 'Referenz' : 'Bestellnummer';
     document.getElementById('confirmation-total').textContent = formatMoney(cart.total);

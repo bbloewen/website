@@ -1,11 +1,11 @@
-/* Newsletter-Box für Bestätigungs- und Danke-Ansichten (Marko 29.11.2026)
-   „Newsletter kommt immer auf die Bestätigungsseite, und dort ist alles vorausgefüllt und mit einem Haken versehen,
-    und dann gibt es Abonnieren und Seite schließen.“ Die Anmeldung führt nicht von der Seite weg.
-   Gebrauch: LoewenNewsletter.anbieten(behaelter, { vorname, email, sie: false, schliessen: function () {} })
-   - zeigt im Behälter Haken (gesetzt, abwählbar), Vorname und E-Mail (vorausgefüllt, änderbar) und den Knopf
-     „Abonnieren und schließen“ (ohne Haken: „Schließen“)
+/* Löwen-Post (Newsletter) auf Bestätigungs- und Danke-Ansichten (Marko 29.11.2026)
+   „Newsletter kommt immer auf die Bestätigungsseite, und dort ist alles vorausgefüllt und mit einem Haken versehen.“
+   „Der Name sollte noch erwähnt sein … Löwen-Post“; auf der Danke-Seite kein Auf- und Zuklappen: die Box steht fest da.
+   Gebrauch: LoewenNewsletter.anbieten(behaelter, { vorname, email, sie: false, quelle: '…' })
+   - Haken „Löwen-Post abonnieren“ (gesetzt, abwählbar), Vorname und E-Mail (vorausgefüllt, änderbar), Knopf „Löwen-Post abonnieren“
+     (ohne Haken ausgegraut)
    - schickt dieselbe Anmeldung wie news/newsletter/ (Webhook newsletter-anmeldung, Double-Opt-in mit Bestätigungsmail)
-   - danach kurz die Bestätigung, dann schließt sich die Box (schliessen() oder der Behälter wird ausgeblendet). */
+   - danach steht an derselben Stelle die Bitte, die E-Mail zu bestätigen; man bleibt auf der Seite. */
 (function () {
   'use strict';
   var URL_ANMELDUNG = 'https://ticketing.basketball-loewen.com/webhook/newsletter-anmeldung';
@@ -30,7 +30,7 @@
     var sie = !!opt.sie, id = 'nlb' + zaehler;
     var box = el('div', 'nlb'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Newsletter abonnieren');
     var hk = el('label', 'nlb-haken'), cb = el('input'); cb.type = 'checkbox'; cb.checked = true; cb.id = id + '-haken';
-    hk.appendChild(cb); hk.appendChild(el('span', '', 'Newsletter der Basketball Löwen abonnieren'));
+    hk.appendChild(cb); hk.appendChild(el('span', '', 'Löwen-Post abonnieren, der Newsletter der Basketball Löwen'));
     var txt = el('p', 'nlb-text', sie ? 'Spieltage, Aktionen und Neuigkeiten aus dem Verein, etwa einmal im Monat. Sie bekommen zuerst eine E-Mail zur Bestätigung und können sich jederzeit abmelden.'
       : 'Spieltage, Aktionen und Neuigkeiten aus dem Verein, etwa einmal im Monat. Du bekommst zuerst eine E-Mail zur Bestätigung und kannst dich jederzeit abmelden.');
     var felder = el('div', 'nlb-felder');
@@ -40,14 +40,11 @@
     var knopf = el('button', 'nlb-knopf'); knopf.type = 'button';
     var fehler = el('div', 'nlb-fehler'); fehler.setAttribute('role', 'alert'); fehler.hidden = true;
     box.appendChild(hk); box.appendChild(txt); box.appendChild(felder); box.appendChild(knopf); box.appendChild(fehler);
-    function knopfText() { knopf.textContent = cb.checked ? 'Abonnieren und schließen' : 'Schließen'; box.classList.toggle('nlb-aus', !cb.checked); iv.disabled = ie.disabled = !cb.checked; }
+    function knopfText() { knopf.textContent = 'Löwen-Post abonnieren'; knopf.disabled = !cb.checked; box.classList.toggle('nlb-aus', !cb.checked); iv.disabled = ie.disabled = !cb.checked; }
     cb.addEventListener('change', knopfText); knopfText();
-    function zu() {
-      if (typeof opt.schliessen === 'function') opt.schliessen(); else behaelter.hidden = true;
-    }
     knopf.addEventListener('click', function () {
       fehler.hidden = true;
-      if (!cb.checked) { zu(); return; }
+      if (!cb.checked) return;
       var email = ie.value.trim();
       if (!mailOk(email)) { fehler.textContent = sie ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : 'Bitte gib eine gültige E-Mail-Adresse ein.'; fehler.hidden = false; ie.focus(); return; }
       knopf.disabled = true; knopf.textContent = 'Einen Moment …';
@@ -57,8 +54,8 @@
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); })
         .then(function () {
           box.innerHTML = '';
-          box.appendChild(el('p', 'nlb-ok', sie ? 'Danke! Bitte bestätigen Sie noch die E-Mail, die wir Ihnen gerade geschickt haben.' : 'Danke! Bitte bestätige noch die E-Mail, die wir dir gerade geschickt haben.'));
-          setTimeout(zu, 3500);
+          box.appendChild(el('p', 'nlb-ok', sie ? 'Danke für Ihr Interesse an der Löwen-Post! Bitte bestätigen Sie noch die E-Mail, die wir Ihnen gerade geschickt haben.' : 'Danke für dein Interesse an der Löwen-Post! Bitte bestätige noch die E-Mail, die wir dir gerade geschickt haben.'));
+          if (typeof opt.angemeldet === 'function') opt.angemeldet();
         })
         .catch(function () {
           knopf.disabled = false; knopfText();

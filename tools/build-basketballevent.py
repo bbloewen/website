@@ -609,7 +609,7 @@ def skript_einladung(aktion, spiel, zeit):
         // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit der Ansprechperson, Haken gesetzt, abwählbar
         if (window.LoewenNewsletter) {{
           var nlb = document.getElementById('cc-newsletter');
-          LoewenNewsletter.anbieten(nlb, {{ vorname: payload.ap_vorname, email: payload.ap_email, sie: true, quelle: 'firmenevent-' + AKTION, schliessen: function () {{ nlb.hidden = true; }} }});
+          LoewenNewsletter.anbieten(nlb, {{ vorname: payload.ap_vorname, email: payload.ap_email, sie: true, quelle: 'firmenevent-' + AKTION }});
         }}
         if (window.goatcounter && window.goatcounter.count) {{
           window.goatcounter.count({{ path: 'firmenevent-anmeldung-' + AKTION, title: 'Firmenevent Anmeldung', event: true }});
