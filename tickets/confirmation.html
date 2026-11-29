@@ -288,6 +288,7 @@
             <div><span>Gesamtbetrag</span><strong id="confirmation-total"></strong></div>
             <div><span>Zahlungsart</span><strong id="confirmation-method"></strong></div>
           </div>
+          <div id="confirmation-newsletter" style="width:100%"></div>
         </div>
 
         <div class="card hidden" id="confirmation-giftcard-card" style="padding:24px;margin-top:20px;text-align:center;background:var(--bg-subtle)">
@@ -474,6 +475,7 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var raw = sessionStorage.getItem('bl_order');
@@ -502,6 +504,13 @@
     function formatMoney(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
 
     document.getElementById('confirmation-order-number').textContent = order.orderNumber;
+    // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit Vorname und E-Mail aus der Bestellung, Haken gesetzt, abwählbar; je Bestellung nur einmal angeboten
+    (function () {
+      var nlKey = 'bl_nl_' + (order.orderNumber || ''), nlBox = document.getElementById('confirmation-newsletter'), gezeigt = false;
+      try { gezeigt = !!sessionStorage.getItem(nlKey); } catch (eNl) {}
+      if (!window.LoewenNewsletter || !nlBox || gezeigt || !buyer.email) return;
+      LoewenNewsletter.anbieten(nlBox, { vorname: buyer.vorname || '', email: buyer.email, sie: false, quelle: 'ticketkauf', angemeldet: function () { try { sessionStorage.setItem(nlKey, '1'); } catch (eNl2) {} } });
+    })();
     document.querySelector('#confirmation-order-number').previousElementSibling.textContent = (isDauerkarte || isClub100) ? 'Referenz' : 'Bestellnummer';
     document.getElementById('confirmation-total').textContent = formatMoney(cart.total);
     /* Kostenlose Bestellung (Gutschein, 0 EUR): Zahlungsart "Gutschein" statt PayPal (zuvor stand hier faelschlich PayPal). */

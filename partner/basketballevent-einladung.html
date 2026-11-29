@@ -261,7 +261,7 @@ window.goatcounter = { path: function (p) {
       <div class="cc-hero-intro">
         <a class="cc-sponsor cc-sponsor-hoch" style="--cc-logo-hoehe:46px" href="https://www.stb-kuehnst.de/" target="_blank" rel="noopener" aria-label="Heiko Kühnst Steuerberater, Partner der Basketball Löwen Erfurt">
           <span class="cc-sponsor-label">Eingeladen von</span>
-          <img src="/assets/logos/Logo_Steuerkanzlei-Kuehnst.webp" width="1200" height="829" alt="Heiko Kühnst Steuerberater" />
+          <img src="/assets/logos/Logo_Steuerkanzlei-Kuehnst.webp" alt="Heiko Kühnst Steuerberater" />
         </a>
         <h1><span class="kw">Firmenevent in Erfurt:<span class="swoosh" aria-hidden="true"></span></span> Ihr Team live beim Basketball.</h1>
         <p class="lead">Als Mandant von Heiko Kühnst Steuerberater erleben Sie und Ihre Mitarbeitenden das Heimspiel der Basketball Löwen Erfurt: zwei VIP-Tickets für Geschäftsführung und Begleitung, Plätze für bis zu 20 Mitarbeitende, dazu Regelkunde und Meet &amp; Greet mit den Profispielern. Für Ihr Unternehmen kostenlos.</p>
@@ -298,6 +298,7 @@ window.goatcounter = { path: function (p) {
           <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
           <h2 class="t-h4">Vielen Dank, wir haben Ihre Anmeldung erhalten.</h2>
           <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>. Ihre Tickets erhalten Sie in wenigen Minuten in einer separaten E-Mail.</p>
+          <div id="cc-newsletter"></div>
         </div>
 
         <form id="cc-form" novalidate>
@@ -691,6 +692,7 @@ window.goatcounter = { path: function (p) {
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1791838361"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
 (function () {
   var API = 'https://ticketing.basketball-loewen.com/webhook/';
@@ -857,6 +859,11 @@ window.goatcounter = { path: function (p) {
       if (antwort.ok) {
         document.getElementById('cc-danke-mail').textContent = payload.ap_email;
         zustand('cc-state-danke');
+        // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit der Ansprechperson, Haken gesetzt, abwählbar
+        if (window.LoewenNewsletter) {
+          var nlb = document.getElementById('cc-newsletter');
+          LoewenNewsletter.anbieten(nlb, { vorname: payload.ap_vorname, email: payload.ap_email, sie: true, quelle: 'firmenevent-' + AKTION });
+        }
         if (window.goatcounter && window.goatcounter.count) {
           window.goatcounter.count({ path: 'firmenevent-anmeldung-' + AKTION, title: 'Firmenevent Anmeldung', event: true });
         }

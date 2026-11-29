@@ -215,6 +215,7 @@ def formular(aktion, zeit):
           <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
           <h2 class="t-h4">Vielen Dank, wir haben Ihre Anmeldung erhalten.</h2>
           <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>. Ihre Tickets erhalten Sie in wenigen Minuten in einer separaten E-Mail.</p>
+          <div id="cc-newsletter"></div>
         </div>
 
         <form id="cc-form" novalidate>
@@ -605,6 +606,11 @@ def skript_einladung(aktion, spiel, zeit):
       if (antwort.ok) {{
         document.getElementById('cc-danke-mail').textContent = payload.ap_email;
         zustand('cc-state-danke');
+        // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit der Ansprechperson, Haken gesetzt, abwählbar
+        if (window.LoewenNewsletter) {{
+          var nlb = document.getElementById('cc-newsletter');
+          LoewenNewsletter.anbieten(nlb, {{ vorname: payload.ap_vorname, email: payload.ap_email, sie: true, quelle: 'firmenevent-' + AKTION }});
+        }}
         if (window.goatcounter && window.goatcounter.count) {{
           window.goatcounter.count({{ path: 'firmenevent-anmeldung-' + AKTION, title: 'Firmenevent Anmeldung', event: true }});
         }}
@@ -773,6 +779,7 @@ FUSS = """{footer}
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1791838361"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 {inline}
 </body>
 </html>

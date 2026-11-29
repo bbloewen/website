@@ -703,6 +703,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 
 <script>
 (function () {
@@ -1023,11 +1024,17 @@ main#main { background: #fff; color: var(--color-brand-navy); }
   function annahmeDaten() { return { name: wert('pf-an-name'), funktion: wert('pf-an-funktion'), email: wert('pf-an-email'), telefon: wert('pf-an-telefon'),
     rechnung_firma: wert('pf-an-rfirma'), rechnung_zusatz: wert('pf-an-rzusatz'), rechnung_strasse: wert('pf-an-rstrasse'), rechnung_plz: wert('pf-an-rplz'), rechnung_ort: wert('pf-an-rort'), rechnung_email: wert('pf-an-rmail'),
     feedback: wert('pf-an-anmerkung'), bestaetigt: true }; }
-  function statusZeigen(box, a, tm, club) {
+  function statusZeigen(box, a, tm, club, nl) {
     var st = neu('div', 'pf-angebot-status'); st.setAttribute('role', 'status');
     if (a.status === 'angenommen') { st.className = 'pf-angebot-status gut'; st.textContent = T('Danke, du hast das Angebot angenommen. Den Vertrag bekommst du in den nächsten Tagen per E-Mail zur Unterschrift.', 'Vielen Dank, Sie haben das Angebot angenommen. Den Vertrag erhalten Sie in den nächsten Tagen per E-Mail zur Unterschrift.') + (club ? ' Willkommen im Löwen-Club der 100!' : ' Willkommen bei den Löwen!'); }
     else { st.className = 'pf-angebot-status neutral'; st.textContent = T('Danke für deine Rückmeldung. ' + (tm.mit || 'André') + ' meldet sich noch einmal kurz bei dir.', 'Vielen Dank für Ihre Rückmeldung. ' + (tm.mit || 'André') + ' meldet sich noch einmal kurz bei Ihnen.'); }
     box.insertBefore(st, box.firstChild); st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Newsletter (Marko 29.11.2026): nur direkt nach der Annahme, auf der Bestätigung, vorausgefüllt mit der Adresse, an die das Angebot ging; Haken gesetzt, abwählbar
+    if (nl && a.status === 'angenommen' && window.LoewenNewsletter) {
+      var nv = (D && D.newsletter) || {}, vb0 = (D && D.vorbelegung) || {}, nb = neu('div', 'pf-newsletter');
+      st.parentNode.insertBefore(nb, st.nextSibling);
+      LoewenNewsletter.anbieten(nb, { vorname: nv.vorname || String(vb0.name || '').split(' ')[0], email: nv.email || vb0.email || '', sie: !du, quelle: 'partner-angebot' });
+    }
   }
   // Fragen oder Absage stehen unten im Abschnitt „Noch Fragen dazu?“
   function nebenwegeUnten(tm, nachAntwort) {
@@ -1065,7 +1072,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var ziel = $('ang-preis'); ziel.textContent = ''; ziel.appendChild(neu('h2', 'pf-h2', 'Preis und Bedingungen'));
     var pb = preisBox(ziel, [['Löwenstarker Partner, ' + (a.start_text || 'Saison 2026/27'), Number(a.preis || P.preis || 5000)]],
       'Alle Preise netto zuzüglich Umsatzsteuer. Der Vertrag läuft ab Unterschrift bis zum Ende der folgenden Saison (30.06.) und verlängert sich danach jeweils um eine Saison, wenn er nicht 8 Wochen vor Ablauf gekündigt wird. Die Vergütung gilt je Saison.', offen);
-    var fertig = function (r) { if (r && r.angebot) { D.angebot = Object.assign({}, D.angebot, r.angebot); angebotZeigen(D, firma, gruss); statusZeigen($('pf-angebot'), D.angebot, tm, false); } };
+    var fertig = function (r) { if (r && r.angebot) { D.angebot = Object.assign({}, D.angebot, r.angebot); angebotZeigen(D, firma, gruss); statusZeigen($('pf-angebot'), D.angebot, tm, false, true); } };
     if (!offen) { statusZeigen(box, a, tm, false); return; }
     nebenwegeUnten(tm, fertig);
     pb.form.addEventListener('submit', function (e) {
@@ -1176,7 +1183,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var pb = preisBox(ziel, zeilen(), 'Alle Preise netto zuzüglich Umsatzsteuer. Abgerechnet wird pro Saison (1. Juli bis 30. Juni)' + (monate < 12 ? ', für die laufende Saison nur der Zeitraum vom ' + zeitraum : '') +
       '. Ab dem ' + datumKurz(rg.folgesaison_ab) + ' jeweils ' + euro(rg.folgesaison || 588) + ' netto pro Saison für die Basismitgliedschaft' + (rg.rabatt ? ' (mit Rabatt, solange Sie Mitglied der ' + rg.rabatt.verband + ' sind; danach 588,00 €)' : '') + '. Die Mitgliedschaft verlängert sich jeweils um eine Saison, wenn sie nicht 8 Wochen vor Saisonende gekündigt wird. Zusatzleistungen gelten für die Saison ' + (rg.saison || '') + '.', offen);
     window.__angPreis = function () { pb.neu(zeilen()); };
-    var fertig = function (r) { if (r && r.angebot) { D.angebot = Object.assign({}, D.angebot, r.angebot); angebotClub100(D, firma, gruss); statusZeigen($('pf-angebot'), D.angebot, tm, true); } };
+    var fertig = function (r) { if (r && r.angebot) { D.angebot = Object.assign({}, D.angebot, r.angebot); angebotClub100(D, firma, gruss); statusZeigen($('pf-angebot'), D.angebot, tm, true, true); } };
     if (!offen) { statusZeigen(box, a, tm, true); return; }
     nebenwegeUnten(tm, fertig);
     pb.form.addEventListener('submit', function (e) {
