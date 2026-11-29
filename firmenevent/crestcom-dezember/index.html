@@ -802,8 +802,13 @@ window.goatcounter = { path: function (p) {
     var eins = sichtbar.length === 1;
     feldSpiele.classList.toggle('fe-eins', eins);
     feldSpiele.querySelector('legend').textContent = eins ? 'Ihr Spiel' : 'Ihr Wunschspiel *';
+    if (!frei) return;   // ohne Antwort des Servers bleibt alles verborgen, bis zeigeSpiele() aufräumt
     Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) { x.hidden = eins; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-fe-eins]'), function (x) { x.hidden = !eins; });
+    if (eins) {
+      var w = { schluss: sichtbar[0].getAttribute('data-schluss-text'), einlass: sichtbar[0].getAttribute('data-einlass'), zeit: sichtbar[0].getAttribute('data-zeit'), lang: sichtbar[0].getAttribute('data-lang') };
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fe-wert]'), function (x) { x.textContent = w[x.getAttribute('data-fe-wert')] || ''; });
+    }
     var wann = document.getElementById('fe-panel-wann');
     if (wann && sichtbar.length) {
       var e0 = sichtbar[0], e1 = sichtbar[sichtbar.length - 1];
@@ -858,8 +863,14 @@ window.goatcounter = { path: function (p) {
   }
   kacheln.forEach(function (k) { k.querySelector('input').addEventListener('change', wendeStandAn); });
   wendeStandAn();
-  function zeigeSpiele() { if (feldSpiele) feldSpiele.classList.remove('fe-laedt'); }
-  setTimeout(zeigeSpiele, 4000);
+  function zeigeSpiele() {
+    if (!feldSpiele) return;
+    feldSpiele.classList.remove('fe-laedt');
+    var wann = document.getElementById('fe-panel-wann'); if (wann) wann.classList.remove('fe-laedt');
+    // Server nicht erreichbar: die Texte für mehrere Spiele zeigen (der Server prüft beim Absenden ohnehin)
+    if (!(stand && Array.isArray(stand.freigegeben))) Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) { x.hidden = false; });
+  }
+  setTimeout(zeigeSpiele, 6000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
     if (!s || s.ok !== true) { zeigeSpiele(); return; }
     stand = s;
@@ -985,7 +996,8 @@ window.goatcounter = { path: function (p) {
 
   function zeigeUmfrage(u) {
     var link = SEITE + '?u=' + u.id;
-    var text = 'Hey, wer hat Lust mitzukommen? Wir sind von crestcom zum Basketball eingeladen: Basketball Löwen Erfurt, Sonntag, 13.12.2026, 17:00 Uhr, Riethsporthalle Erfurt. Bitte kurz abstimmen: ' + link;
+    var gew = document.querySelector('.fe-spiele.fe-eins .fe-spiel:not([hidden])');
+    var text = 'Hey, wer hat Lust mitzukommen? Wir sind von crestcom zum Basketball eingeladen: Basketball Löwen Erfurt, Sonntag, 13.12.2026, 17:00 Uhr, Riethsporthalle Erfurt. Bitte kurz abstimmen: '.replace('Heimspiel nach Wahl', gew ? gew.getAttribute('data-lang') : 'Heimspiel nach Wahl') + link;
     document.getElementById('cc-poll-link').value = link;
     document.getElementById('cc-poll-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     document.getElementById('cc-poll-mail').href = 'mailto:?subject=' + encodeURIComponent('Wer kommt mit zum Basketball? Sonntag, 13.12.2026') + '&body=' + encodeURIComponent(text);
