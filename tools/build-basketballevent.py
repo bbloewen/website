@@ -268,7 +268,7 @@ def ortpanel(aktion):
     return f"""      <div class="cc-match" aria-label="Ort und Ablauf">
         <div class="cc-match-row">
           <i data-lucide="calendar" class="icon-24"></i>
-          <div class="cc-match-text"><strong>{len(aktion["_spiele"])} Heimspiele zur Auswahl</strong><span>{erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}, Einlass eine Stunde vor dem Anpfiff</span></div>
+          <div class="cc-match-text" id="fe-panel-wann"><strong>{len(aktion["_spiele"])} Heimspiele zur Auswahl</strong><span>{erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}, Einlass eine Stunde vor dem Anpfiff</span></div>
           <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
         </div>
         <div class="cc-match-row">
@@ -297,7 +297,7 @@ def formular(aktion, zeit):
     spielwahl = ""
     if mehrere:
         spielwahl = f"""
-          <fieldset class="fe-spiele">
+          <fieldset class="fe-spiele fe-laedt">
             <legend>Ihr Wunschspiel *</legend>
 {spiel_kacheln(aktion)}
           </fieldset>"""
@@ -657,15 +657,40 @@ def skript_einladung(aktion, spiel, zeit):
   kacheln.forEach(function (k) {{
     if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
   }});
+  // Freigabe aus 305 (Migration 618, Marko 29.11.2026): Die Seite zeigt nur die an der Veranstaltung angekreuzten Spiele.
+  // Ein Spiel: keine Auswahl, das Spiel steht fest. Ohne Antwort vom Server bleiben alle Spiele sichtbar (der Server prüft beim Absenden).
+  var feldSpiele = document.querySelector('.fe-spiele');
+  function wendeFreigabeAn() {{
+    if (!kacheln.length) return;
+    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben : null;
+    var sichtbar = kacheln.filter(function (k) {{
+      var an = !frei || frei.indexOf(k.getAttribute('data-spiel')) >= 0;
+      k.hidden = !an; if (!an) {{ k.classList.add('fe-zu'); k.querySelector('input').checked = false; }}
+      return an;
+    }});
+    var eins = sichtbar.length === 1;
+    feldSpiele.classList.toggle('fe-eins', eins);
+    feldSpiele.querySelector('legend').textContent = eins ? 'Ihr Spiel' : 'Ihr Wunschspiel *';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) {{ x.hidden = eins; }});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-eins]'), function (x) {{ x.hidden = !eins; }});
+    var wann = document.getElementById('fe-panel-wann');
+    if (wann && sichtbar.length) {{
+      var e0 = sichtbar[0], e1 = sichtbar[sichtbar.length - 1];
+      wann.querySelector('strong').textContent = eins ? e0.getAttribute('data-lang') : sichtbar.length + ' Heimspiele zur Auswahl';
+      wann.querySelector('span').textContent = eins ? 'gegen ' + e0.getAttribute('data-gegner') + ', Einlass ab ' + e0.getAttribute('data-einlass') + ' Uhr'
+        : e0.getAttribute('data-lang').split(', ')[1].slice(0, 6) + ' bis ' + e1.getAttribute('data-lang').split(', ')[1] + ', Einlass eine Stunde vor dem Anpfiff';
+    }}
+  }}
   function standVon(slug) {{ return stand ? ((stand.spiele && stand.spiele[slug]) || (kacheln.length ? null : stand)) : null; }}
   function wendeStandAn() {{
     if (kacheln.length) {{
+      wendeFreigabeAn();
       var offen = 0;
       kacheln.forEach(function (k) {{
         var g = standVon(k.getAttribute('data-spiel'));
         var r = k.querySelector('input');
         // Ausgebuchte Spiele gibt es nicht (Marko 29.11.2026), geschlossen wird nur nach dem Anmeldeschluss
-        var zu = k.classList.contains('fe-zu') || (g && !g.offen);
+        var zu = k.hidden || k.classList.contains('fe-zu') || (g && !g.offen);
         r.disabled = !!zu;
         k.classList.toggle('fe-voll', !!zu);
         k.querySelector('.fe-spiel-rest').textContent = zu ? 'Anmeldung geschlossen' : '';
@@ -702,11 +727,14 @@ def skript_einladung(aktion, spiel, zeit):
   }}
   kacheln.forEach(function (k) {{ k.querySelector('input').addEventListener('change', wendeStandAn); }});
   wendeStandAn();
+  function zeigeSpiele() {{ if (feldSpiele) feldSpiele.classList.remove('fe-laedt'); }}
+  setTimeout(zeigeSpiele, 4000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
-    if (!s || s.ok !== true) return;
+    if (!s || s.ok !== true) {{ zeigeSpiele(); return; }}
     stand = s;
     wendeStandAn();
-  }}).catch(function () {{ /* Formular bleibt offen, der Server prüft beim Absenden erneut */ }});
+    zeigeSpiele();
+  }}).catch(function () {{ zeigeSpiele(); /* Formular bleibt offen, der Server prüft beim Absenden erneut */ }});
 
   function meldung(text) {{
     errorBox.textContent = text;
@@ -1000,6 +1028,9 @@ def baue_einladung(aktion, spiel, zeit):
         e = aktion["einladung"]
         absaetze = ([e["anrede"]] if e.get("anrede") else []) + list(e["brief"])
         brief = "\n".join(f'          <p>{absatz}</p>' for absatz in absaetze)
+        if e.get("wahl"):   # Satz zur Spielwahl: „mehrere“ bei Auswahl, „eins“ bei einem freigegebenen Spiel (Migration 618, Marko 29.11.2026)
+            brief += (f'\n          <p data-fe-mehrere>{e["wahl"]["mehrere"]}</p>'
+                      f'\n          <p data-fe-eins hidden>{e["wahl"]["eins"]}</p>')
         intro = f"""        {person_pille(p)}
         <h1>{e["titel"]}</h1>
         <div class="fe-brief">
@@ -1322,7 +1353,8 @@ def spiel_kacheln(aktion):
     for i, sp in enumerate(aktion["_spiele"]):
         g, z, cfg = sp["heim"], sp["zeit"], sp["cfg"]
         zeilen.append(
-            f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}">\n'
+            f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}" '
+            f'data-lang="{html.escape(z["wochentag"] + ", " + z["datum"] + ", " + z["zeit"] + " Uhr")}" data-gegner="{html.escape(g["gegner"])}" data-einlass="{z["einlass"]}">\n'
             f'              <input type="radio" name="spiel" value="{g["slug"]}"{" checked" if i == 0 else ""} />\n'
             f'              <span class="fe-spiel-datum">{z["kurz"]}</span>\n'
             f'              <span class="fe-spiel-gegner">gegen {html.escape(g["gegner"])}</span>\n'

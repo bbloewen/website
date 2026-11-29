@@ -15,9 +15,12 @@
         "anrede": "Guten Tag,",
         "brief": [
           "vielen Dank für den schönen Abend und die guten Gespräche rund um Leistung im Sport und im Unternehmen.",
-          "Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Ich lade Sie und Ihr Team herzlich zu einem Heimspiel der Basketball Löwen Erfurt ein. Für die Geschäftsführung und eine Begleitung gibt es zwei VIP-Tickets mit Catering, dazu bis zu 20 Plätze für Ihre Mitarbeitenden direkt über unserer Bank.",
-          "Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen."
+          "Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Ich lade Sie und Ihr Team herzlich zu einem Heimspiel der Basketball Löwen Erfurt ein. Für die Geschäftsführung und eine Begleitung gibt es zwei VIP-Tickets mit Catering, dazu bis zu 20 Plätze für Ihre Mitarbeitenden direkt über unserer Bank."
         ],
+        "wahl": {
+          "mehrere": "Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen.",
+          "eins": "Ich freue mich, Sie in der Halle wiederzusehen."
+        },
         "gruss": "Florian Gut"
       },
       "block": "F",

@@ -268,7 +268,8 @@ window.goatcounter = { path: function (p) {
           <p>Guten Tag,</p>
           <p>vielen Dank für den schönen Abend und die guten Gespräche rund um Leistung im Sport und im Unternehmen.</p>
           <p>Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Ich lade Sie und Ihr Team herzlich zu einem Heimspiel der Basketball Löwen Erfurt ein. Für die Geschäftsführung und eine Begleitung gibt es zwei VIP-Tickets mit Catering, dazu bis zu 20 Plätze für Ihre Mitarbeitenden direkt über unserer Bank.</p>
-          <p>Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen.</p>
+          <p data-fe-mehrere>Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen.</p>
+          <p data-fe-eins hidden>Ich freue mich, Sie in der Halle wiederzusehen.</p>
           <p class="fe-gruss">Florian Gut<span>Sportdirektor der Basketball Löwen Erfurt</span></p>
         </div>
       </div>
@@ -276,7 +277,7 @@ window.goatcounter = { path: function (p) {
       <div class="cc-match" aria-label="Ort und Ablauf">
         <div class="cc-match-row">
           <i data-lucide="calendar" class="icon-24"></i>
-          <div class="cc-match-text"><strong>9 Heimspiele zur Auswahl</strong><span>06.12. bis 28.03.2027, Einlass eine Stunde vor dem Anpfiff</span></div>
+          <div class="cc-match-text" id="fe-panel-wann"><strong>9 Heimspiele zur Auswahl</strong><span>06.12. bis 28.03.2027, Einlass eine Stunde vor dem Anpfiff</span></div>
           <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
         </div>
         <div class="cc-match-row">
@@ -320,57 +321,57 @@ window.goatcounter = { path: function (p) {
             <h2 class="t-h4">Jetzt anmelden</h2>
             <p>Anmeldung jeweils bis zwei Tage vor dem Spiel</p>
           </div>
-          <fieldset class="fe-spiele">
+          <fieldset class="fe-spiele fe-laedt">
             <legend>Ihr Wunschspiel *</legend>
-            <label class="fe-spiel" data-spiel="2026-12-06" data-schluss="2026-12-04T14:00">
+            <label class="fe-spiel" data-spiel="2026-12-06" data-schluss="2026-12-04T14:00" data-lang="Sonntag, 06.12.2026, 17:00 Uhr" data-gegner="BG Hessing Leitershofen" data-einlass="16:00">
               <input type="radio" name="spiel" value="2026-12-06" checked />
               <span class="fe-spiel-datum">So, 06.12. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen BG Hessing Leitershofen</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2026-12-13" data-schluss="2026-12-11T14:00">
+            <label class="fe-spiel" data-spiel="2026-12-13" data-schluss="2026-12-11T14:00" data-lang="Sonntag, 13.12.2026, 17:00 Uhr" data-gegner="TSV Oberhaching Tropics" data-einlass="16:00">
               <input type="radio" name="spiel" value="2026-12-13" />
               <span class="fe-spiel-datum">So, 13.12. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen TSV Oberhaching Tropics</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-01-03" data-schluss="2027-01-01T14:00">
+            <label class="fe-spiel" data-spiel="2027-01-03" data-schluss="2027-01-01T14:00" data-lang="Sonntag, 03.01.2027, 17:00 Uhr" data-gegner="Dragons Rhöndorf" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-01-03" />
               <span class="fe-spiel-datum">So, 03.01. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen Dragons Rhöndorf</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-01-17" data-schluss="2027-01-15T14:00">
+            <label class="fe-spiel" data-spiel="2027-01-17" data-schluss="2027-01-15T14:00" data-lang="Sonntag, 17.01.2027, 17:00 Uhr" data-gegner="SKYLINERS Juniors" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-01-17" />
               <span class="fe-spiel-datum">So, 17.01. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen SKYLINERS Juniors</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-01-31" data-schluss="2027-01-29T14:00">
+            <label class="fe-spiel" data-spiel="2027-01-31" data-schluss="2027-01-29T14:00" data-lang="Sonntag, 31.01.2027, 17:00 Uhr" data-gegner="BBC Coburg" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-01-31" />
               <span class="fe-spiel-datum">So, 31.01. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen BBC Coburg</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-02-14" data-schluss="2027-02-12T14:00">
+            <label class="fe-spiel" data-spiel="2027-02-14" data-schluss="2027-02-12T14:00" data-lang="Sonntag, 14.02.2027, 17:00 Uhr" data-gegner="SV Fellbach Flashers" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-02-14" />
               <span class="fe-spiel-datum">So, 14.02. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen SV Fellbach Flashers</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-03-07" data-schluss="2027-03-05T14:00">
+            <label class="fe-spiel" data-spiel="2027-03-07" data-schluss="2027-03-05T14:00" data-lang="Sonntag, 07.03.2027, 14:30 Uhr" data-gegner="Bayer Giants Leverkusen" data-einlass="13:30">
               <input type="radio" name="spiel" value="2027-03-07" />
               <span class="fe-spiel-datum">So, 07.03. · 14:30 Uhr</span>
               <span class="fe-spiel-gegner">gegen Bayer Giants Leverkusen</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-03-21" data-schluss="2027-03-19T14:00">
+            <label class="fe-spiel" data-spiel="2027-03-21" data-schluss="2027-03-19T14:00" data-lang="Sonntag, 21.03.2027, 17:00 Uhr" data-gegner="TV Langen" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-03-21" />
               <span class="fe-spiel-datum">So, 21.03. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen TV Langen</span>
               <span class="fe-spiel-rest" aria-live="polite"></span>
             </label>
-            <label class="fe-spiel" data-spiel="2027-03-28" data-schluss="2027-03-26T14:00">
+            <label class="fe-spiel" data-spiel="2027-03-28" data-schluss="2027-03-26T14:00" data-lang="Sonntag, 28.03.2027, 17:00 Uhr" data-gegner="Ahorn Camp Baskets" data-einlass="16:00">
               <input type="radio" name="spiel" value="2027-03-28" />
               <span class="fe-spiel-datum">So, 28.03. · 17:00 Uhr</span>
               <span class="fe-spiel-gegner">gegen Ahorn Camp Baskets</span>
@@ -858,15 +859,40 @@ window.goatcounter = { path: function (p) {
   kacheln.forEach(function (k) {
     if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
   });
+  // Freigabe aus 305 (Migration 618, Marko 29.11.2026): Die Seite zeigt nur die an der Veranstaltung angekreuzten Spiele.
+  // Ein Spiel: keine Auswahl, das Spiel steht fest. Ohne Antwort vom Server bleiben alle Spiele sichtbar (der Server prüft beim Absenden).
+  var feldSpiele = document.querySelector('.fe-spiele');
+  function wendeFreigabeAn() {
+    if (!kacheln.length) return;
+    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben : null;
+    var sichtbar = kacheln.filter(function (k) {
+      var an = !frei || frei.indexOf(k.getAttribute('data-spiel')) >= 0;
+      k.hidden = !an; if (!an) { k.classList.add('fe-zu'); k.querySelector('input').checked = false; }
+      return an;
+    });
+    var eins = sichtbar.length === 1;
+    feldSpiele.classList.toggle('fe-eins', eins);
+    feldSpiele.querySelector('legend').textContent = eins ? 'Ihr Spiel' : 'Ihr Wunschspiel *';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) { x.hidden = eins; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-eins]'), function (x) { x.hidden = !eins; });
+    var wann = document.getElementById('fe-panel-wann');
+    if (wann && sichtbar.length) {
+      var e0 = sichtbar[0], e1 = sichtbar[sichtbar.length - 1];
+      wann.querySelector('strong').textContent = eins ? e0.getAttribute('data-lang') : sichtbar.length + ' Heimspiele zur Auswahl';
+      wann.querySelector('span').textContent = eins ? 'gegen ' + e0.getAttribute('data-gegner') + ', Einlass ab ' + e0.getAttribute('data-einlass') + ' Uhr'
+        : e0.getAttribute('data-lang').split(', ')[1].slice(0, 6) + ' bis ' + e1.getAttribute('data-lang').split(', ')[1] + ', Einlass eine Stunde vor dem Anpfiff';
+    }
+  }
   function standVon(slug) { return stand ? ((stand.spiele && stand.spiele[slug]) || (kacheln.length ? null : stand)) : null; }
   function wendeStandAn() {
     if (kacheln.length) {
+      wendeFreigabeAn();
       var offen = 0;
       kacheln.forEach(function (k) {
         var g = standVon(k.getAttribute('data-spiel'));
         var r = k.querySelector('input');
         // Ausgebuchte Spiele gibt es nicht (Marko 29.11.2026), geschlossen wird nur nach dem Anmeldeschluss
-        var zu = k.classList.contains('fe-zu') || (g && !g.offen);
+        var zu = k.hidden || k.classList.contains('fe-zu') || (g && !g.offen);
         r.disabled = !!zu;
         k.classList.toggle('fe-voll', !!zu);
         k.querySelector('.fe-spiel-rest').textContent = zu ? 'Anmeldung geschlossen' : '';
@@ -903,11 +929,14 @@ window.goatcounter = { path: function (p) {
   }
   kacheln.forEach(function (k) { k.querySelector('input').addEventListener('change', wendeStandAn); });
   wendeStandAn();
+  function zeigeSpiele() { if (feldSpiele) feldSpiele.classList.remove('fe-laedt'); }
+  setTimeout(zeigeSpiele, 4000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
-    if (!s || s.ok !== true) return;
+    if (!s || s.ok !== true) { zeigeSpiele(); return; }
     stand = s;
     wendeStandAn();
-  }).catch(function () { /* Formular bleibt offen, der Server prüft beim Absenden erneut */ });
+    zeigeSpiele();
+  }).catch(function () { zeigeSpiele(); /* Formular bleibt offen, der Server prüft beim Absenden erneut */ });
 
   function meldung(text) {
     errorBox.textContent = text;

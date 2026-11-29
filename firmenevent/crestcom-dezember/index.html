@@ -261,7 +261,7 @@ window.goatcounter = { path: function (p) {
       <div class="cc-hero-intro">
         <a class="cc-sponsor" style="--cc-logo-hoehe:28px" href="http://crestcomleadership.com/de/agent/fuehrungsschule-thueringen/" target="_blank" rel="noopener" aria-label="crestcom, Partner der Basketball Löwen Erfurt">
           <span class="cc-sponsor-label">Eingeladen von</span>
-          <img src="/assets/logos/Logo_Crestcom.webp" width="1200" height="167" alt="crestcom" />
+          <img src="/assets/logos/Logo_Crestcom.webp" alt="crestcom" />
         </a>
         <h1><span class="kw">Firmenevent in Erfurt:<span class="swoosh" aria-hidden="true"></span></span> Ihr Team live beim Basketball.</h1>
         <p class="lead">Als Kunde von crestcom erleben Sie und Ihre Mitarbeitenden das Heimspiel der Basketball Löwen Erfurt: zwei VIP-Tickets für Geschäftsführung und Begleitung, Plätze für bis zu 20 Mitarbeitende, dazu Regelkunde und Meet &amp; Greet mit den Profispielern. Für Ihr Unternehmen kostenlos.</p>
@@ -788,15 +788,40 @@ window.goatcounter = { path: function (p) {
   kacheln.forEach(function (k) {
     if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
   });
+  // Freigabe aus 305 (Migration 618, Marko 29.11.2026): Die Seite zeigt nur die an der Veranstaltung angekreuzten Spiele.
+  // Ein Spiel: keine Auswahl, das Spiel steht fest. Ohne Antwort vom Server bleiben alle Spiele sichtbar (der Server prüft beim Absenden).
+  var feldSpiele = document.querySelector('.fe-spiele');
+  function wendeFreigabeAn() {
+    if (!kacheln.length) return;
+    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben : null;
+    var sichtbar = kacheln.filter(function (k) {
+      var an = !frei || frei.indexOf(k.getAttribute('data-spiel')) >= 0;
+      k.hidden = !an; if (!an) { k.classList.add('fe-zu'); k.querySelector('input').checked = false; }
+      return an;
+    });
+    var eins = sichtbar.length === 1;
+    feldSpiele.classList.toggle('fe-eins', eins);
+    feldSpiele.querySelector('legend').textContent = eins ? 'Ihr Spiel' : 'Ihr Wunschspiel *';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) { x.hidden = eins; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fe-eins]'), function (x) { x.hidden = !eins; });
+    var wann = document.getElementById('fe-panel-wann');
+    if (wann && sichtbar.length) {
+      var e0 = sichtbar[0], e1 = sichtbar[sichtbar.length - 1];
+      wann.querySelector('strong').textContent = eins ? e0.getAttribute('data-lang') : sichtbar.length + ' Heimspiele zur Auswahl';
+      wann.querySelector('span').textContent = eins ? 'gegen ' + e0.getAttribute('data-gegner') + ', Einlass ab ' + e0.getAttribute('data-einlass') + ' Uhr'
+        : e0.getAttribute('data-lang').split(', ')[1].slice(0, 6) + ' bis ' + e1.getAttribute('data-lang').split(', ')[1] + ', Einlass eine Stunde vor dem Anpfiff';
+    }
+  }
   function standVon(slug) { return stand ? ((stand.spiele && stand.spiele[slug]) || (kacheln.length ? null : stand)) : null; }
   function wendeStandAn() {
     if (kacheln.length) {
+      wendeFreigabeAn();
       var offen = 0;
       kacheln.forEach(function (k) {
         var g = standVon(k.getAttribute('data-spiel'));
         var r = k.querySelector('input');
         // Ausgebuchte Spiele gibt es nicht (Marko 29.11.2026), geschlossen wird nur nach dem Anmeldeschluss
-        var zu = k.classList.contains('fe-zu') || (g && !g.offen);
+        var zu = k.hidden || k.classList.contains('fe-zu') || (g && !g.offen);
         r.disabled = !!zu;
         k.classList.toggle('fe-voll', !!zu);
         k.querySelector('.fe-spiel-rest').textContent = zu ? 'Anmeldung geschlossen' : '';
@@ -833,11 +858,14 @@ window.goatcounter = { path: function (p) {
   }
   kacheln.forEach(function (k) { k.querySelector('input').addEventListener('change', wendeStandAn); });
   wendeStandAn();
+  function zeigeSpiele() { if (feldSpiele) feldSpiele.classList.remove('fe-laedt'); }
+  setTimeout(zeigeSpiele, 4000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
-    if (!s || s.ok !== true) return;
+    if (!s || s.ok !== true) { zeigeSpiele(); return; }
     stand = s;
     wendeStandAn();
-  }).catch(function () { /* Formular bleibt offen, der Server prüft beim Absenden erneut */ });
+    zeigeSpiele();
+  }).catch(function () { zeigeSpiele(); /* Formular bleibt offen, der Server prüft beim Absenden erneut */ });
 
   function meldung(text) {
     errorBox.textContent = text;
