@@ -381,7 +381,7 @@
             </div>
             <div id="ueberweisung-block" class="hidden" style="margin-top:4px">
               <div id="ueberweisung-inhalt">
-                <p class="t-body-sm" style="margin-bottom:10px">Wir reservieren deine Plätze für zwei Tage und schicken dir jetzt eine E-Mail mit den Überweisungsdaten an <strong id="ueberweisung-email"></strong>. Sobald dein Geld bei uns eingegangen ist, bekommst du die Tickets per E-Mail.</p>
+                <p class="t-body-sm" style="margin-bottom:10px">Wir reservieren deine Plätze für fünf Werktage (längstens bis zum Vortag des Spiels) und schicken dir jetzt eine E-Mail mit den Überweisungsdaten an <strong id="ueberweisung-email"></strong>. Sobald dein Geld bei uns eingegangen ist, bekommst du die Tickets per E-Mail.</p>
                 <p class="t-caption" style="color:var(--text-muted);margin-bottom:14px">Wichtig: Auch bei einer Echtzeitüberweisung kann es sein, dass unsere Prüfung etwas länger dauert und die Zahlung nicht mehr rechtzeitig vor dem Spiel bei uns ankommt. Wir können nur garantieren, dass die Tickets rechtzeitig rausgehen, wenn du mindestens drei bis vier Tage vor dem Spiel überweist. Sonst zahle bitte mit Karte.</p>
                 <button class="btn btn-primary btn-sm" type="button" id="ueberweisung-start" style="width:100%;justify-content:center">Überweisungsdaten per E-Mail senden</button>
                 <p id="ueberweisung-meldung" class="t-body-sm hidden" role="alert" style="margin-top:10px;color:var(--color-error, #b42318)"></p>
@@ -773,7 +773,7 @@
     }
 
     /* Überweisung (Marko 24.11.2026): Die Seite zeigt keine Kontodaten und keinen QR-Code. Nach der Bestätigung legt n8n die
-       Bestellung als unbezahlt an (Plätze zwei Tage reserviert, Order-Webhook mit zahlart 'ueberweisung', danach der Capture-Webhook
+       Bestellung als unbezahlt an (Plätze fünf Werktage reserviert, Wochenende zählt nicht, längstens bis zum Vortag des Spiels; nach zwei Werktagen ohne Zahlung eine Erinnerung (Marko 29.11.2026); Order-Webhook mit zahlart 'ueberweisung', danach der Capture-Webhook
        mit zahlart 'ueberweisung') und schickt die Überweisungsdaten samt QR-Code per E-Mail an die Käuferadresse. Angeboten wird sie nur,
        wenn das Spiel noch mindestens drei Tage entfernt ist; der Server prüft das noch einmal. Zahlungseingang und Ticketversand
        ordnet der Workflow „Ticketing: Überweisung Zahlungsabgleich und Ablauf“ zu (Verwendungszweck „Ticketing ET-…“). */
@@ -824,7 +824,7 @@
           var text = document.createElement('p');
           text.className = 't-body-sm';
           text.style.marginBottom = '10px';
-          text.textContent = 'Deine Plätze sind bis ' + (result.fristText || 'in zwei Tagen') + ' für dich reserviert. Bitte überweise ' + String(Number(result.betrag).toFixed(2)).replace('.', ',') + ' € mit dem Verwendungszweck aus der E-Mail. Sobald das Geld bei uns eingegangen ist, schicken wir dir die Tickets. Deine Bestellnummer: ' + result.reference + '.';
+          text.textContent = 'Deine Plätze sind bis ' + (result.fristText || 'in fünf Werktagen') + ' für dich reserviert. Bitte überweise ' + String(Number(result.betrag).toFixed(2)).replace('.', ',') + ' € mit dem Verwendungszweck aus der E-Mail. Sobald das Geld bei uns eingegangen ist, schicken wir dir die Tickets. Deine Bestellnummer: ' + result.reference + '.';
           var hinweis = document.createElement('p');
           hinweis.className = 't-caption';
           hinweis.style.color = 'var(--text-muted)';
