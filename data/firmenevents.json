@@ -31,55 +31,55 @@
           "spiel": "2026-12-06",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 450
         },
         {
           "spiel": "2026-12-13",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 451
         },
         {
           "spiel": "2027-01-03",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 453
         },
         {
           "spiel": "2027-01-17",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 452
         },
         {
           "spiel": "2027-01-31",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 454
         },
         {
           "spiel": "2027-02-14",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 455
         },
         {
           "spiel": "2027-03-07",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 456
         },
         {
           "spiel": "2027-03-21",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 457
         },
         {
           "spiel": "2027-03-28",
           "kontingentStandard": 200,
           "kontingentVip": 20,
-          "quota": null
+          "quota": 458
         }
       ],
       "empfaenger": {
@@ -129,7 +129,7 @@
           "kontingentStandard": 200,
           "kontingentVip": 30,
           "anmeldeschluss": "2026-12-11T14:00",
-          "quota": null
+          "quota": 451
         }
       ],
       "empfaenger": {

@@ -32,7 +32,8 @@
     "preisVip": 119,
     "preisMa": 10.5,
     "tag": "firmenevent_tact",
-    "subevent": 15
+    "subevent": 15,
+    "quota": 450
   },
   "seite": "https://basketball-loewen.com/firmenevent/tact/",
   "spiele": [
@@ -52,7 +53,7 @@
       "anmeldeschluss": "2026-12-04T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 04.12.2026, 14:00 Uhr",
       "subevent": 15,
-      "quota": null
+      "quota": 450
     },
     {
       "slug": "2026-12-13",
@@ -70,7 +71,7 @@
       "anmeldeschluss": "2026-12-11T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 11.12.2026, 14:00 Uhr",
       "subevent": 21,
-      "quota": null
+      "quota": 451
     },
     {
       "slug": "2027-01-03",
@@ -88,7 +89,7 @@
       "anmeldeschluss": "2027-01-01T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 01.01.2027, 14:00 Uhr",
       "subevent": 22,
-      "quota": null
+      "quota": 453
     },
     {
       "slug": "2027-01-17",
@@ -106,7 +107,7 @@
       "anmeldeschluss": "2027-01-15T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 15.01.2027, 14:00 Uhr",
       "subevent": 24,
-      "quota": null
+      "quota": 452
     },
     {
       "slug": "2027-01-31",
@@ -124,7 +125,7 @@
       "anmeldeschluss": "2027-01-29T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 29.01.2027, 14:00 Uhr",
       "subevent": 17,
-      "quota": null
+      "quota": 454
     },
     {
       "slug": "2027-02-14",
@@ -142,7 +143,7 @@
       "anmeldeschluss": "2027-02-12T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 12.02.2027, 14:00 Uhr",
       "subevent": 23,
-      "quota": null
+      "quota": 455
     },
     {
       "slug": "2027-03-07",
@@ -160,7 +161,7 @@
       "anmeldeschluss": "2027-03-05T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 05.03.2027, 14:00 Uhr",
       "subevent": 27,
-      "quota": null
+      "quota": 456
     },
     {
       "slug": "2027-03-21",
@@ -178,7 +179,7 @@
       "anmeldeschluss": "2027-03-19T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 19.03.2027, 14:00 Uhr",
       "subevent": 19,
-      "quota": null
+      "quota": 457
     },
     {
       "slug": "2027-03-28",
@@ -196,7 +197,7 @@
       "anmeldeschluss": "2027-03-26T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 26.03.2027, 14:00 Uhr",
       "subevent": 25,
-      "quota": null
+      "quota": 458
     }
   ],
   "kontingent": 220,

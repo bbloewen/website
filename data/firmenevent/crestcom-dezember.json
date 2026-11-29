@@ -32,7 +32,8 @@
     "preisVip": 119,
     "preisMa": 10.5,
     "tag": "firmenevent_crestcom-kunden",
-    "subevent": 21
+    "subevent": 21,
+    "quota": 451
   },
   "seite": "https://basketball-loewen.com/firmenevent/crestcom-dezember/",
   "spiele": [
@@ -52,7 +53,7 @@
       "anmeldeschluss": "2026-12-11T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 11.12.2026, 14:00 Uhr",
       "subevent": 21,
-      "quota": null
+      "quota": 451
     }
   ],
   "kontingent": 230,
