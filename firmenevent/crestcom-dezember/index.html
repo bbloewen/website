@@ -778,30 +778,65 @@ window.goatcounter = { path: function (p) {
     form.hidden = true;
   }
 
-  // Stand des Kontingents: schließt das Formular, wenn der Anmeldeschluss vorbei oder alles vergeben ist.
-  fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
-    if (!s || s.ok !== true) return;
-    // Seit 29.11.2026: Stand je Spiel, Standard und VIP getrennt gezaehlt
-    var g = (s.spiele && s.spiele[SPIEL]) || s;
-    if (!g.offen) { zustand('cc-state-zu'); return; }
-    if (g.voll) { zustand('cc-state-voll'); return; }
-    var restMa = g.restStandard !== undefined ? g.restStandard : g.rest - (willVip.checked ? VIP_N : 0);
+  // Stand des Kontingents je Spiel (seit 29.11.2026 Standard und VIP getrennt). Schließt das Formular, wenn kein
+  // Spiel mehr offen ist; bei mehreren Spielen wechselt die Auswahl auf das nächste offene.
+  var kacheln = Array.prototype.slice.call(document.querySelectorAll('.fe-spiel'));
+  var labelVip = document.querySelector('label[for="cc-will-vip"]');
+  var labelMa = document.querySelector('label[for="cc-will-ma"]');
+  var textVip = labelVip.textContent, textMa = labelMa.textContent;
+  var stand = null;
+  kacheln.forEach(function (k) {
+    if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
+  });
+  function standVon(slug) { return stand ? ((stand.spiele && stand.spiele[slug]) || (kacheln.length ? null : stand)) : null; }
+  function wendeStandAn() {
+    if (kacheln.length) {
+      var offen = 0;
+      kacheln.forEach(function (k) {
+        var g = standVon(k.getAttribute('data-spiel'));
+        var r = k.querySelector('input');
+        var zu = k.classList.contains('fe-zu') || (g && (!g.offen || g.voll || (g.restStandard < MA_MIN && g.restVip < VIP_N)));
+        r.disabled = !!zu;
+        k.classList.toggle('fe-voll', !!zu);
+        k.querySelector('.fe-spiel-rest').textContent = zu ? ((k.classList.contains('fe-zu') || (g && !g.offen)) ? 'Anmeldung geschlossen' : 'ausgebucht')
+          : (g && g.restStandard <= 30 ? 'noch ' + g.restStandard + ' Plätze' : '');
+        if (!zu) offen++;
+      });
+      if (!offen) { zustand('cc-state-zu'); return; }
+      var gew = form.querySelector('input[name="spiel"]:checked');
+      if (!gew || gew.disabled) {
+        for (var i = 0; i < kacheln.length; i++) { var ri = kacheln[i].querySelector('input'); if (!ri.disabled) { ri.checked = true; break; } }
+      }
+      SPIEL = form.querySelector('input[name="spiel"]:checked').value;
+      kacheln.forEach(function (k) { k.classList.toggle('fe-aktiv', k.querySelector('input').checked); });
+    }
+    var g = standVon(SPIEL);
+    if (!g) return;
+    if (!kacheln.length) {
+      if (!g.offen) { zustand('cc-state-zu'); return; }
+      if (g.voll) { zustand('cc-state-voll'); return; }
+    }
+    var restMa = g.restStandard !== undefined ? g.restStandard : g.rest - VIP_N;
     var restVip = g.restVip !== undefined ? g.restVip : g.rest;
-    if (restVip < VIP_N) {
-      willVip.checked = false; willVip.disabled = true;
-      document.querySelector('label[for="cc-will-vip"]').textContent = 'VIP-Tickets: leider schon alle vergeben';
-      zeigeFelder();
-    }
-    if (restMa < MA_MIN) {
-      willMa.checked = false; willMa.disabled = true;
-      document.querySelector('label[for="cc-will-ma"]').textContent = 'Tickets für Mitarbeitende: leider schon alle vergeben';
-      zeigeFelder();
-    }
+    willVip.disabled = restVip < VIP_N;
+    labelVip.textContent = willVip.disabled ? 'VIP-Tickets: für dieses Spiel schon alle vergeben' : textVip;
+    if (willVip.disabled) willVip.checked = false;
+    willMa.disabled = restMa < MA_MIN;
+    labelMa.textContent = willMa.disabled ? 'Tickets für Mitarbeitende: für dieses Spiel schon alle vergeben' : textMa;
+    if (willMa.disabled) willMa.checked = false;
     maMax = Math.max(MA_MIN, Math.min(20, restMa));
     maInput.max = maMax;
     var hinweis = document.getElementById('cc-rest');
-    if (hinweis && restMa >= MA_MIN && restMa <= 40) hinweis.textContent = 'Noch ' + restMa + ' Plätze für Mitarbeitende frei.';
+    if (hinweis) hinweis.textContent = (!willMa.disabled && restMa <= 40) ? 'Noch ' + restMa + ' Plätze für Mitarbeitende frei.' : '';
+    zeigeFelder();
     setze(maInput.value);
+  }
+  kacheln.forEach(function (k) { k.querySelector('input').addEventListener('change', wendeStandAn); });
+  wendeStandAn();
+  fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
+    if (!s || s.ok !== true) return;
+    stand = s;
+    wendeStandAn();
   }).catch(function () { /* Formular bleibt offen, der Server prüft beim Absenden erneut */ });
 
   function meldung(text) {
@@ -879,6 +914,8 @@ window.goatcounter = { path: function (p) {
     }).then(function (antwort) {
       if (antwort.ok) {
         document.getElementById('cc-danke-mail').textContent = payload.ap_email;
+        var kal = document.querySelector('.cc-kalender[data-spiel="' + payload.spiel + '"]');
+        if (kal) kal.hidden = false;
         zustand('cc-state-danke');
         // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit der Ansprechperson, Haken gesetzt, abwählbar
         if (window.LoewenNewsletter) {

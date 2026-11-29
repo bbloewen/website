@@ -1,83 +1,84 @@
 {
-  "hinweis": "Firmen-Events: Jede Aktion mit \"online\": true bekommt eine eigene Seite unter /firmenevent/<slug>/ (Marko, 29.11.2026; vorher gab es nur eine Adresse für die eine aktive Aktion). Art \"firma\": ein Partner lädt Firmen mit Geschäftsführung (VIP) und Team ein, genau ein Spiel, dazu eine Team-Umfrage. Art \"persoenlich\": eine Person der Löwen lädt Einzelne ein, die eines von mehreren Spielen wählen (bis standardMax Personen, wahlweise VIP). Je Spiel stehen kontingentStandard und kontingentVip, anmeldeschluss (sonst zwei Tage vorher 14 Uhr), subevent (sonst aus data/heimspiele.json) und quota (pretix-Filter-Quota für den Gutschein). Die Aktion mit \"alteAdresse\": true übernimmt partner/basketballevent-einladung.html (Weiterleitung). Abgelaufene Aktionen bleiben mit \"online\": false als Beleg stehen. tools/build-basketballevent.py baut Seiten und data/firmenevent/<slug>.json, die n8n liest. Webhooks: firmenevent-kontingent, firmenevent-anmeldung (mit aktion und spiel), firmenevent-umfrage-*.",
+  "hinweis": "Firmen-Events: Jede Aktion mit \"online\": true bekommt eine eigene Seite unter /firmenevent/<slug>/ (Marko, 29.11.2026; vorher gab es nur eine Adresse für die eine aktive Aktion). Ein Partner oder eine Person lädt Firmen mit Geschäftsführung (VIP) und Team ein, dazu eine Team-Umfrage. Statt \"sponsor\" kann \"einladender\" (eine Person der Löwen, mit Brief in \"einladung\") stehen; bietet eine Aktion mehrere Spiele an, wählt die Firma eines. Je Spiel stehen kontingentStandard und kontingentVip, anmeldeschluss (sonst zwei Tage vorher 14 Uhr), subevent (sonst aus data/heimspiele.json) und quota (pretix-Filter-Quota für den Gutschein). Die Aktion mit \"alteAdresse\": true übernimmt partner/basketballevent-einladung.html (Weiterleitung). Abgelaufene Aktionen bleiben mit \"online\": false als Beleg stehen. tools/build-basketballevent.py baut Seiten und data/firmenevent/<slug>.json, die n8n liest. Webhooks: firmenevent-kontingent, firmenevent-anmeldung (mit aktion und spiel), firmenevent-umfrage-*.",
   "logoHinweis": "logoHoehe in Pixeln. Eine breite Wortmarke (crestcom, 7:1) trägt bei 28, ein kompaktes oder quadratisches Logo (Heiko Kühnst, 1,4:1) braucht 46, sonst ist der Schriftzug darunter nicht mehr lesbar. Ab 40 setzt der Generator zusätzlich die Klasse .cc-sponsor-hoch, die der Pille mehr Luft gibt.",
   "aktionen": [
     {
       "slug": "tact",
       "online": true,
-      "art": "persoenlich",
       "einladender": {
         "name": "Florian Gut",
-        "rolle": "Sportlicher Leiter, Basketball Löwen Erfurt",
+        "rolle": "Sportdirektor der Basketball Löwen Erfurt",
         "foto": "/assets/img/verantwortliche/fg-1.webp"
       },
       "einladung": {
-        "titel": "Seien Sie mein Gast bei den Basketball Löwen Erfurt.",
+        "titel": "Leistung live erleben: Ihr Team beim Basketball.",
         "anrede": "Guten Tag,",
         "brief": [
-          "vielen Dank für den schönen Abend und die guten Gespräche. Ich habe mich sehr über Ihr Interesse an den Basketball Löwen Erfurt gefreut.",
-          "Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Kommen Sie zu einem unserer Heimspiele in die Riethsporthalle, gern mit Begleitung. Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Die Tickets gehen auf uns.",
-          "Ich freue mich, Sie in der Halle wiederzusehen."
+          "vielen Dank für den schönen Abend und die guten Gespräche rund um Leistung im Sport und im Unternehmen.",
+          "Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Ich lade Sie und Ihr Team herzlich zu einem Heimspiel der Basketball Löwen Erfurt ein. Für die Geschäftsführung und eine Begleitung gibt es zwei VIP-Tickets mit Catering, dazu bis zu 20 Plätze für Ihre Mitarbeitenden direkt über unserer Bank.",
+          "Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen."
         ],
         "gruss": "Florian Gut"
       },
-      "standardMax": 2,
       "block": "F",
       "kategorie": "Kategorie 3",
+      "vipTickets": 2,
+      "maMin": 1,
+      "maMax": 20,
       "einlassVorlaufMinuten": 60,
       "spiele": [
         {
           "spiel": "2026-12-06",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2026-12-13",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-01-03",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-01-17",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-01-31",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-02-14",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-03-07",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-03-21",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         },
         {
           "spiel": "2027-03-28",
-          "kontingentStandard": 20,
-          "kontingentVip": 10,
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
           "quota": null
         }
       ],

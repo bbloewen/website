@@ -145,9 +145,7 @@ def lade_aktionen():
             continue
         if not re.fullmatch(r"[a-z0-9-]{2,40}", aktion["slug"]):
             raise SystemExit(f"data/firmenevents.json: Schlüssel \"{aktion['slug']}\" nur aus a-z, 0-9 und Bindestrich")
-        art = aktion.get("art", "firma")
-        if art not in ("firma", "persoenlich"):
-            raise SystemExit(f"data/firmenevents.json: unbekannte Art \"{art}\" bei {aktion['slug']}")
+        art = "firma"
         spiele = []
         for cfg in aktion.get("spiele", []):
             g = heim.get(cfg["spiel"])
@@ -158,11 +156,13 @@ def lade_aktionen():
             spiele.append({"heim": g, "cfg": cfg, "zeit": datum_teile(g, aktion, cfg)})
         if not spiele:
             raise SystemExit(f"data/firmenevents.json: {aktion['slug']} hat keine Spiele")
-        if art == "firma" and len(spiele) != 1:
-            raise SystemExit(f"data/firmenevents.json: {aktion['slug']}: eine Firmen-Einladung hat genau ein Spiel")
         spiele.sort(key=lambda x: datetime.strptime(x["heim"]["datum"], "%d.%m.%Y"))
         aktion = dict(aktion, art=art, _spiele=spiele)
-        if art == "firma":
+        if aktion.get("einladender"):
+            p = aktion["einladender"]
+            aktion["sponsor"] = {"name": p["name"], "kurz": p["name"], "website": url_einladung(aktion),
+                                 "ansprache": "Gast", "anspracheMehrzahl": "Gäste"}
+        if True:
             erstes = spiele[0]
             aktion["spiel"] = erstes["heim"]["slug"]
             aktion["anmeldeschluss"] = erstes["cfg"]["anmeldeschluss"]
@@ -262,6 +262,27 @@ def spielpanel(spiel, zeit, gegner):
       </div>"""
 
 
+def ortpanel(aktion):
+    """Statt des Spiel-Panels, wenn eine Aktion mehrere Heimspiele anbietet."""
+    erstes, letztes = aktion["_spiele"][0], aktion["_spiele"][-1]
+    return f"""      <div class="cc-match" aria-label="Ort und Ablauf">
+        <div class="cc-match-row">
+          <i data-lucide="calendar" class="icon-24"></i>
+          <div class="cc-match-text"><strong>{len(aktion["_spiele"])} Heimspiele zur Auswahl</strong><span>{erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}, Einlass eine Stunde vor dem Anpfiff</span></div>
+          <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
+        </div>
+        <div class="cc-match-row">
+          <i data-lucide="map-pin" class="icon-24"></i>
+          <div class="cc-match-text"><strong>{HALLE}</strong><span>{HALLE_ADRESSE}</span></div>
+          <a class="cc-match-link" href="{HALLE_MAPS}" target="_blank" rel="noopener" title="Route in Google Maps öffnen" aria-label="Route in Google Maps öffnen"><i data-lucide="navigation" class="icon-18"></i></a>
+        </div>
+        <div class="cc-match-row">
+          <i data-lucide="trophy" class="icon-24"></i>
+          <div class="cc-match-text"><strong>ProB, 2. Basketball Bundesliga</strong><span>Tickets kommen per E-Mail, am Spieltag zur Sicherheit noch einmal</span></div>
+        </div>
+      </div>"""
+
+
 def kalender_knoepfe(sp):
     """Kalendereintrag auf der Danke-Ansicht (Marko, 29.11.2026)."""
     return (f'          <p class="cc-kalender" data-spiel="{sp["heim"]["slug"]}"><i data-lucide="calendar-plus" class="icon-18"></i> '
@@ -272,11 +293,24 @@ def kalender_knoepfe(sp):
 def formular(aktion, zeit):
     s = aktion["sponsor"]
     kurz = html.escape(s["kurz"])
+    mehrere = len(aktion["_spiele"]) > 1
+    spielwahl = ""
+    if mehrere:
+        spielwahl = f"""
+          <fieldset class="fe-spiele">
+            <legend>Ihr Wunschspiel *</legend>
+{spiel_kacheln(aktion)}
+          </fieldset>"""
+    if mehrere:
+        kalender = "\n".join(kalender_knoepfe(sp).replace('class="cc-kalender"', 'class="cc-kalender" hidden') for sp in aktion["_spiele"])
+    else:
+        kalender = kalender_knoepfe(aktion["_spiele"][0])
+    abstimmung = "" if aktion.get("einladender") else f" und mit {kurz} abgestimmt werden"
     vip_wort_gross = "Zwei" if aktion["vipTickets"] == 2 else str(aktion["vipTickets"])
     return f"""      <div class="cc-form-card" id="anmeldung">
         <div class="cc-state" id="cc-state-zu" hidden>
           <h2 class="t-h4">Die Anmeldung ist geschlossen</h2>
-          <p class="t-body">Der Anmeldeschluss war am {zeit['schluss_kurz']}. Wenn Sie noch Interesse haben, schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>. Wir prüfen, was möglich ist.</p>
+          <p class="t-body">{"Für die angebotenen Spiele ist keine Anmeldung mehr möglich." if mehrere else "Der Anmeldeschluss war am " + zeit['schluss_kurz'] + "."} Wenn Sie noch Interesse haben, schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>. Wir prüfen, was möglich ist.</p>
         </div>
         <div class="cc-state" id="cc-state-voll" hidden>
           <h2 class="t-h4">Alle Tickets sind vergeben</h2>
@@ -286,15 +320,15 @@ def formular(aktion, zeit):
           <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
           <h2 class="t-h4">Vielen Dank, wir haben Ihre Anmeldung erhalten.</h2>
           <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>. Ihre Tickets erhalten Sie in wenigen Minuten in einer separaten E-Mail.</p>
-{kalender_knoepfe(aktion['_spiele'][0])}
+{kalender}
           <div id="cc-newsletter"></div>
         </div>
 
         <form id="cc-form" novalidate>
           <div class="cc-form-head">
             <h2 class="t-h4">Jetzt anmelden</h2>
-            <p>Anmeldeschluss: {zeit['schluss_lang']}</p>
-          </div>
+            <p>{"Anmeldung jeweils bis zwei Tage vor dem Spiel" if mehrere else "Anmeldeschluss: " + zeit['schluss_lang']}</p>
+          </div>{spielwahl}
           <input type="text" name="website" id="cc-website" class="cc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="umfrage" id="cc-umfrage" value="" />
 
@@ -371,7 +405,7 @@ def formular(aktion, zeit):
 
           <div class="field-checkbox cc-consent">
             <input type="checkbox" id="cc-datenschutz" name="datenschutz" required />
-            <label for="cc-datenschutz">Ich habe die <a href="/datenschutz.html#einladung-anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Abwicklung gespeichert und mit {kurz} abgestimmt werden. *</label>
+            <label for="cc-datenschutz">Ich habe die <a href="/datenschutz.html#einladung-anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Abwicklung gespeichert{abstimmung}. *</label>
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg btn-block" id="cc-submit">Verbindlich anmelden</button>
@@ -387,6 +421,16 @@ def erwartung(aktion):
     s = aktion["sponsor"]
     kurz = html.escape(s["kurz"])
     name = html.escape(s["name"])
+    if aktion.get("einladender"):
+        kosten_kachel = f"""            <h3 class="t-h4">Sie sind unser Gast</h3>
+          </div>
+          <p class="t-body-sm">Die Basketball Löwen Erfurt laden Sie ein. Für Ihr Unternehmen sind die Tickets kostenlos, ohne versteckte Gebühren und ohne Verpflichtung.</p>
+          <a class="card-link mt-2" href="/club/organisation.html">Wer wir sind <i data-lucide="arrow-right" class="icon-14"></i></a>"""
+    else:
+        kosten_kachel = f"""            <h3 class="t-h4">Kostenlos durch {kurz}</h3>
+          </div>
+          <p class="t-body-sm">{name} trägt die Kosten. Für Ihr Unternehmen sind die Tickets kostenlos, ohne versteckte Gebühren und ohne Verpflichtung.</p>
+          <a class="card-link mt-2" href="{s['website']}" target="_blank" rel="noopener">Mehr zu {kurz} <i data-lucide="arrow-up-right" class="icon-14"></i></a>"""
     vip = "zwei" if aktion["vipTickets"] == 2 else str(aktion["vipTickets"])
     return f"""  <section class="section bg-subtle" id="erwartung">
     <div class="container">
@@ -420,10 +464,7 @@ def erwartung(aktion):
         <div class="info-tile info-tile-row info-tile-row-divided">
           <div class="info-tile-row-head">
             <div class="tile-icon"><i data-lucide="heart-handshake"></i></div>
-            <h3 class="t-h4">Kostenlos durch {kurz}</h3>
-          </div>
-          <p class="t-body-sm">{name} trägt die Kosten. Für Ihr Unternehmen sind die Tickets kostenlos, ohne versteckte Gebühren und ohne Verpflichtung.</p>
-          <a class="card-link mt-2" href="{s['website']}" target="_blank" rel="noopener">Mehr zu {kurz} <i data-lucide="arrow-up-right" class="icon-14"></i></a>
+{kosten_kachel}
         </div>
       </div>
       <p class="t-body cc-hall-note">Die Riethsporthalle fasst 1.580 Zuschauerinnen und Zuschauer und ist bei Heimspielen im Schnitt mit über 1.100 gefüllt. Sie sitzen mittendrin, nicht daneben.</p>
@@ -432,22 +473,28 @@ def erwartung(aktion):
 
 
 def faq(aktion, zeit):
+    gast = bool(aktion.get("einladender"))
+    mehrere = len(aktion["_spiele"]) > 1
     s = aktion["sponsor"]
     kurz = html.escape(s["kurz"])
     name = html.escape(s["name"])
     fragen = [
         ("Was kostet die Teilnahme für unser Unternehmen?",
-         f"Nichts. {name} lädt Sie ein und trägt die Kosten für die VIP-Tickets der Geschäftsführung "
-         f"und ihrer Begleitung sowie für die Tickets Ihrer Mitarbeitenden."),
+         ("Nichts. Die Basketball Löwen Erfurt laden Sie ein, die VIP-Tickets für Geschäftsführung und Begleitung "
+          "und die Tickets Ihrer Mitarbeitenden sind kostenlos.") if gast else
+         (f"Nichts. {name} lädt Sie ein und trägt die Kosten für die VIP-Tickets der Geschäftsführung "
+          f"und ihrer Begleitung sowie für die Tickets Ihrer Mitarbeitenden.")),
         ("Wie viele Tickets können wir anfordern?",
          f"Zwei VIP-Tickets für die Geschäftsführung und eine Begleitung, dazu {aktion['maMin']} bis "
-         f"{aktion['maMax']} Tickets für Mitarbeitende in Block {aktion['block']} ({aktion['kategorie']}). "
-         f"Insgesamt gibt es für die Aktion {aktion['kontingent']} Tickets."),
+         f"{aktion['maMax']} Tickets für Mitarbeitende in Block {aktion['block']} ({aktion['kategorie']}). "  +
+         (f"Die Plätze sind je Spiel begrenzt." if mehrere else f"Insgesamt gibt es für die Aktion {aktion['kontingent']} Tickets.")),
         ("Wie bekommen wir die Tickets?",
-         f"Wir stimmen Ihre Anmeldung mit {kurz} ab und senden die Tickets per E-Mail an Ihren "
-         f"Ansprechpartner. Er kann sie an die Mitarbeitenden weitergeben."),
+         ("Wenige Minuten nach der Anmeldung kommen die Tickets per E-Mail an Ihren Ansprechpartner. "
+          "Er kann sie an die Mitarbeitenden weitergeben. Am Spieltag schicken wir sie zur Sicherheit noch einmal.") if gast else
+         (f"Wir stimmen Ihre Anmeldung mit {kurz} ab und senden die Tickets per E-Mail an Ihren "
+          f"Ansprechpartner. Er kann sie an die Mitarbeitenden weitergeben.")),
         ("Wann sollten wir in der Halle sein?",
-         f"Die Riethsporthalle öffnet um {zeit['einlass']} Uhr, der Anpfiff ist um {zeit['zeit']} Uhr. "
+         ("Die Riethsporthalle öffnet eine Stunde vor dem Anpfiff. " if mehrere else f"Die Riethsporthalle öffnet um {zeit['einlass']} Uhr, der Anpfiff ist um {zeit['zeit']} Uhr. ") +
          f"Wer rechtzeitig kommt, kann vor dem Spiel an der Regelkunde teilnehmen und sich in Ruhe "
          f"umsehen. Nach dem Spiel gibt es das Meet &amp; Greet mit den Profispielern."),
         ("Gibt es ein Meet &amp; Greet mit den Profispielern?",
@@ -460,7 +507,7 @@ def faq(aktion, zeit):
          f"Die Riethsporthalle liegt in der {HALLE_ADRESSE}. "
          f'<a href="{HALLE_MAPS}" target="_blank" rel="noopener">Route in Google Maps öffnen</a>.'),
         ("Bis wann müssen wir uns anmelden?",
-         f"Anmeldeschluss ist {zeit['schluss_lang']}. Das Kontingent wird in der Reihenfolge der "
+         ("Jeweils bis zwei Tage vor dem Spiel, 14 Uhr. " if mehrere else f"Anmeldeschluss ist {zeit['schluss_lang']}. ") + "Das Kontingent wird in der Reihenfolge der "
          f"Anmeldungen vergeben, eine frühe Anmeldung lohnt sich also."),
     ]
     zeilen = "\n".join(
@@ -507,12 +554,16 @@ def slider():
 def skript_einladung(aktion, spiel, zeit):
     """Das Inline-Skript der Landingpage: Formular, Kontingent, Team-Umfrage, Slider."""
     s = aktion["sponsor"]
+    if len(aktion["_spiele"]) > 1:
+        wann = "Heimspiel nach Wahl"
+        betreff = "Wer kommt mit zum Basketball?"
+    else:
+        wann = f"{zeit['wochentag']}, {zeit['datum']}, {zeit['zeit']} Uhr"
+        betreff = f"Wer kommt mit zum Basketball? {zeit['wochentag']}, {zeit['datum']}"
     teiltext = (
         f"Hey, wer hat Lust mitzukommen? Wir sind von {s['name']} zum Basketball eingeladen: "
-        f"Basketball Löwen Erfurt, {zeit['wochentag']}, {zeit['datum']}, {zeit['zeit']} Uhr, "
-        f"{HALLE}. Bitte kurz abstimmen: "
+        f"Basketball Löwen Erfurt, {wann}, {HALLE}. Bitte kurz abstimmen: "
     )
-    betreff = f"Wer kommt mit zum Basketball? {zeit['wochentag']}, {zeit['datum']}"
     return f"""<script>
 (function () {{
   var API = 'https://ticketing.basketball-loewen.com/webhook/';
@@ -596,30 +647,65 @@ def skript_einladung(aktion, spiel, zeit):
     form.hidden = true;
   }}
 
-  // Stand des Kontingents: schließt das Formular, wenn der Anmeldeschluss vorbei oder alles vergeben ist.
-  fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
-    if (!s || s.ok !== true) return;
-    // Seit 29.11.2026: Stand je Spiel, Standard und VIP getrennt gezaehlt
-    var g = (s.spiele && s.spiele[SPIEL]) || s;
-    if (!g.offen) {{ zustand('cc-state-zu'); return; }}
-    if (g.voll) {{ zustand('cc-state-voll'); return; }}
-    var restMa = g.restStandard !== undefined ? g.restStandard : g.rest - (willVip.checked ? VIP_N : 0);
+  // Stand des Kontingents je Spiel (seit 29.11.2026 Standard und VIP getrennt). Schließt das Formular, wenn kein
+  // Spiel mehr offen ist; bei mehreren Spielen wechselt die Auswahl auf das nächste offene.
+  var kacheln = Array.prototype.slice.call(document.querySelectorAll('.fe-spiel'));
+  var labelVip = document.querySelector('label[for="cc-will-vip"]');
+  var labelMa = document.querySelector('label[for="cc-will-ma"]');
+  var textVip = labelVip.textContent, textMa = labelMa.textContent;
+  var stand = null;
+  kacheln.forEach(function (k) {{
+    if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
+  }});
+  function standVon(slug) {{ return stand ? ((stand.spiele && stand.spiele[slug]) || (kacheln.length ? null : stand)) : null; }}
+  function wendeStandAn() {{
+    if (kacheln.length) {{
+      var offen = 0;
+      kacheln.forEach(function (k) {{
+        var g = standVon(k.getAttribute('data-spiel'));
+        var r = k.querySelector('input');
+        var zu = k.classList.contains('fe-zu') || (g && (!g.offen || g.voll || (g.restStandard < MA_MIN && g.restVip < VIP_N)));
+        r.disabled = !!zu;
+        k.classList.toggle('fe-voll', !!zu);
+        k.querySelector('.fe-spiel-rest').textContent = zu ? ((k.classList.contains('fe-zu') || (g && !g.offen)) ? 'Anmeldung geschlossen' : 'ausgebucht')
+          : (g && g.restStandard <= 30 ? 'noch ' + g.restStandard + ' Plätze' : '');
+        if (!zu) offen++;
+      }});
+      if (!offen) {{ zustand('cc-state-zu'); return; }}
+      var gew = form.querySelector('input[name="spiel"]:checked');
+      if (!gew || gew.disabled) {{
+        for (var i = 0; i < kacheln.length; i++) {{ var ri = kacheln[i].querySelector('input'); if (!ri.disabled) {{ ri.checked = true; break; }} }}
+      }}
+      SPIEL = form.querySelector('input[name="spiel"]:checked').value;
+      kacheln.forEach(function (k) {{ k.classList.toggle('fe-aktiv', k.querySelector('input').checked); }});
+    }}
+    var g = standVon(SPIEL);
+    if (!g) return;
+    if (!kacheln.length) {{
+      if (!g.offen) {{ zustand('cc-state-zu'); return; }}
+      if (g.voll) {{ zustand('cc-state-voll'); return; }}
+    }}
+    var restMa = g.restStandard !== undefined ? g.restStandard : g.rest - VIP_N;
     var restVip = g.restVip !== undefined ? g.restVip : g.rest;
-    if (restVip < VIP_N) {{
-      willVip.checked = false; willVip.disabled = true;
-      document.querySelector('label[for="cc-will-vip"]').textContent = 'VIP-Tickets: leider schon alle vergeben';
-      zeigeFelder();
-    }}
-    if (restMa < MA_MIN) {{
-      willMa.checked = false; willMa.disabled = true;
-      document.querySelector('label[for="cc-will-ma"]').textContent = 'Tickets für Mitarbeitende: leider schon alle vergeben';
-      zeigeFelder();
-    }}
+    willVip.disabled = restVip < VIP_N;
+    labelVip.textContent = willVip.disabled ? 'VIP-Tickets: für dieses Spiel schon alle vergeben' : textVip;
+    if (willVip.disabled) willVip.checked = false;
+    willMa.disabled = restMa < MA_MIN;
+    labelMa.textContent = willMa.disabled ? 'Tickets für Mitarbeitende: für dieses Spiel schon alle vergeben' : textMa;
+    if (willMa.disabled) willMa.checked = false;
     maMax = Math.max(MA_MIN, Math.min({aktion['maMax']}, restMa));
     maInput.max = maMax;
     var hinweis = document.getElementById('cc-rest');
-    if (hinweis && restMa >= MA_MIN && restMa <= 40) hinweis.textContent = 'Noch ' + restMa + ' Plätze für Mitarbeitende frei.';
+    if (hinweis) hinweis.textContent = (!willMa.disabled && restMa <= 40) ? 'Noch ' + restMa + ' Plätze für Mitarbeitende frei.' : '';
+    zeigeFelder();
     setze(maInput.value);
+  }}
+  kacheln.forEach(function (k) {{ k.querySelector('input').addEventListener('change', wendeStandAn); }});
+  wendeStandAn();
+  fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
+    if (!s || s.ok !== true) return;
+    stand = s;
+    wendeStandAn();
   }}).catch(function () {{ /* Formular bleibt offen, der Server prüft beim Absenden erneut */ }});
 
   function meldung(text) {{
@@ -697,6 +783,8 @@ def skript_einladung(aktion, spiel, zeit):
     }}).then(function (antwort) {{
       if (antwort.ok) {{
         document.getElementById('cc-danke-mail').textContent = payload.ap_email;
+        var kal = document.querySelector('.cc-kalender[data-spiel="' + payload.spiel + '"]');
+        if (kal) kal.hidden = false;
         zustand('cc-state-danke');
         // Newsletter (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt mit der Ansprechperson, Haken gesetzt, abwählbar
         if (window.LoewenNewsletter) {{
@@ -907,15 +995,32 @@ def baue_einladung(aktion, spiel, zeit):
             f"Plätze für bis zu {aktion['maMax']} Mitarbeitende, dazu Regelkunde und Meet &amp; Greet "
             f"mit den Profispielern. Für Ihr Unternehmen kostenlos.")
 
+    if aktion.get("einladender"):
+        p = aktion["einladender"]
+        e = aktion["einladung"]
+        absaetze = ([e["anrede"]] if e.get("anrede") else []) + list(e["brief"])
+        brief = "\n".join(f'          <p>{absatz}</p>' for absatz in absaetze)
+        intro = f"""        {person_pille(p)}
+        <h1>{e["titel"]}</h1>
+        <div class="fe-brief">
+{brief}
+          <p class="fe-gruss">{html.escape(e.get("gruss", p["name"]))}<span>{html.escape(p.get("rolle", ""))}</span></p>
+        </div>"""
+        description = (f"Einladung von {p['name']}, Basketball Löwen Erfurt: Ihr Team live beim Heimspiel. "
+                       f"VIP-Tickets und Plätze für Mitarbeitende, Spiel nach Wahl.")[:158]
+    else:
+        intro = f"""        {sponsor_pille(s)}
+        <h1><span class="kw">Firmenevent in Erfurt:<span class="swoosh" aria-hidden="true"></span></span> Ihr Team live beim Basketball.</h1>
+        <p class="lead">{lead}</p>"""
+    panel = ortpanel(aktion) if len(aktion["_spiele"]) > 1 else spielpanel(spiel, zeit, gegner)
+
     hero = f"""  <section class="hero-photo hero-firmenevent hero-static">
     <div class="container cc-hero-grid">
       <div class="cc-hero-intro">
-        {sponsor_pille(s)}
-        <h1><span class="kw">Firmenevent in Erfurt:<span class="swoosh" aria-hidden="true"></span></span> Ihr Team live beim Basketball.</h1>
-        <p class="lead">{lead}</p>
+{intro}
       </div>
 
-{spielpanel(spiel, zeit, gegner)}
+{panel}
 
 {formular(aktion, zeit)}
     </div>
@@ -991,6 +1096,13 @@ def baue_einladung(aktion, spiel, zeit):
 
 def baue_umfrage(aktion, spiel, zeit):
     s = aktion["sponsor"]
+    if len(aktion["_spiele"]) > 1:
+        fakten = (f"            <span>Heimspiel nach Wahl, {aktion['_spiele'][0]['zeit']['datum'][:6]} bis {aktion['_spiele'][-1]['zeit']['datum']}</span>\n"
+                  f"            <span>{HALLE}, {HALLE_ADRESSE}</span>")
+    else:
+        fakten = (f"            <span>{zeit['wochentag']}, {zeit['datum']} · {zeit['zeit']} Uhr</span>\n"
+                  f"            <span>{HALLE}, {HALLE_ADRESSE}</span>\n"
+                  f"            <span>Basketball Löwen Erfurt gegen {html.escape(spiel['gegner'])}</span>")
     name = html.escape(s["name"])
     gegner = html.escape(spiel["gegner"])
 
@@ -1019,9 +1131,7 @@ def baue_umfrage(aktion, spiel, zeit):
           <h1 class="t-h2">Hey, wer hat Lust mitzukommen?</h1>
           <p class="t-body">Unser Unternehmen ist von <a href="{s['website']}" target="_blank" rel="noopener">{name}</a> zum Heimspiel der Basketball Löwen Erfurt eingeladen. Bitte sagen Sie kurz zu oder ab.</p>
           <div class="cc-vote-facts">
-            <span>{zeit['wochentag']}, {zeit['datum']} · {zeit['zeit']} Uhr</span>
-            <span>{HALLE}, {HALLE_ADRESSE}</span>
-            <span>Basketball Löwen Erfurt gegen {gegner}</span>
+{fakten}
           </div>
 
           <div id="cc-vote-form">
@@ -1062,7 +1172,7 @@ def baue_umfrage(aktion, spiel, zeit):
     kopf = KOPF.format(
         titel="Wer kommt mit? Team-Umfrage — Basketball Löwen Erfurt",
         description=html.escape(
-            f"Team-Umfrage zur Einladung von {s['name']}: Wer kommt am {zeit['datum']} mit zum "
+            f"Team-Umfrage zur Einladung von {s['name']}: Wer kommt " + ("" if len(aktion["_spiele"]) > 1 else f"am {zeit['datum']} ") + "mit zum "
             f"Heimspiel der Basketball Löwen Erfurt?", quote=True),
         robots='<meta name="robots" content="noindex, follow" />\n',
         css_version=css_version(),
@@ -1189,16 +1299,13 @@ def skript_umfrage(aktion):
 </script>"""
 
 
-# ------------------------------------------------- Persoenliche Einladung (Art "persoenlich")
+# ------------------------------------------------- Einladung durch eine Person, mehrere Spiele
 #
-# Seit 29.11.2026 (Marko): Neben der Firmen-Einladung (ein Partner laedt Firmen
-# samt Team ein) gibt es die persoenliche Einladung. Eine Person der Basketball
-# Loewen Erfurt laedt Einzelne ein, zum Beispiel Florian Gut die Gaeste eines
-# Abends, an dem er einen Vortrag gehalten hat. Jeder Gast waehlt eines von
-# mehreren Heimspielen und meldet sich mit bis zu "standardMax" Personen an.
-# Gibt es fuer ein Spiel ein VIP-Kontingent, kann er stattdessen VIP waehlen.
-# Ansprache immer "Sie". Der Anlass steht nur im Brieftext (Daten), nicht in
-# Adresse, Titel oder Ueberschrift.
+# Seit 29.11.2026 (Marko): Statt eines Partners kann eine Person der Basketball
+# Loewen Erfurt einladen ("einladender" statt "sponsor", z. B. Florian Gut nach
+# seinem Vortrag beim TACT). Foto statt Logo, ein kurzer Brief statt des Leads.
+# Das Angebot bleibt dasselbe: VIP fuer die Geschaeftsfuehrung und Plaetze fuer
+# Mitarbeitende. Bietet eine Aktion mehrere Heimspiele an, waehlt die Firma eines.
 
 def person_pille(p):
     return (
@@ -1214,9 +1321,8 @@ def spiel_kacheln(aktion):
     zeilen = []
     for i, sp in enumerate(aktion["_spiele"]):
         g, z, cfg = sp["heim"], sp["zeit"], sp["cfg"]
-        vip = int(cfg.get("kontingentVip", 0))
         zeilen.append(
-            f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-vip="{vip}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}">\n'
+            f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}">\n'
             f'              <input type="radio" name="spiel" value="{g["slug"]}"{" checked" if i == 0 else ""} />\n'
             f'              <span class="fe-spiel-datum">{z["kurz"]}</span>\n'
             f'              <span class="fe-spiel-gegner">gegen {html.escape(g["gegner"])}</span>\n'
@@ -1224,335 +1330,6 @@ def spiel_kacheln(aktion):
             f'            </label>'
         )
     return "\n".join(zeilen)
-
-
-def formular_persoenlich(aktion):
-    p = aktion["einladender"]
-    n_max = int(aktion.get("standardMax", 2))
-    hat_vip = any(int(sp["cfg"].get("kontingentVip", 0)) > 0 for sp in aktion["_spiele"])
-    vip_feld = ""
-    if hat_vip:
-        vip_feld = """          <div class="field-checkbox cc-wahl" id="fe-vip-zeile">
-            <input type="checkbox" id="fe-vip" name="vip" />
-            <label for="fe-vip">Lieber in den VIP-Bereich mit Catering (wenige Plätze)</label>
-          </div>
-"""
-    kalender = "\n".join(kalender_knoepfe(sp).replace('class="cc-kalender"', 'class="cc-kalender" hidden') for sp in aktion["_spiele"])
-    return f"""      <div class="cc-form-card" id="anmeldung">
-        <div class="cc-state" id="cc-state-zu" hidden>
-          <h2 class="t-h4">Die Anmeldung ist geschlossen</h2>
-          <p class="t-body">Für die angebotenen Spiele ist keine Anmeldung mehr möglich. Schreiben Sie uns gern an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>.</p>
-        </div>
-        <div class="cc-state" id="cc-state-danke" hidden>
-          <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
-          <h2 class="t-h4">Vielen Dank, wir freuen uns auf Sie.</h2>
-          <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>. Ihre Tickets erhalten Sie in wenigen Minuten in einer separaten E-Mail.</p>
-{kalender}
-          <div id="cc-newsletter"></div>
-        </div>
-
-        <form id="cc-form" novalidate>
-          <div class="cc-form-head">
-            <h2 class="t-h4">Spiel wählen und anmelden</h2>
-            <p>Anmeldung jeweils bis zwei Tage vor dem Spiel</p>
-          </div>
-          <input type="text" name="website" id="cc-website" class="cc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <fieldset class="fe-spiele">
-            <legend>Ihr Wunschspiel *</legend>
-{spiel_kacheln(aktion)}
-          </fieldset>
-          <div class="cc-row">
-            <div class="field">
-              <label for="fe-vorname">Vorname *</label>
-              <input type="text" id="fe-vorname" name="vorname" autocomplete="given-name" required />
-            </div>
-            <div class="field">
-              <label for="fe-nachname">Nachname *</label>
-              <input type="text" id="fe-nachname" name="nachname" autocomplete="family-name" required />
-            </div>
-          </div>
-          <div class="cc-row">
-            <div class="field">
-              <label for="fe-mail">E-Mail *</label>
-              <input type="email" id="fe-mail" name="email" autocomplete="email" required />
-            </div>
-            <div class="field">
-              <label for="fe-firma">Firma</label>
-              <input type="text" id="fe-firma" name="firma" autocomplete="organization" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="fe-anzahl">Personen</label>
-            <select id="fe-anzahl" name="anzahl">
-{"".join(f'              <option value="{i}"{" selected" if i == n_max else ""}>{"Nur ich" if i == 1 else ("Ich und eine Begleitung" if i == 2 else f"Ich und {i - 1} Begleitungen")}</option>{chr(10)}' for i in range(1, n_max + 1))}            </select>
-          </div>
-{vip_feld}          <div class="field-checkbox cc-consent">
-            <input type="checkbox" id="cc-datenschutz" name="datenschutz" required />
-            <label for="cc-datenschutz">Ich habe die <a href="/datenschutz.html#einladung-anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Abwicklung der Einladung gespeichert werden. *</label>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg btn-block" id="cc-submit">Verbindlich anmelden</button>
-          <div class="form-status error" id="cc-error" role="alert"></div>
-          <p class="cc-form-hint cc-form-help">Fragen? Schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>.</p>
-        </form>
-      </div>"""
-
-
-def skript_persoenlich(aktion):
-    n_max = int(aktion.get("standardMax", 2))
-    return f"""<script>
-(function () {{
-  var API = 'https://ticketing.basketball-loewen.com/webhook/';
-  var AKTION = '{quote(aktion["slug"])}';
-  var N_MAX = {n_max};
-  var form = document.getElementById('cc-form');
-  var errorBox = document.getElementById('cc-error');
-  var submitBtn = document.getElementById('cc-submit');
-  var anzahl = document.getElementById('fe-anzahl');
-  var vip = document.getElementById('fe-vip');
-  var vipZeile = document.getElementById('fe-vip-zeile');
-  var kacheln = Array.prototype.slice.call(document.querySelectorAll('.fe-spiel'));
-  var geladen = Date.now();
-  var params = new URLSearchParams(location.search);
-  var quelle = params.get('ref') || params.get('utm_source') || '';
-  var stand = {{}};
-
-  function gewaehlt() {{ var r = form.querySelector('input[name="spiel"]:checked'); return r ? r.value : ''; }}
-  function kachel(slug) {{ for (var i = 0; i < kacheln.length; i++) if (kacheln[i].getAttribute('data-spiel') === slug) return kacheln[i]; return null; }}
-  function zustand(id) {{ document.getElementById(id).hidden = false; form.hidden = true; }}
-
-  // Anmeldeschluss je Spiel schon im Browser, der Server prüft beim Absenden erneut
-  kacheln.forEach(function (k) {{
-    if (Date.now() > new Date(k.getAttribute('data-schluss')).getTime()) k.classList.add('fe-zu');
-  }});
-
-  function aktualisiere() {{
-    var offen = 0;
-    kacheln.forEach(function (k) {{
-      var g = stand[k.getAttribute('data-spiel')];
-      var r = k.querySelector('input');
-      var rest = k.querySelector('.fe-spiel-rest');
-      var zu = k.classList.contains('fe-zu') || (g && (!g.offen || g.restStandard + g.restVip < 1));
-      r.disabled = !!zu;
-      k.classList.toggle('fe-voll', !!zu);
-      rest.textContent = zu ? (k.classList.contains('fe-zu') || (g && !g.offen) ? 'Anmeldung geschlossen' : 'ausgebucht')
-        : (g && g.restStandard <= 20 ? 'noch ' + g.restStandard + ' Plätze' : '');
-      if (!zu) offen++;
-    }});
-    if (!offen) {{ zustand('cc-state-zu'); return; }}
-    if (!gewaehlt() || form.querySelector('input[name="spiel"]:checked').disabled) {{
-      for (var i = 0; i < kacheln.length; i++) {{ var r = kacheln[i].querySelector('input'); if (!r.disabled) {{ r.checked = true; break; }} }}
-    }}
-    kacheln.forEach(function (k) {{ k.classList.toggle('fe-aktiv', k.querySelector('input').checked); }});
-    if (vipZeile) {{
-      var k = kachel(gewaehlt());
-      var g = stand[gewaehlt()];
-      var vipFrei = k && Number(k.getAttribute('data-vip')) > 0 && (!g || g.restVip >= Number(anzahl.value));
-      vipZeile.hidden = !vipFrei;
-      if (!vipFrei) vip.checked = false;
-    }}
-  }}
-  form.addEventListener('change', aktualisiere);
-  aktualisiere();
-
-  fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
-    if (!s || s.ok !== true || !s.spiele) return;
-    stand = s.spiele;
-    aktualisiere();
-  }}).catch(function () {{ /* Formular bleibt offen, der Server prüft beim Absenden erneut */ }});
-
-  function meldung(text) {{ errorBox.textContent = text; errorBox.classList.add('visible'); }}
-  var MAILMUSTER = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/;
-  var FELDNAMEN = {{ spiel: 'das Spiel', ap_vorname: 'Vorname', ap_nachname: 'Nachname', ansprechpartner: 'Name', ap_email: 'E-Mail', anzahl: 'Personen', datenschutz: 'Einverständnis zum Datenschutz' }};
-
-  form.addEventListener('submit', function (e) {{
-    e.preventDefault();
-    errorBox.classList.remove('visible');
-    var fehlt = [];
-    if (!gewaehlt()) fehlt.push(FELDNAMEN.spiel);
-    if (!form.vorname.value.trim()) fehlt.push(FELDNAMEN.ap_vorname);
-    if (!form.nachname.value.trim()) fehlt.push(FELDNAMEN.ap_nachname);
-    if (!MAILMUSTER.test(form.email.value.trim())) fehlt.push(FELDNAMEN.ap_email);
-    if (!form.datenschutz.checked) fehlt.push(FELDNAMEN.datenschutz);
-    if (fehlt.length) {{ meldung('Bitte prüfen Sie: ' + fehlt.join(', ') + '.'); return; }}
-
-    var n = Math.max(1, Math.min(N_MAX, parseInt(anzahl.value, 10) || 1));
-    var istVip = !!(vip && vip.checked && !vipZeile.hidden);
-    var payload = {{
-      aktion: AKTION,
-      spiel: gewaehlt(),
-      firma: form.firma.value.trim(),
-      ansprechpartner: [form.vorname.value.trim(), form.nachname.value.trim()].join(' '),
-      ap_vorname: form.vorname.value.trim(),
-      ap_nachname: form.nachname.value.trim(),
-      ap_email: form.email.value.trim(),
-      ap_telefon: '',
-      anzahl: n,
-      vip: istVip,
-      vip_anzahl: istVip ? n : 0,
-      mitarbeitende: istVip ? 0 : n,
-      datenschutz: true,
-      quelle: quelle,
-      website: form.website.value,
-      elapsedMs: Date.now() - geladen
-    }};
-    submitBtn.disabled = true;
-    var label = submitBtn.textContent;
-    submitBtn.textContent = 'Wird gesendet …';
-    fetch(API + 'firmenevent-anmeldung', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(payload) }})
-      .then(function (res) {{ if (!res.ok) throw new Error('Serverfehler'); return res.json(); }})
-      .then(function (a) {{
-        if (a.ok) {{
-          document.getElementById('cc-danke-mail').textContent = payload.ap_email;
-          var kal = document.querySelector('.cc-kalender[data-spiel="' + payload.spiel + '"]');
-          if (kal) kal.hidden = false;
-          zustand('cc-state-danke');
-          if (window.LoewenNewsletter) {{
-            LoewenNewsletter.anbieten(document.getElementById('cc-newsletter'), {{ vorname: payload.ap_vorname, email: payload.ap_email, sie: true, quelle: 'firmenevent-' + AKTION }});
-          }}
-          if (window.goatcounter && window.goatcounter.count) {{
-            window.goatcounter.count({{ path: 'firmenevent-anmeldung-' + AKTION, title: 'Firmenevent Anmeldung', event: true }});
-          }}
-          document.getElementById('anmeldung').scrollIntoView({{ behavior: 'smooth', block: 'center' }});
-          return;
-        }}
-        if (a.grund === 'geschlossen') {{ meldung('Für dieses Spiel ist die Anmeldung schon geschlossen. Bitte wählen Sie ein anderes Spiel.'); return; }}
-        if (a.grund === 'kontingent') {{
-          meldung(a.art === 'vip' ? 'Die VIP-Plätze für dieses Spiel sind leider vergeben. Sie können sich ohne VIP anmelden.'
-            : 'Für dieses Spiel reichen die Plätze leider nicht mehr. Bitte wählen Sie ein anderes Spiel oder weniger Personen.');
-          return;
-        }}
-        var liste = (a.fehler || []).map(function (f) {{ return FELDNAMEN[f] || f; }});
-        meldung('Bitte prüfen Sie: ' + (liste.length ? liste.join(', ') : 'Ihre Angaben') + '.');
-      }})
-      .catch(function () {{ meldung('Das Senden hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie uns an tickets@basketball-loewen.com.'); }})
-      .then(function () {{ submitBtn.disabled = false; submitBtn.textContent = label; }});
-  }});
-
-  var track = document.getElementById('cc-slider-track');
-  function schritt(richtung) {{
-    var slide = track.querySelector('.cc-slide');
-    var breite = slide ? slide.getBoundingClientRect().width + 14 : 400;
-    track.scrollBy({{ left: richtung * breite, behavior: 'smooth' }});
-  }}
-  document.querySelector('.cc-slider-arrow.prev').addEventListener('click', function () {{ schritt(-1); }});
-  document.querySelector('.cc-slider-arrow.next').addEventListener('click', function () {{ schritt(1); }});
-}})();
-</script>"""
-
-
-def baue_persoenlich(aktion):
-    p = aktion["einladender"]
-    e = aktion["einladung"]
-    erstes, letztes = aktion["_spiele"][0], aktion["_spiele"][-1]
-    n_max = int(aktion.get("standardMax", 2))
-    absaetze = ([e["anrede"]] if e.get("anrede") else []) + list(e["brief"])
-    brief = "\n".join(f'          <p>{absatz}</p>' for absatz in absaetze)
-    hero = f"""  <section class="hero-photo hero-firmenevent hero-static">
-    <div class="container cc-hero-grid">
-      <div class="cc-hero-intro">
-        {person_pille(p)}
-        <h1>{e["titel"]}</h1>
-        <div class="fe-brief">
-{brief}
-          <p class="fe-gruss">{html.escape(e.get("gruss", p["name"]))}<span>{html.escape(p.get("rolle", ""))}</span></p>
-        </div>
-      </div>
-
-      <div class="cc-match" aria-label="Ort und Ablauf">
-        <div class="cc-match-row">
-          <i data-lucide="map-pin" class="icon-24"></i>
-          <div class="cc-match-text"><strong>{HALLE}</strong><span>{HALLE_ADRESSE}</span></div>
-          <a class="cc-match-link" href="{HALLE_MAPS}" target="_blank" rel="noopener" title="Route in Google Maps öffnen" aria-label="Route in Google Maps öffnen"><i data-lucide="navigation" class="icon-18"></i></a>
-        </div>
-        <div class="cc-match-row">
-          <i data-lucide="clock" class="icon-24"></i>
-          <div class="cc-match-text"><strong>Einlass eine Stunde vor dem Anpfiff</strong><span>Tickets kommen per E-Mail, einfach am Einlass vorzeigen</span></div>
-        </div>
-        <div class="cc-match-row">
-          <i data-lucide="trophy" class="icon-24"></i>
-          <div class="cc-match-text"><strong>ProB, 2. Basketball Bundesliga</strong><span>{len(aktion["_spiele"])} Heimspiele zur Auswahl, {erstes["zeit"]["datum"][:6]} bis {letztes["zeit"]["datum"]}</span></div>
-          <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
-        </div>
-      </div>
-
-{formular_persoenlich(aktion)}
-    </div>
-  </section>"""
-
-    erwartung_p = f"""  <section class="section bg-subtle" id="erwartung">
-    <div class="container">
-      <span class="eyebrow">Ihr Abend</span>
-      <h2 class="t-h2 mb-5">Was Sie erwartet</h2>
-      <div class="grid-3">
-        <div class="info-tile info-tile-row info-tile-row-divided">
-          <div class="info-tile-row-head">
-            <div class="tile-icon"><i data-lucide="flame"></i></div>
-            <h3 class="t-h4">Stimmung in der Riethsporthalle</h3>
-          </div>
-          <p class="t-body-sm">Über 1.100 Zuschauerinnen und Zuschauer im Schnitt, Musik, Licht und Basketball aus nächster Nähe. Sie sitzen in Block {aktion.get("block", "F")}, direkt über der Bank der Löwen.</p>
-        </div>
-        <div class="info-tile info-tile-row info-tile-row-divided">
-          <div class="info-tile-row-head">
-            <div class="tile-icon"><i data-lucide="book-open"></i></div>
-            <h3 class="t-h4">Regelkunde vor dem Anpfiff</h3>
-          </div>
-          <p class="t-body-sm">Basketball ist neu für Sie? Wer rechtzeitig da ist, bekommt vor dem Spiel eine kurze Regelkunde und versteht ab dem ersten Angriff, worum es geht.</p>
-        </div>
-        <div class="info-tile info-tile-row info-tile-row-divided">
-          <div class="info-tile-row-head">
-            <div class="tile-icon"><i data-lucide="gift"></i></div>
-            <h3 class="t-h4">Für Sie kostenlos</h3>
-          </div>
-          <p class="t-body-sm">Sie sind eingeladen. Tickets für Sie{" und eine Begleitung" if n_max == 2 else ""}, ohne Kosten und ohne Verpflichtung. Die Tickets kommen nach der Anmeldung per E-Mail.</p>
-        </div>
-      </div>
-    </div>
-  </section>"""
-
-    fragen = [
-        ("Was kostet die Teilnahme?", "Nichts. Sie sind eingeladen, die Tickets sind für Sie kostenlos."),
-        ("Darf ich jemanden mitbringen?",
-         "Ja, Sie können bis zu " + str(n_max - 1) + " Begleitung" + ("en" if n_max > 2 else "") + " mit anmelden." if n_max > 1 else "Die Einladung gilt für Sie persönlich."),
-        ("Wie bekomme ich die Tickets?",
-         "Nach der Anmeldung kommt eine Bestätigung und wenige Minuten später eine zweite E-Mail mit den Tickets. Am Einlass zeigen Sie sie auf dem Handy oder ausgedruckt vor."),
-        ("Bis wann kann ich mich anmelden?",
-         "Jeweils bis zwei Tage vor dem Spiel, 14 Uhr, solange Plätze frei sind."),
-        ("Ich kann doch nicht kommen. Was nun?",
-         'Sagen Sie uns kurz Bescheid unter <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>, dann geben wir die Plätze weiter.'),
-        ("Wo finde ich die Halle?",
-         f'Die Riethsporthalle liegt in der {HALLE_ADRESSE}. Parkplätze gibt es an der Halle und in den umliegenden Straßen. '
-         f'<a href="{HALLE_MAPS}" target="_blank" rel="noopener">Route in Google Maps öffnen</a>.'),
-    ]
-    zeilen = "\n".join(
-        f"        <details>\n          <summary>{f}</summary>\n          <p class=\"t-body\">{a}</p>\n        </details>"
-        for f, a in fragen)
-    faq_p = f"""  <section class="section">
-    <div class="container cc-faq-wrap">
-      <div>
-        <span class="eyebrow">Häufige Fragen</span>
-        <h2 class="t-h2 mb-5">Gut zu wissen</h2>
-      </div>
-      <div class="cc-faq">
-{zeilen}
-      </div>
-    </div>
-  </section>"""
-
-    pfad = pfad_einladung(aktion)
-    kopf = KOPF.format(
-        titel=f"Einladung zum Basketball von {p['name']} — Basketball Löwen Erfurt",
-        description=html.escape(f"Persönliche Einladung von {p['name']} zu einem Heimspiel der Basketball Löwen Erfurt. "
-                                f"Spiel auswählen und kostenlos anmelden.", quote=True),
-        robots='<meta name="robots" content="noindex, follow" />\n',
-        css_version=css_version(),
-        aktion_slug=aktion["slug"],
-        seo_block=extract_seo_block(pfad),
-        header=extract_platzhalter(pfad, "header", LEER_HEADER),
-    )
-    fuss = FUSS.format(footer=extract_platzhalter(pfad, "footer", LEER_FOOTER), inline=skript_persoenlich(aktion))
-    teile = [hero, erwartung_p, slider(), faq_p]
-    return kopf + '<main id="main">\n' + "\n\n".join(teile) + "\n</main>\n" + fuss
 
 
 # ------------------------------------------------------------ Alte Adresse
@@ -1659,18 +1436,15 @@ def main():
     aktionen = lade_aktionen()
     dateien = []
     for aktion in aktionen:
-        if aktion["art"] == "firma":
-            sp = aktion["_spiele"][0]
-            dateien.append((pfad_einladung(aktion), baue_einladung(aktion, sp["heim"], sp["zeit"])))
-            dateien.append((pfad_umfrage(aktion), baue_umfrage(aktion, sp["heim"], sp["zeit"])))
-        else:
-            dateien.append((pfad_einladung(aktion), baue_persoenlich(aktion)))
+        sp = aktion["_spiele"][0]
+        dateien.append((pfad_einladung(aktion), baue_einladung(aktion, sp["heim"], sp["zeit"])))
+        dateien.append((pfad_umfrage(aktion), baue_umfrage(aktion, sp["heim"], sp["zeit"])))
         daten = daten_fuer_n8n(aktion)
         dateien.append((DATEN_DIR / f"{aktion['slug']}.json", daten))
         if aktion.get("alteAdresse"):
             dateien.append((AKTIV_DATEI, daten))
             dateien.append((ALT_EINLADUNG, weiterleitung(url_einladung(aktion, False), "Einladung zum Heimspiel")))
-            if aktion["art"] == "firma":
+            if True:
                 dateien.append((ALT_UMFRAGE, weiterleitung(url_umfrage(aktion, False), "Team-Umfrage")))
 
     geschrieben = 0
