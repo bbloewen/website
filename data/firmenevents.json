@@ -1,10 +1,159 @@
 {
-  "hinweis": "Firmenevent-Einladungen: Ein Sponsor lädt seine Kunden oder Mandanten zu einem Heimspiel ein und trägt die Kosten. tools/build-basketballevent.py baut daraus partner/basketballevent-einladung.html (Landingpage mit Anmeldeformular und Team-Umfrage) und partner/basketballevent-umfrage.html (Abstimmungsseite). Die Adresse bleibt über alle Aktionen gleich, damit der Link wiederverwendbar ist (Marko, 19.10.2026). Genau eine Aktion hat 'aktiv': true — die steht auf der Seite. Abgelaufene Aktionen bleiben als Beleg stehen, was wann galt. Die Spieldaten (Gegner, Datum, Uhrzeit, Spieltagsseite) kommen über 'spiel' aus data/heimspiele.json und werden hier NICHT doppelt gepflegt. Das Backend liegt in n8n: die fünf Webhooks firmenevent-kontingent, firmenevent-anmeldung, firmenevent-umfrage-erstellen, firmenevent-umfrage-stimme und firmenevent-umfrage-ergebnis bekommen 'aktion' (= slug) mitgeschickt und entscheiden daran über Kontingent, Anmeldeschluss und Empfänger.",
+  "hinweis": "Firmen-Events: Jede Aktion mit \"online\": true bekommt eine eigene Seite unter /firmenevent/<slug>/ (Marko, 29.11.2026; vorher gab es nur eine Adresse für die eine aktive Aktion). Ein Partner oder eine Person lädt Firmen mit Geschäftsführung (VIP) und Team ein, dazu eine Team-Umfrage. Statt \"sponsor\" kann \"einladender\" (eine Person der Löwen, mit Brief in \"einladung\") stehen; bietet eine Aktion mehrere Spiele an, wählt die Firma eines. Je Spiel stehen kontingentStandard und kontingentVip, anmeldeschluss (sonst zwei Tage vorher 14 Uhr), subevent (sonst aus data/heimspiele.json) und quota (pretix-Filter-Quota für den Gutschein). Die Aktion mit \"alteAdresse\": true übernimmt partner/basketballevent-einladung.html (Weiterleitung). Abgelaufene Aktionen bleiben mit \"online\": false als Beleg stehen. tools/build-basketballevent.py baut Seiten und data/firmenevent/<slug>.json, die n8n liest. Webhooks: firmenevent-kontingent, firmenevent-anmeldung (mit aktion und spiel), firmenevent-umfrage-*.",
   "logoHinweis": "logoHoehe in Pixeln. Eine breite Wortmarke (crestcom, 7:1) trägt bei 28, ein kompaktes oder quadratisches Logo (Heiko Kühnst, 1,4:1) braucht 46, sonst ist der Schriftzug darunter nicht mehr lesbar. Ab 40 setzt der Generator zusätzlich die Klasse .cc-sponsor-hoch, die der Pille mehr Luft gibt.",
   "aktionen": [
     {
+      "slug": "tact",
+      "online": true,
+      "einladender": {
+        "name": "Florian Gut",
+        "rolle": "Sportdirektor der Basketball Löwen Erfurt",
+        "foto": "/assets/img/verantwortliche/fg-1.webp"
+      },
+      "einladung": {
+        "titel": "Leistung live erleben: Ihr Team beim Basketball.",
+        "anrede": "Guten Tag,",
+        "brief": [
+          "vielen Dank für den schönen Abend und die guten Gespräche rund um Leistung im Sport und im Unternehmen.",
+          "Jetzt möchte ich Ihnen zeigen, wovon ich erzählt habe: Ich lade Sie und Ihr Team herzlich zu einem Heimspiel der Basketball Löwen Erfurt ein. Für die Geschäftsführung und eine Begleitung gibt es zwei VIP-Tickets mit Catering, dazu bis zu 20 Plätze für Ihre Mitarbeitenden direkt über unserer Bank.",
+          "Suchen Sie sich einfach das Spiel aus, das Ihnen am besten passt. Ich freue mich, Sie in der Halle wiederzusehen."
+        ],
+        "gruss": "Florian Gut"
+      },
+      "block": "F",
+      "kategorie": "Kategorie 3",
+      "vipTickets": 2,
+      "maMin": 1,
+      "maMax": 20,
+      "einlassVorlaufMinuten": 60,
+      "spiele": [
+        {
+          "spiel": "2026-12-06",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 450
+        },
+        {
+          "spiel": "2026-12-13",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 451
+        },
+        {
+          "spiel": "2027-01-03",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 453
+        },
+        {
+          "spiel": "2027-01-17",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 452
+        },
+        {
+          "spiel": "2027-01-31",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 454
+        },
+        {
+          "spiel": "2027-02-14",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 455
+        },
+        {
+          "spiel": "2027-03-07",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 456
+        },
+        {
+          "spiel": "2027-03-21",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 457
+        },
+        {
+          "spiel": "2027-03-28",
+          "kontingentStandard": 200,
+          "kontingentVip": 20,
+          "quota": 458
+        }
+      ],
+      "empfaenger": {
+        "cc": [
+          "florian.gut@basketball-loewen.com"
+        ],
+        "bcc": [
+          "marko.fliege@basketball-loewen.com"
+        ]
+      },
+      "ausstellung": {
+        "automatisch": true,
+        "items": [
+          40,
+          30
+        ],
+        "gutscheinPrefix": "FE-TA-",
+        "preisVip": 119,
+        "preisMa": 10.5,
+        "tag": "firmenevent_tact"
+      }
+    },
+    {
+      "slug": "crestcom-dezember",
+      "online": true,
+      "art": "firma",
+      "alteAdresse": true,
+      "sponsor": {
+        "name": "crestcom",
+        "kurz": "crestcom",
+        "logo": "/assets/logos/Logo_Crestcom.webp",
+        "logoHoehe": 28,
+        "logoAlt": "crestcom",
+        "website": "http://crestcomleadership.com/de/agent/fuehrungsschule-thueringen/",
+        "ansprache": "Kunde",
+        "anspracheMehrzahl": "Kunden"
+      },
+      "block": "F",
+      "kategorie": "Kategorie 3",
+      "vipTickets": 2,
+      "maMin": 1,
+      "maMax": 20,
+      "einlassVorlaufMinuten": 60,
+      "spiele": [
+        {
+          "spiel": "2026-12-13",
+          "kontingentStandard": 200,
+          "kontingentVip": 30,
+          "anmeldeschluss": "2026-12-11T14:00",
+          "quota": 451
+        }
+      ],
+      "empfaenger": {
+        "cc": [
+          "wolfgang.struensee@basketball-loewen.com"
+        ],
+        "bcc": [
+          "marko.fliege@basketball-loewen.com"
+        ]
+      },
+      "ausstellung": {
+        "automatisch": true,
+        "items": [
+          40,
+          30
+        ],
+        "gutscheinPrefix": "FE-CC-",
+        "preisVip": 119,
+        "preisMa": 10.5,
+        "tag": "firmenevent_crestcom-kunden"
+      }
+    },
+    {
       "slug": "kuehnst",
-      "aktiv": true,
       "sponsor": {
         "name": "Heiko Kühnst Steuerberater",
         "kurz": "Heiko Kühnst",
@@ -15,14 +164,11 @@
         "ansprache": "Mandant",
         "anspracheMehrzahl": "Mandanten"
       },
-      "spiel": "2026-11-08",
       "block": "F",
       "kategorie": "Kategorie 3",
       "vipTickets": 2,
       "maMin": 1,
       "maMax": 20,
-      "kontingent": 200,
-      "anmeldeschluss": "2026-11-06T14:00",
       "einlassVorlaufMinuten": 60,
       "empfaenger": {
         "cc": [
@@ -35,8 +181,6 @@
       },
       "ausstellung": {
         "automatisch": true,
-        "subevent": 16,
-        "quota": 396,
         "items": [
           40,
           30
@@ -45,11 +189,22 @@
         "preisVip": 119,
         "preisMa": 10.5,
         "tag": "firmenevent_kuehnst-mandanten"
-      }
+      },
+      "online": false,
+      "art": "firma",
+      "spiele": [
+        {
+          "spiel": "2026-11-08",
+          "kontingentStandard": 200,
+          "kontingentVip": 0,
+          "anmeldeschluss": "2026-11-06T14:00",
+          "subevent": 16,
+          "quota": 396
+        }
+      ]
     },
     {
       "slug": "crestcom",
-      "aktiv": false,
       "sponsor": {
         "name": "crestcom",
         "kurz": "crestcom",
@@ -60,14 +215,11 @@
         "ansprache": "Kunde",
         "anspracheMehrzahl": "Kunden"
       },
-      "spiel": "2026-10-18",
       "block": "F",
       "kategorie": "Kategorie 2",
       "vipTickets": 2,
       "maMin": 10,
       "maMax": 50,
-      "kontingent": 300,
-      "anmeldeschluss": "2026-10-16T14:00",
       "einlassVorlaufMinuten": 60,
       "empfaenger": {
         "cc": [
@@ -76,7 +228,17 @@
         "bcc": [
           "marko.fliege@basketball-loewen.com"
         ]
-      }
+      },
+      "online": false,
+      "art": "firma",
+      "spiele": [
+        {
+          "spiel": "2026-10-18",
+          "kontingentStandard": 300,
+          "kontingentVip": 0,
+          "anmeldeschluss": "2026-10-16T14:00"
+        }
+      ]
     }
   ],
   "empfaengerHinweis": "empfaenger.cc bekommt jede Anmeldung in Kopie (der einladende Partner und wer intern mitlesen soll), empfaenger.bcc still. Die Mail selbst geht immer an tickets@basketball-loewen.com. n8n liest diese Datei live, damit Kontingent, Anmeldeschluss, Spanne und Empfänger nur hier stehen — dasselbe Muster wie bei data/dauerkarte-preise.json."

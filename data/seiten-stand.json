@@ -57,6 +57,10 @@
       "hash": "c0d1b989b5258eb7f81f30c48e356a381ad55177",
       "lastmod": "2026-09-20"
     },
+    "firmenevent/crestcom-dezember/index.html": {
+      "hash": "73e0b695a66dae997ac962dd7e2af5b21005ddb6",
+      "lastmod": "2026-11-29"
+    },
     "foerderer/index.html": {
       "hash": "7eb7112ea4a6672cfacf62a88b4c72cb2266a657",
       "lastmod": "2026-11-27"
@@ -281,13 +285,9 @@
       "hash": "15f905fd97b23911aaa45315344d4884b04d01fe",
       "lastmod": "2026-11-24"
     },
-    "partner/basketballevent-einladung.html": {
-      "hash": "a9dc7aa30c9d18516b2ab0df008f7df7bb9d6b53",
-      "lastmod": "2026-11-13"
-    },
     "partner/club-100.html": {
-      "hash": "47870fb6fbcda176e29c335fdf450adc411b0139",
-      "lastmod": "2026-11-28"
+      "hash": "008c43091857fb8373351991bdd9bf935940299e",
+      "lastmod": "2026-11-29"
     },
     "partner/freundeskreis-mitglied-werden.html": {
       "hash": "c7e2eef5a792ec6b2b90f20ae6207224f2da31c2",
@@ -306,8 +306,8 @@
       "lastmod": "2026-11-17"
     },
     "partner/sponsoring.html": {
-      "hash": "5f95aafd540ba003c59e3f0e6a6c39b366210d4e",
-      "lastmod": "2026-11-28"
+      "hash": "eea07a53d530443f2c1649e4dae809b8c396d2f5",
+      "lastmod": "2026-11-29"
     },
     "presse.html": {
       "hash": "cd79f9b33b1b468c6c3fc8f67af2478254148fd5",
@@ -470,8 +470,8 @@
       "lastmod": "2026-11-24"
     },
     "saison/tabelle.html": {
-      "hash": "271eb242dadd0a43c17a1c44cd5307f1098db13c",
-      "lastmod": "2026-11-28"
+      "hash": "47c09c36420b230554c9e653caee7bf0890f9d8a",
+      "lastmod": "2026-11-29"
     },
     "satzung.html": {
       "hash": "abb47c9a7d85d0508e315798cf2cf58b8131c8eb",
