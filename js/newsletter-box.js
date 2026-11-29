@@ -66,5 +66,14 @@
     behaelter.appendChild(box);
     return box;
   }
-  window.LoewenNewsletter = { anbieten: anbieten };
+  // nach(element, opt): Box direkt hinter einem Element (z. B. der Erfolgsmeldung eines Formulars) einmal anlegen
+  function nach(element, opt) {
+    if (!element || !element.parentNode) return null;
+    var naechstes = element.nextElementSibling;
+    if (naechstes && naechstes.hasAttribute('data-loewenpost')) return null;
+    var d = document.createElement('div'); d.setAttribute('data-loewenpost', '');
+    element.parentNode.insertBefore(d, element.nextSibling);
+    return anbieten(d, opt);
+  }
+  window.LoewenNewsletter = { anbieten: anbieten, nach: nach };
 })();

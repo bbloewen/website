@@ -32,7 +32,8 @@
     .c100-form .btn { width: 100%; justify-content: center; }
     .c100-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   </style>
-  <script>
+  <script src="/js/newsletter-box.js"></script>
+<script>
   (function () {
     var f = document.getElementById('c100-form'); if (!f || f.dataset.gebunden) return; f.dataset.gebunden = '1';
     var st = document.getElementById('c100-status'), btn = document.getElementById('c100-senden');
@@ -53,6 +54,8 @@
         .then(function (r) {
           if (r && r.ok) { f.querySelectorAll('.form-row, .c100-hp, #c100-senden').forEach(function (x) { x.hidden = true; x.style.display = 'none'; });
             zeig('success', 'Vielen Dank! Ihr persönliches Angebot ist unterwegs: Sie bekommen es in wenigen Minuten per E-Mail.');
+            // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+            if (window.LoewenNewsletter) { var lp = document.createElement('div'); f.appendChild(lp); LoewenNewsletter.anbieten(lp, { vorname: w('name').split(/\s+/)[0], email: w('email'), sie: true, quelle: 'club100-' + seite }); }
             if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'club100-anfrage-' + seite, title: 'Club 100: Angebot angefordert', event: true });
             return; }
           btn.disabled = false; btn.textContent = 'Persönliches Angebot anfordern';

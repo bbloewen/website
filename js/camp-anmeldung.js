@@ -119,12 +119,14 @@
     var e = document.getElementById('ca-fehler'); e.textContent = text; e.classList.add('visible'); e.focus();
   }
 
-  function erfolg(antwort, mail) {
+  function erfolg(antwort, mail, vorname) {
     root.innerHTML = '<div class="card" style="padding:24px"><h2 class="t-h4" style="margin:0 0 8px">Vielen Dank für die Anmeldung!</h2>' +
       '<p class="t-body-sm">Ihre Anmeldenummer: <strong>' + esc(antwort.nummer) + '</strong></p>' +
       '<p class="t-body-sm">Wir haben eine Bestätigung an <strong>' + esc(mail) + '</strong> geschickt. Bitte schauen Sie auch im Spam-Ordner nach.</p>' +
       (antwort.warteliste ? '<p class="t-body-sm">Für ' + (antwort.warteliste === 1 ? 'ein Kind' : antwort.warteliste + ' Kinder') + ' sind alle Plätze vergeben. Die Anmeldung steht auf der Warteliste, wir melden uns, sobald ein Platz frei wird.</p>' : '') +
       '<a class="btn btn-primary" href="/trainieren/feriencamps.html">Zurück zu den Feriencamps</a></div>';
+    // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+    if (window.LoewenNewsletter) LoewenNewsletter.anbieten(root.querySelector('.card'), { vorname: vorname || '', email: mail, sie: true, quelle: 'camp-anmeldung' });
     window.scrollTo(0, 0);
   }
 
@@ -156,7 +158,7 @@
     fetch(API + 'camp-anmeldung', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok && d.ok, d: d }; }); })
       .then(function (r) {
-        if (r.ok) { erfolg(r.d, mail); return; }
+        if (r.ok) { erfolg(r.d, mail, daten.zahler.vorname); return; }
         knopf.disabled = false; knopf.textContent = 'Verbindlich anmelden';
         fehler(r.d && r.d.fehler ? r.d.fehler : 'Das Senden hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal oder schreiben Sie uns an camps@basketball-loewen.com.');
       })

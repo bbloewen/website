@@ -512,6 +512,7 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
   var TYP_HERO = {
     fan: 'Fan-Mitgliedschaft',
@@ -783,6 +784,7 @@
       body: JSON.stringify(payload)
     }).then(function (res) {
       if (!res.ok) throw new Error('Webhook antwortete mit Fehler');
+      var lpVorname = payload.vorname || form.vorname.value, lpEmail = payload.email;
       form.reset();
       mwTypInput.value = praeselektion;
       familyCardsEl.innerHTML = '';
@@ -791,6 +793,8 @@
       document.getElementById('mw-ort').value = 'Erfurt';
       mwUpdateForTyp(praeselektion);
       statusOk.classList.add('visible');
+      // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+      if (window.LoewenNewsletter) LoewenNewsletter.nach(statusOk, { vorname: lpVorname, email: lpEmail, quelle: 'mitglied-werden' });
       submitBtn.disabled = false;
       submitBtn.textContent = currentLabel;
     }).catch(function () {

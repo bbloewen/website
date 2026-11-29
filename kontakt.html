@@ -478,6 +478,7 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
   var contactFormLoadedAt = Date.now();
   document.getElementById('contact-form').addEventListener('submit', function (e) {
@@ -506,9 +507,12 @@
       .then(function (result) {
         submitBtn.disabled = false;
         if (result && result.ok) {
+          var lpVorname = document.getElementById('vorname').value.trim(), lpEmail = document.getElementById('email').value.trim();
           form.reset();
           statusEl.textContent = result.message || 'Danke für deine Nachricht, wir melden uns bei dir.';
           statusEl.classList.add('visible', 'success');
+          // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+          if (window.LoewenNewsletter) LoewenNewsletter.nach(statusEl, { vorname: lpVorname, email: lpEmail, quelle: 'kontakt' });
         } else {
           statusEl.textContent = 'Deine Nachricht konnte gerade nicht gesendet werden. Bitte versuch es gleich nochmal oder schreib uns direkt an info@basketball-loewen.com.';
           statusEl.classList.add('visible', 'error');

@@ -484,6 +484,7 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
 <script>
   var freundeskreisFormLoadedAt = Date.now();
   document.getElementById('freundeskreis-form').addEventListener('submit', function (e) {
@@ -518,6 +519,8 @@
       if (!res.ok) throw new Error('Webhook antwortete mit Fehler');
       form.reset();
       statusOk.classList.add('visible');
+      // Löwen-Post (Marko 29.11.2026): auf der Bestätigung, vorausgefüllt, Haken gesetzt und abwählbar
+      if (window.LoewenNewsletter) LoewenNewsletter.nach(statusOk, { vorname: payload.vorname, email: payload.email, quelle: 'freundeskreis' });
       submitBtn.disabled = false;
       submitBtn.textContent = 'Jetzt anmelden';
     }).catch(function () {
