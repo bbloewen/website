@@ -379,11 +379,7 @@
               </div>
             </details>
 
-            <label class="field-checkbox">
-              <input type="checkbox" id="cf-newsletter" name="newsletter">
-              <span>Newsletter abonnieren</span>
-            </label>
-
+            <!-- Newsletter: nicht mehr hier, sondern auf der Bestätigung nach dem Kauf (Marko 29.11.2026; das Häkchen hier löste keine Anmeldung aus) -->
             <div style="position:absolute;left:-9999px" aria-hidden="true">
               <label for="cf-webseite">Webseite</label>
               <input type="text" id="cf-webseite" name="webseite" tabindex="-1" autocomplete="off">
@@ -838,7 +834,7 @@
         strasse: document.getElementById('cf-strasse').value.trim(),
         plz: document.getElementById('cf-plz').value.trim(),
         ort: document.getElementById('cf-ort').value.trim(),
-        newsletter: document.getElementById('cf-newsletter').checked,
+        newsletter: false,
         webseite: document.getElementById('cf-webseite').value.trim(),
         elapsedMs: Date.now() - checkoutFormLoadedAt
       };
