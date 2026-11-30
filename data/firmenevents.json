@@ -111,11 +111,11 @@
       "art": "firma",
       "alteAdresse": true,
       "sponsor": {
-        "name": "crestcom",
-        "kurz": "crestcom",
+        "name": "CRESTCOM",
+        "kurz": "CRESTCOM",
         "logo": "/assets/logos/Logo_Crestcom.webp",
         "logoHoehe": 28,
-        "logoAlt": "crestcom",
+        "logoAlt": "CRESTCOM",
         "website": "http://crestcomleadership.com/de/agent/fuehrungsschule-thueringen/",
         "ansprache": "Kunde",
         "anspracheMehrzahl": "Kunden"
@@ -209,11 +209,11 @@
     {
       "slug": "crestcom",
       "sponsor": {
-        "name": "crestcom",
-        "kurz": "crestcom",
+        "name": "CRESTCOM",
+        "kurz": "CRESTCOM",
         "logo": "/assets/logos/Logo_Crestcom.webp",
         "logoHoehe": 28,
-        "logoAlt": "crestcom",
+        "logoAlt": "CRESTCOM",
         "website": "http://crestcomleadership.com/de/agent/fuehrungsschule-thueringen/",
         "ansprache": "Kunde",
         "anspracheMehrzahl": "Kunden"
