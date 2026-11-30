@@ -104,11 +104,16 @@ def titel(s):
 
 
 def beschreibung(s):
-    teile = [t for t in s["steckbrief"] if not t.lower().startswith("vorheriger")]
-    masse = " ".join(re.sub(r"<[^>]+>", "", t) for t in teile)
-    return (f'{s["name"]}, Nummer {s["nr"]} der Basketball Löwen Erfurt: '
-            f'{s["position"]}, {masse.strip()}. Kader, Werdegang und die nächsten '
-            f'Heimspiele in der ProB.').replace("  ", " ")
+    """Hoechstens 160 Zeichen: Ahrefs meldete am 30.11.2026 "Meta description too
+    long" fuer Leonar Fliege (169). Ursache war, dass hier jede Steckbrief-Zeile
+    ausser dem vorherigen Verein mitlief -- bei ihm also auch der Fun-Fact."""
+    masse = next((re.sub(r"<[^>]+>", "", z) for z in s["steckbrief"] if " m · " in z), "")
+    text = (f'{s["name"]}, Nummer {s["nr"]} der Basketball Löwen Erfurt: '
+            f'{s["position"]}, {masse.strip()}. Kader und die nächsten Heimspiele '
+            f'in der ProB.').replace("  ", " ")
+    if len(text) > 160:
+        text = f'{s["name"]}, Nummer {s["nr"]} der Basketball Löwen Erfurt: {s["position"]}, {s["groesse"]}.'
+    return text
 
 
 def inhalt(s):
