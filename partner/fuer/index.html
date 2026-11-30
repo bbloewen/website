@@ -72,6 +72,17 @@ main#main { background: #fff; color: var(--color-brand-navy); }
 @media (min-width: 640px) { .pf-panel { padding: 56px; } }
 .pf-panel .pf-person { margin: 6px 0 22px; }
 .pf-wege { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+.pf-wege.drei { max-width: 1040px; }
+@media (min-width: 900px) { .pf-wege.drei { grid-template-columns: 1fr 1fr 1fr; } }
+.tb-tage { width: 100%; display: grid; gap: 10px; margin-top: 6px; text-align: left; }
+.tb-tag b { display: block; font-size: 13px; margin-bottom: 4px; }
+.tb-zeiten { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-zeiten button { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #c9d0db; background: #fff; font: 600 13px 'Lexend', sans-serif; color: #00122D; cursor: pointer; }
+.tb-zeiten button[aria-pressed="true"] { background: #00122D; color: #fff; border-color: #00122D; }
+.tb-form { width: 100%; display: grid; gap: 8px; margin-top: 8px; text-align: left; }
+.tb-form label { font-size: 12px; font-weight: 600; }
+.tb-form input { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1.5px solid #c9d0db; font: 14px 'Lexend', sans-serif; }
+.tb-fehler { color: #9b1c1c; font-size: 13px; }
 @media (min-width: 640px) { .pf-wege { grid-template-columns: 1fr 1fr; } }
 .pf-weg { background: #fff; border: 1px solid var(--color-orange-100, #FBDDC0); border-radius: 16px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .pf-weg-icon { width: 30px; height: 30px; color: #B55709; }
@@ -841,8 +852,53 @@ main#main { background: #fff; color: var(--color-brand-navy); }
   }
 
   // Termin: bis die Buchung aus Andrés Kalender angeschlossen ist, meldet der Klick das Interesse; André ruft am nächsten Werktag an.
+  // Terminbuchung (Migration 584): Marko = freie Zeiten aus seinem Kalender, Buchung mit Google Meet; André = Anfrage per Mail
+  function terminSenden(daten, fertig) {
+    fetch(API + 'partner-termin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code: CODE }, daten)) })
+      .then(function (r) { return r.json(); }).then(fertig).catch(function () { fertig({ ok: false, meldung: 'Das hat nicht geklappt. Bitte später noch einmal versuchen.' }); });
+  }
+  function terminMarko(knopf) {
+    var box = knopf.parentNode, ziel = $('tb-marko'); if (ziel) { ziel.hidden = !ziel.hidden; return; }
+    ziel = neu('div', 'tb-tage'); ziel.id = 'tb-marko'; ziel.textContent = 'Freie Termine werden geladen …'; box.insertBefore(ziel, $('pf-danke'));
+    terminSenden({ aktion: 'slots' }, function (r) {
+      ziel.textContent = '';
+      if (!r || !r.ok || !(r.slots || []).length) { ziel.appendChild(neu('p', 'tb-fehler', (r && r.meldung) || 'Gerade ist kein freier Termin zu finden. Bitte nutzen Sie die Anfrage bei André.')); return; }
+      var tage = {}, reihe = []; r.slots.forEach(function (s) { if (!tage[s.tag]) { tage[s.tag] = []; reihe.push(s.tag); } tage[s.tag].push(s); });
+      var gewaehlt = null, vb = (D && D.vorbelegung) || {};
+      reihe.forEach(function (tg) {
+        var t = neu('div', 'tb-tag'); t.appendChild(neu('b', null, tg)); var z = neu('div', 'tb-zeiten');
+        tage[tg].forEach(function (s) { var bt = neu('button', null, s.zeit); bt.type = 'button'; bt.setAttribute('aria-pressed', 'false'); bt.setAttribute('aria-label', tg + ' ' + s.zeit + ' Uhr');
+          bt.addEventListener('click', function () { gewaehlt = s; ziel.querySelectorAll('.tb-zeiten button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === bt)); }); form.hidden = false; }); z.appendChild(bt); });
+        t.appendChild(z); ziel.appendChild(t);
+      });
+      var form = neu('div', 'tb-form'); form.hidden = true;
+      form.innerHTML = '<label for="tb-name">Ihr Name</label><input id="tb-name" autocomplete="name"><label for="tb-mail">E-Mail für die Einladung</label><input id="tb-mail" type="email" autocomplete="email"><div class="tb-fehler" id="tb-fehler" role="alert" hidden></div>';
+      var bk = neu('button', 'btn btn-primary', 'Termin buchen'); bk.type = 'button'; form.appendChild(bk); ziel.appendChild(form);
+      $('tb-name').value = vb.name || r.name || ''; $('tb-mail').value = vb.email || r.email || '';
+      bk.addEventListener('click', function () {
+        var fe = $('tb-fehler'); fe.hidden = true;
+        if (!gewaehlt) return;
+        if (VORSCHAU) { fe.hidden = false; fe.textContent = 'Vorschau: Hier würde jetzt der Termin am ' + gewaehlt.tag + ' um ' + gewaehlt.zeit + ' Uhr gebucht.'; return; }
+        bk.disabled = true; bk.textContent = 'Einen Moment …';
+        terminSenden({ aktion: 'buchen', start: gewaehlt.start, name: $('tb-name').value.trim(), email: $('tb-mail').value.trim() }, function (x) {
+          if (x && x.ok) { ziel.hidden = true; knopf.hidden = true; var dk = $('pf-danke'); dk.hidden = false;
+            txt(dk, x.nachtrag ? 'Vielen Dank! Ihr Termin am ' + x.beginn_text + ' ist notiert, die Einladung mit dem Link zum Online-Meeting kommt in Kürze per E-Mail.'
+              : 'Der Termin steht: ' + x.beginn_text + '. Die Einladung mit dem Link zum Online-Meeting (Google Meet) ist an ' + (x.email || 'Ihre E-Mail-Adresse') + ' unterwegs. Wir freuen uns auf das Gespräch!'); return; }
+          bk.disabled = false; bk.textContent = 'Termin buchen'; fe.hidden = false; fe.textContent = (x && x.meldung) || 'Das hat nicht geklappt. Bitte später noch einmal versuchen.';
+        });
+      });
+    });
+  }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-termin]'); if (!t || !D) return;
+    var mitW = t.getAttribute('data-termin-mit');
+    if (mitW === 'marko') { terminMarko(t); return; }
+    if (mitW === 'andre') {
+      var da = $('ang-andre-danke'); t.disabled = true;
+      var fertigA = function () { da.hidden = false; txt(da, 'Vielen Dank! André meldet sich am nächsten Werktag bei Ihnen, um einen passenden Termin zu finden.'); t.textContent = 'Danke!'; };
+      if (VORSCHAU) { fertigA(); return; }
+      terminSenden({ aktion: 'wunsch' }, fertigA); return;
+    }
     melden('termin_klick');
     var box = $('pf-danke'); box.hidden = false;
     var wer = (D.termin && D.termin.mit) || 'André';
@@ -955,9 +1011,18 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var eb = document.querySelector('#termin .eyebrow'); if (eb) eb.hidden = true;
     var pp = document.querySelector('#termin .pf-person'); if (pp) pp.hidden = true;
     var ws = $('pf-weg-spiel'); if (ws) ws.remove();
-    txt($('pf-weg1-titel'), '15 Minuten mit ' + ((d.termin || {}).mit || 'André') + ' buchen');
-    txt($('pf-cta-unter'), 'Online-Termin, 15 Minuten.');
-    var wege = document.querySelector('.pf-wege');
+    // zwei Termin-Wege (Marko 30.11.2026): Marko bucht echt in seinem Kalender (Google Meet), André bekommt den Wunsch per Mail
+    txt($('pf-weg1-titel'), '15 Minuten mit Marko buchen');
+    txt($('pf-cta-unter'), 'Online-Meeting mit Google Meet. Sie wählen gleich einen freien Termin.');
+    var tk = document.querySelector('#termin [data-termin]'); if (tk) { tk.setAttribute('data-termin-mit', 'marko'); tk.textContent = 'Termin wählen'; }
+    var wege = document.querySelector('.pf-wege'); wege.classList.add('drei');
+    if (!$('ang-andre-weg')) {
+      var wa = neu('div', 'pf-weg'); wa.id = 'ang-andre-weg'; wa.innerHTML = '<i data-lucide="phone" class="pf-weg-icon" aria-hidden="true"></i>';
+      wa.appendChild(neu('h3', null, '15 Minuten mit André buchen')); wa.appendChild(neu('p', null, 'André meldet sich bei Ihnen und findet einen passenden Termin.'));
+      var ka = neu('button', 'btn btn-ghost', 'Termin anfragen'); ka.type = 'button'; ka.setAttribute('data-termin', ''); ka.setAttribute('data-termin-mit', 'andre'); wa.appendChild(ka);
+      var da = neu('div', 'pf-danke'); da.id = 'ang-andre-danke'; da.setAttribute('role', 'status'); da.hidden = true; wa.appendChild(da);
+      wege.insertBefore(wa, wege.children[1] || null);
+    }
     if (!$('ang-frage-weg')) {
       var w2 = neu('div', 'pf-weg'); w2.id = 'ang-frage-weg'; w2.innerHTML = '<i data-lucide="message-square" class="pf-weg-icon" aria-hidden="true"></i>';
       w2.appendChild(neu('h3', null, 'Fragen zum Angebot schreiben')); w2.appendChild(neu('p', null, 'Wir antworten per E-Mail.'));
