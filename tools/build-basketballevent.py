@@ -137,6 +137,14 @@ def lade_aktionen():
     heim = {g["slug"]: g for g in json.loads(HEIMSPIELE_DATEI.read_text(encoding="utf-8"))["spiele"]}
     fertig = []
     slugs = set()
+    # Kontingent (pretix-Quota) je Heimspiel aus allen Aktionen, damit jedes Firmen-Event jedes kommende Heimspiel
+    # anbieten kann (Marko 30.11.2026: in 305 „Weiteres Heimspiel hinzufügen“, die Seite ist bei allen Events gleich).
+    quota_je_spiel = {}
+    for a in daten["aktionen"]:
+        for c in a.get("spiele", []):
+            if c.get("quota"):
+                quota_je_spiel.setdefault(c["spiel"], c["quota"])
+    jetzt = datetime.now()
     for aktion in daten["aktionen"]:
         if aktion["slug"] in slugs:
             raise SystemExit(f"data/firmenevents.json: Schlüssel \"{aktion['slug']}\" doppelt")
@@ -153,9 +161,24 @@ def lade_aktionen():
                 raise SystemExit(f"data/firmenevents.json: Spiel \"{cfg['spiel']}\" ({aktion['slug']}) steht nicht in data/heimspiele.json")
             cfg = dict(cfg)
             cfg.setdefault("anmeldeschluss", standard_schluss(g))
-            spiele.append({"heim": g, "cfg": cfg, "zeit": datum_teile(g, aktion, cfg)})
+            spiele.append({"heim": g, "cfg": cfg, "zeit": datum_teile(g, aktion, cfg), "standard": True})
         if not spiele:
             raise SystemExit(f"data/firmenevents.json: {aktion['slug']} hat keine Spiele")
+        # Alle übrigen kommenden Heimspiele stehen zur Wahl; angeboten wird nur, was in 305 angekreuzt ist.
+        vorlage = aktion["spiele"][0]
+        auto = (aktion.get("ausstellung") or {}).get("automatisch")
+        for slug, g in heim.items():
+            if any(sp["heim"]["slug"] == slug for sp in spiele):
+                continue
+            if datetime.fromisoformat(standard_schluss(g)) <= jetzt:
+                continue
+            if auto and not quota_je_spiel.get(slug):
+                continue   # ohne Quota kann n8n kein Ticket ausstellen
+            cfg = {"spiel": slug, "kontingentStandard": vorlage.get("kontingentStandard", 0),
+                   "kontingentVip": vorlage.get("kontingentVip", 0), "anmeldeschluss": standard_schluss(g)}
+            if quota_je_spiel.get(slug):
+                cfg["quota"] = quota_je_spiel[slug]
+            spiele.append({"heim": g, "cfg": cfg, "zeit": datum_teile(g, aktion, cfg), "standard": False})
         spiele.sort(key=lambda x: datetime.strptime(x["heim"]["datum"], "%d.%m.%Y"))
         aktion = dict(aktion, art=art, _spiele=spiele)
         if aktion.get("einladender"):
@@ -163,7 +186,7 @@ def lade_aktionen():
             aktion["sponsor"] = {"name": p["name"], "kurz": p["name"], "website": url_einladung(aktion),
                                  "ansprache": "Gast", "anspracheMehrzahl": "Gäste"}
         if True:
-            erstes = spiele[0]
+            erstes = next(sp for sp in spiele if sp["standard"])
             aktion["spiel"] = erstes["heim"]["slug"]
             aktion["anmeldeschluss"] = erstes["cfg"]["anmeldeschluss"]
             aktion["kontingent"] = int(erstes["cfg"].get("kontingentStandard", 0)) + int(erstes["cfg"].get("kontingentVip", 0))
@@ -673,7 +696,9 @@ def skript_einladung(aktion, spiel, zeit):
   var feldSpiele = document.querySelector('.fe-spiele');
   function wendeFreigabeAn() {{
     if (!kacheln.length) return;
-    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben : null;
+    // Ohne Antwort aus 305 gelten die Spiele aus data/firmenevents.json (data-standard), nie alle Heimspiele der Saison
+    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben
+      : kacheln.filter(function (k) {{ return k.hasAttribute('data-standard'); }}).map(function (k) {{ return k.getAttribute('data-spiel'); }});
     var sichtbar = kacheln.filter(function (k) {{
       var an = !frei || frei.indexOf(k.getAttribute('data-spiel')) >= 0;
       k.hidden = !an; if (!an) {{ k.classList.add('fe-zu'); k.querySelector('input').checked = false; }}
@@ -748,7 +773,7 @@ def skript_einladung(aktion, spiel, zeit):
     feldSpiele.classList.remove('fe-laedt');
     var wann = document.getElementById('fe-panel-wann'); if (wann) wann.classList.remove('fe-laedt');
     // Server nicht erreichbar: die Texte für mehrere Spiele zeigen (der Server prüft beim Absenden ohnehin)
-    if (!(stand && Array.isArray(stand.freigegeben))) Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) {{ x.hidden = false; }});
+    if (!(stand && Array.isArray(stand.freigegeben))) wendeStandAn();   // Server nicht erreichbar: die Standardspiele zeigen
   }}
   setTimeout(zeigeSpiele, 6000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) {{ return r.json(); }}).then(function (s) {{
@@ -1376,7 +1401,7 @@ def spiel_kacheln(aktion):
     for i, sp in enumerate(aktion["_spiele"]):
         g, z, cfg = sp["heim"], sp["zeit"], sp["cfg"]
         zeilen.append(
-            f'            <label class="fe-spiel" data-spiel="{g["slug"]}" data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}" '
+            f'            <label class="fe-spiel" data-spiel="{g["slug"]}"{" data-standard" if sp.get("standard") else ""} data-schluss="{z["schluss"].strftime("%Y-%m-%dT%H:%M")}" '
             f'data-lang="{html.escape(z["wochentag"] + ", " + z["datum"] + ", " + z["zeit"] + " Uhr")}" data-gegner="{html.escape(g["gegner"])}" data-einlass="{z["einlass"]}" data-zeit="{z["zeit"]}" data-schluss-text="{html.escape(z["schluss_lang"])}">\n'
             f'              <input type="radio" name="spiel" value="{g["slug"]}"{" checked" if i == 0 else ""} />\n'
             f'              <span class="fe-spiel-datum">{z["kurz"]}</span>\n'
@@ -1441,6 +1466,7 @@ def daten_fuer_n8n(aktion):
             "anmeldeschlussText": z["schluss_lang"],
             "subevent": cfg.get("subevent", g.get("subeventId")),
             "quota": cfg.get("quota"),
+            "standard": bool(sp.get("standard")),
         })
     if aktion["art"] == "firma":
         partner = aktion["sponsor"]
@@ -1469,7 +1495,7 @@ def daten_fuer_n8n(aktion):
     }
     if aktion["art"] == "firma":
         # Felder der bisherigen data/firmenevent-aktiv.json, damit aeltere Knoten weiterlaufen
-        s0 = spiele[0]
+        s0 = next(x for x in spiele if x["standard"])
         inhalt["kontingent"] = s0["kontingentStandard"] + s0["kontingentVip"]
         inhalt["anmeldeschluss"] = s0["anmeldeschluss"]
         inhalt["anmeldeschlussText"] = s0["anmeldeschlussText"]
@@ -1491,7 +1517,7 @@ def main():
     aktionen = lade_aktionen()
     dateien = []
     for aktion in aktionen:
-        sp = aktion["_spiele"][0]
+        sp = next(x for x in aktion["_spiele"] if x["standard"])   # Bezugsspiel für Meta-Texte: das aus data/firmenevents.json
         dateien.append((pfad_einladung(aktion), baue_einladung(aktion, sp["heim"], sp["zeit"])))
         dateien.append((pfad_umfrage(aktion), baue_umfrage(aktion, sp["heim"], sp["zeit"])))
         daten = daten_fuer_n8n(aktion)

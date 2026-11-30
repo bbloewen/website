@@ -53,7 +53,8 @@
       "anmeldeschluss": "2026-12-04T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 04.12.2026, 14:00 Uhr",
       "subevent": 15,
-      "quota": 450
+      "quota": 450,
+      "standard": true
     },
     {
       "slug": "2026-12-13",
@@ -71,7 +72,8 @@
       "anmeldeschluss": "2026-12-11T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 11.12.2026, 14:00 Uhr",
       "subevent": 21,
-      "quota": 451
+      "quota": 451,
+      "standard": true
     },
     {
       "slug": "2027-01-03",
@@ -89,7 +91,8 @@
       "anmeldeschluss": "2027-01-01T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 01.01.2027, 14:00 Uhr",
       "subevent": 22,
-      "quota": 453
+      "quota": 453,
+      "standard": true
     },
     {
       "slug": "2027-01-17",
@@ -107,7 +110,8 @@
       "anmeldeschluss": "2027-01-15T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 15.01.2027, 14:00 Uhr",
       "subevent": 24,
-      "quota": 452
+      "quota": 452,
+      "standard": true
     },
     {
       "slug": "2027-01-31",
@@ -125,7 +129,8 @@
       "anmeldeschluss": "2027-01-29T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 29.01.2027, 14:00 Uhr",
       "subevent": 17,
-      "quota": 454
+      "quota": 454,
+      "standard": true
     },
     {
       "slug": "2027-02-14",
@@ -143,7 +148,8 @@
       "anmeldeschluss": "2027-02-12T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 12.02.2027, 14:00 Uhr",
       "subevent": 23,
-      "quota": 455
+      "quota": 455,
+      "standard": true
     },
     {
       "slug": "2027-03-07",
@@ -161,7 +167,8 @@
       "anmeldeschluss": "2027-03-05T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 05.03.2027, 14:00 Uhr",
       "subevent": 27,
-      "quota": 456
+      "quota": 456,
+      "standard": true
     },
     {
       "slug": "2027-03-21",
@@ -179,7 +186,8 @@
       "anmeldeschluss": "2027-03-19T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 19.03.2027, 14:00 Uhr",
       "subevent": 19,
-      "quota": 457
+      "quota": 457,
+      "standard": true
     },
     {
       "slug": "2027-03-28",
@@ -197,7 +205,8 @@
       "anmeldeschluss": "2027-03-26T14:00:00+01:00",
       "anmeldeschlussText": "Freitag, 26.03.2027, 14:00 Uhr",
       "subevent": 25,
-      "quota": 458
+      "quota": 458,
+      "standard": true
     }
   ],
   "kontingent": 220,

@@ -267,11 +267,11 @@ window.goatcounter = { path: function (p) {
         <p class="lead">Als Kunde von CRESTCOM erleben Sie und Ihre Mitarbeitenden das Heimspiel der Basketball Löwen Erfurt: zwei VIP-Tickets für Geschäftsführung und Begleitung, Plätze für bis zu 20 Mitarbeitende, dazu Regelkunde und Meet &amp; Greet mit den Profispielern. Für Ihr Unternehmen kostenlos.</p>
       </div>
 
-      <div class="cc-match" aria-label="Das Spiel im Überblick">
+      <div class="cc-match" aria-label="Ort und Ablauf">
         <div class="cc-match-row">
           <i data-lucide="calendar" class="icon-24"></i>
-          <div class="cc-match-text"><strong>Sonntag, 13.12.2026 · 17:00 Uhr</strong><span>Einlass ab 16:00 Uhr</span></div>
-          <details class="kal-menu"><summary class="cc-match-link" title="In Kalender eintragen" aria-label="In Kalender eintragen"><i data-lucide="calendar-plus" class="icon-18"></i></summary><div class="kal-menu-liste"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20TSV%20Oberhaching%20Tropics&amp;dates=20261213T170000/20261213T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google Kalender</a><a href="/kalender/spiel/profis-2026-12-13.ics">Apple / Outlook (.ics)</a></div></details>
+          <div class="cc-match-text fe-laedt" id="fe-panel-wann"><strong>9 Heimspiele zur Auswahl</strong><span>06.12. bis 28.03.2027, Einlass eine Stunde vor dem Anpfiff</span></div>
+          <a class="cc-match-link" href="/saison/profis/spielplan/" title="Spielplan" aria-label="Spielplan"><i data-lucide="arrow-right" class="icon-18"></i></a>
         </div>
         <div class="cc-match-row">
           <i data-lucide="map-pin" class="icon-24"></i>
@@ -280,15 +280,14 @@ window.goatcounter = { path: function (p) {
         </div>
         <div class="cc-match-row">
           <i data-lucide="trophy" class="icon-24"></i>
-          <div class="cc-match-text"><strong>gegen TSV Oberhaching Tropics</strong><span>ProB, 2. Basketball Bundesliga</span></div>
-          <a class="cc-match-link" href="/saison/profis/gameday/2026-12-13-tsv-oberhaching-tropics.html" title="Alle Infos zum Spieltag" aria-label="Alle Infos zum Spieltag"><i data-lucide="arrow-right" class="icon-18"></i></a>
+          <div class="cc-match-text"><strong>ProB, 2. Basketball Bundesliga</strong><span>Tickets kommen per E-Mail, am Spieltag zur Sicherheit noch einmal</span></div>
         </div>
       </div>
 
       <div class="cc-form-card" id="anmeldung">
         <div class="cc-state" id="cc-state-zu" hidden>
           <h2 class="t-h4">Die Anmeldung ist geschlossen</h2>
-          <p class="t-body">Der Anmeldeschluss war am 11.12.2026 um 14:00 Uhr. Wenn Sie noch Interesse haben, schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>. Wir prüfen, was möglich ist.</p>
+          <p class="t-body">Für die angebotenen Spiele ist keine Anmeldung mehr möglich. Wenn Sie noch Interesse haben, schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>. Wir prüfen, was möglich ist.</p>
         </div>
         <div class="cc-state" id="cc-state-voll" hidden>
           <h2 class="t-h4">Alle Tickets sind vergeben</h2>
@@ -298,15 +297,80 @@ window.goatcounter = { path: function (p) {
           <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
           <h2 class="t-h4">Vielen Dank, wir haben Ihre Anmeldung erhalten.</h2>
           <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>. Ihre Tickets erhalten Sie in wenigen Minuten in einer separaten E-Mail.</p>
-          <p class="cc-kalender" data-spiel="2026-12-13"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20TSV%20Oberhaching%20Tropics&amp;dates=20261213T170000/20261213T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2026-12-13.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2026-12-06"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20BG%20Hessing%20Leitershofen&amp;dates=20261206T170000/20261206T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2026-12-06.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2026-12-13"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20TSV%20Oberhaching%20Tropics&amp;dates=20261213T170000/20261213T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2026-12-13.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-01-03"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20Dragons%20Rh%C3%B6ndorf&amp;dates=20270103T170000/20270103T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-01-03.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-01-17"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20SKYLINERS%20Juniors&amp;dates=20270117T170000/20270117T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-01-17.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-01-31"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20BBC%20Coburg&amp;dates=20270131T170000/20270131T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-01-31.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-02-14"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20SV%20Fellbach%20Flashers&amp;dates=20270214T170000/20270214T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-02-14.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-03-07"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20Bayer%20Giants%20Leverkusen&amp;dates=20270307T143000/20270307T163000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-03-07.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-03-21"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20TV%20Langen&amp;dates=20270321T170000/20270321T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-03-21.ics">Apple / Outlook</a></p>
+          <p class="cc-kalender" hidden data-spiel="2027-03-28"><i data-lucide="calendar-plus" class="icon-18"></i> <span>In den Kalender:</span> <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20Ahorn%20Camp%20Baskets&amp;dates=20270328T170000/20270328T190000&amp;details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&amp;location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&amp;ctz=Europe/Berlin" target="_blank" rel="noopener">Google</a> · <a href="/kalender/spiel/profis-2027-03-28.ics">Apple / Outlook</a></p>
           <div id="cc-newsletter"></div>
         </div>
 
         <form id="cc-form" novalidate>
           <div class="cc-form-head">
             <h2 class="t-h4">Jetzt anmelden</h2>
-            <p>Anmeldeschluss: Freitag, 11.12.2026, 14:00 Uhr</p>
+            <p><span data-fe-mehrere hidden>Anmeldung jeweils bis zwei Tage vor dem Spiel</span><span data-fe-eins hidden>Anmeldeschluss: <span data-fe-wert="schluss"></span></span></p>
           </div>
+          <fieldset class="fe-spiele fe-laedt">
+            <legend>Ihr Wunschspiel *</legend>
+            <label class="fe-spiel" data-spiel="2026-12-06" data-schluss="2026-12-04T14:00" data-lang="Sonntag, 06.12.2026, 17:00 Uhr" data-gegner="BG Hessing Leitershofen" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 04.12.2026, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2026-12-06" checked />
+              <span class="fe-spiel-datum">So, 06.12. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen BG Hessing Leitershofen</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2026-12-13" data-standard data-schluss="2026-12-11T14:00" data-lang="Sonntag, 13.12.2026, 17:00 Uhr" data-gegner="TSV Oberhaching Tropics" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 11.12.2026, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2026-12-13" />
+              <span class="fe-spiel-datum">So, 13.12. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen TSV Oberhaching Tropics</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-01-03" data-schluss="2027-01-01T14:00" data-lang="Sonntag, 03.01.2027, 17:00 Uhr" data-gegner="Dragons Rhöndorf" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 01.01.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-01-03" />
+              <span class="fe-spiel-datum">So, 03.01. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen Dragons Rhöndorf</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-01-17" data-schluss="2027-01-15T14:00" data-lang="Sonntag, 17.01.2027, 17:00 Uhr" data-gegner="SKYLINERS Juniors" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 15.01.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-01-17" />
+              <span class="fe-spiel-datum">So, 17.01. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen SKYLINERS Juniors</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-01-31" data-schluss="2027-01-29T14:00" data-lang="Sonntag, 31.01.2027, 17:00 Uhr" data-gegner="BBC Coburg" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 29.01.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-01-31" />
+              <span class="fe-spiel-datum">So, 31.01. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen BBC Coburg</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-02-14" data-schluss="2027-02-12T14:00" data-lang="Sonntag, 14.02.2027, 17:00 Uhr" data-gegner="SV Fellbach Flashers" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 12.02.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-02-14" />
+              <span class="fe-spiel-datum">So, 14.02. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen SV Fellbach Flashers</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-03-07" data-schluss="2027-03-05T14:00" data-lang="Sonntag, 07.03.2027, 14:30 Uhr" data-gegner="Bayer Giants Leverkusen" data-einlass="13:30" data-zeit="14:30" data-schluss-text="Freitag, 05.03.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-03-07" />
+              <span class="fe-spiel-datum">So, 07.03. · 14:30 Uhr</span>
+              <span class="fe-spiel-gegner">gegen Bayer Giants Leverkusen</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-03-21" data-schluss="2027-03-19T14:00" data-lang="Sonntag, 21.03.2027, 17:00 Uhr" data-gegner="TV Langen" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 19.03.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-03-21" />
+              <span class="fe-spiel-datum">So, 21.03. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen TV Langen</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+            <label class="fe-spiel" data-spiel="2027-03-28" data-schluss="2027-03-26T14:00" data-lang="Sonntag, 28.03.2027, 17:00 Uhr" data-gegner="Ahorn Camp Baskets" data-einlass="16:00" data-zeit="17:00" data-schluss-text="Freitag, 26.03.2027, 14:00 Uhr">
+              <input type="radio" name="spiel" value="2027-03-28" />
+              <span class="fe-spiel-datum">So, 28.03. · 17:00 Uhr</span>
+              <span class="fe-spiel-gegner">gegen Ahorn Camp Baskets</span>
+              <span class="fe-spiel-rest" aria-live="polite"></span>
+            </label>
+          </fieldset>
           <input type="text" name="website" id="cc-website" class="cc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="umfrage" id="cc-umfrage" value="" />
 
@@ -501,7 +565,7 @@ window.goatcounter = { path: function (p) {
         </details>
         <details>
           <summary>Wie viele Tickets können wir anfordern?</summary>
-          <p class="t-body">Zwei VIP-Tickets für die Geschäftsführung und eine Begleitung, dazu 1 bis 20 Tickets für Mitarbeitende in Block F (Kategorie 3). Insgesamt gibt es für die Aktion 230 Tickets.</p>
+          <p class="t-body">Zwei VIP-Tickets für die Geschäftsführung und eine Begleitung, dazu 1 bis 20 Tickets für Mitarbeitende in Block F (Kategorie 3). <span data-fe-mehrere hidden>Die Plätze sind je Spiel begrenzt.</span><span data-fe-eins hidden>Die Plätze sind begrenzt.</span></p>
         </details>
         <details>
           <summary>Wie bekommen wir die Tickets?</summary>
@@ -509,7 +573,7 @@ window.goatcounter = { path: function (p) {
         </details>
         <details>
           <summary>Wann sollten wir in der Halle sein?</summary>
-          <p class="t-body">Die Riethsporthalle öffnet um 16:00 Uhr, der Anpfiff ist um 17:00 Uhr. Wer rechtzeitig kommt, kann vor dem Spiel an der Regelkunde teilnehmen und sich in Ruhe umsehen. Nach dem Spiel gibt es das Meet &amp; Greet mit den Profispielern.</p>
+          <p class="t-body"><span data-fe-mehrere hidden>Die Riethsporthalle öffnet eine Stunde vor dem Anpfiff. </span><span data-fe-eins hidden>Die Riethsporthalle öffnet um <span data-fe-wert="einlass"></span> Uhr, der Anpfiff ist um <span data-fe-wert="zeit"></span> Uhr. </span>Wer rechtzeitig kommt, kann vor dem Spiel an der Regelkunde teilnehmen und sich in Ruhe umsehen. Nach dem Spiel gibt es das Meet &amp; Greet mit den Profispielern.</p>
         </details>
         <details>
           <summary>Gibt es ein Meet &amp; Greet mit den Profispielern?</summary>
@@ -525,7 +589,7 @@ window.goatcounter = { path: function (p) {
         </details>
         <details>
           <summary>Bis wann müssen wir uns anmelden?</summary>
-          <p class="t-body">Anmeldeschluss ist Freitag, 11.12.2026, 14:00 Uhr. Das Kontingent wird in der Reihenfolge der Anmeldungen vergeben, eine frühe Anmeldung lohnt sich also.</p>
+          <p class="t-body"><span data-fe-mehrere hidden>Jeweils bis zwei Tage vor dem Spiel, 14 Uhr. </span><span data-fe-eins hidden>Anmeldeschluss ist <span data-fe-wert="schluss"></span>. </span>Das Kontingent wird in der Reihenfolge der Anmeldungen vergeben, eine frühe Anmeldung lohnt sich also.</p>
         </details>
       </div>
     </div>
@@ -793,7 +857,9 @@ window.goatcounter = { path: function (p) {
   var feldSpiele = document.querySelector('.fe-spiele');
   function wendeFreigabeAn() {
     if (!kacheln.length) return;
-    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben : null;
+    // Ohne Antwort aus 305 gelten die Spiele aus data/firmenevents.json (data-standard), nie alle Heimspiele der Saison
+    var frei = stand && Array.isArray(stand.freigegeben) ? stand.freigegeben
+      : kacheln.filter(function (k) { return k.hasAttribute('data-standard'); }).map(function (k) { return k.getAttribute('data-spiel'); });
     var sichtbar = kacheln.filter(function (k) {
       var an = !frei || frei.indexOf(k.getAttribute('data-spiel')) >= 0;
       k.hidden = !an; if (!an) { k.classList.add('fe-zu'); k.querySelector('input').checked = false; }
@@ -868,7 +934,7 @@ window.goatcounter = { path: function (p) {
     feldSpiele.classList.remove('fe-laedt');
     var wann = document.getElementById('fe-panel-wann'); if (wann) wann.classList.remove('fe-laedt');
     // Server nicht erreichbar: die Texte für mehrere Spiele zeigen (der Server prüft beim Absenden ohnehin)
-    if (!(stand && Array.isArray(stand.freigegeben))) Array.prototype.forEach.call(document.querySelectorAll('[data-fe-mehrere]'), function (x) { x.hidden = false; });
+    if (!(stand && Array.isArray(stand.freigegeben))) wendeStandAn();   // Server nicht erreichbar: die Standardspiele zeigen
   }
   setTimeout(zeigeSpiele, 6000);
   fetch(API + 'firmenevent-kontingent?aktion=' + encodeURIComponent(AKTION)).then(function (r) { return r.json(); }).then(function (s) {
@@ -997,10 +1063,10 @@ window.goatcounter = { path: function (p) {
   function zeigeUmfrage(u) {
     var link = SEITE + '?u=' + u.id;
     var gew = document.querySelector('.fe-spiele.fe-eins .fe-spiel:not([hidden])');
-    var text = 'Hey, wer hat Lust mitzukommen? Wir sind von CRESTCOM zum Basketball eingeladen: Basketball Löwen Erfurt, Sonntag, 13.12.2026, 17:00 Uhr, Riethsporthalle Erfurt. Bitte kurz abstimmen: '.replace('Heimspiel nach Wahl', gew ? gew.getAttribute('data-lang') : 'Heimspiel nach Wahl') + link;
+    var text = 'Hey, wer hat Lust mitzukommen? Wir sind von CRESTCOM zum Basketball eingeladen: Basketball Löwen Erfurt, Heimspiel nach Wahl, Riethsporthalle Erfurt. Bitte kurz abstimmen: '.replace('Heimspiel nach Wahl', gew ? gew.getAttribute('data-lang') : 'Heimspiel nach Wahl') + link;
     document.getElementById('cc-poll-link').value = link;
     document.getElementById('cc-poll-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
-    document.getElementById('cc-poll-mail').href = 'mailto:?subject=' + encodeURIComponent('Wer kommt mit zum Basketball? Sonntag, 13.12.2026') + '&body=' + encodeURIComponent(text);
+    document.getElementById('cc-poll-mail').href = 'mailto:?subject=' + encodeURIComponent('Wer kommt mit zum Basketball?') + '&body=' + encodeURIComponent(text);
     document.getElementById('cc-poll-result').href = '/firmenevent/crestcom-dezember/umfrage.html?u=' + u.id + '&k=' + u.token;
     pollStart.hidden = true;
     pollShare.hidden = false;
