@@ -141,6 +141,10 @@
   .au-hinweis-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
   .au-hinweis .btn { padding: 8px 16px; font-size: 1rem; }
   .au-hinweis-fertig { opacity: .6; text-decoration: line-through; }
+  /* Verkaufsmeldungen, die noch nicht beim Server sind (kein Internet, Marko 01.12.2026). */
+  .au-warteschlange { flex-shrink: 0; margin: 10px 16px 0; padding: 8px 14px; border-radius: 10px; font-size: 1rem;
+    background: #e8eef7; border: 2px solid var(--color-brand-navy, #00122d); color: var(--color-brand-navy, #00122d); }
+  .au-warteschlange[hidden] { display: none; }
 
   /* Gutschein einloesen: eigenes Fenster in der Seite (kein window.prompt, das gibt es in der App nicht). */
   .au-modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; background: rgba(0,18,45,.45); }
@@ -172,6 +176,7 @@
 <body>
 <div class="au-page">
   <div class="au-hinweise" id="au-hinweise" aria-live="polite"></div>
+  <div class="au-warteschlange" id="au-warteschlange" aria-live="polite" hidden></div>
   <div class="au-content">
     <div class="au-main">
       <div class="au-grid" id="au-grid"></div>
@@ -405,16 +410,65 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var zahlungLaeuft = false;
 
+  // Verkaufsmeldungen mit Warteschlange (Offline-Zahlungen, Marko 01.12.2026): Jeder Verkauf bekommt eine eigene
+  // Kennung und seine Uhrzeit und bleibt im Speicher des iPads, bis der Server ihn bestaetigt. Ohne Internet wird
+  // spaeter nachgesendet (beim Zurueckkommen des Netzes, jede Minute und beim Oeffnen der Seite). Der Server traegt
+  // dieselbe Kennung nur einmal ein (crm-db 637), doppeltes Senden schadet also nicht.
+  var VERKAUF_URL = 'https://ticketing.basketball-loewen.com/webhook/ausschank-verkauf';
+  var WARTESCHLANGE_KEY = 'ausschank_verkauf_warteschlange';
+  var warteschlangeBox = document.getElementById('au-warteschlange');
+  var sendetGerade = false;
+  function warteschlangeLesen() {
+    try { return JSON.parse(localStorage.getItem(WARTESCHLANGE_KEY) || '[]') || []; } catch (e) { return []; }
+  }
+  function warteschlangeSchreiben(liste) {
+    try { localStorage.setItem(WARTESCHLANGE_KEY, JSON.stringify(liste)); } catch (e) {}
+    zeigeWarteschlange(liste);
+  }
+  function zeigeWarteschlange(liste) {
+    var n = (liste || warteschlangeLesen()).length;
+    warteschlangeBox.hidden = n === 0;
+    warteschlangeBox.innerHTML = n ? '<b>' + n + (n === 1 ? ' Verkauf wartet' : ' Verkäufe warten') +
+      ' auf Internet.</b> Die App sendet sie von selbst nach, sobald das Netz wieder da ist. Einfach weiter verkaufen.' : '';
+  }
+  function verkaufsKennung() {
+    return 'au-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+  function warteschlangeSenden() {
+    if (sendetGerade) return;
+    var liste = warteschlangeLesen();
+    if (!liste.length) return zeigeWarteschlange(liste);
+    var v = liste[0];
+    sendetGerade = true;
+    fetch(VERKAUF_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Kassen-Token': (window.OpiBridge && window.OpiBridge.token()) || '' },
+      body: JSON.stringify(v)
+    }).then(function (r) {
+      // Bestaetigt oder vom Server dauerhaft abgelehnt (4xx ausser 408/429): aus der Warteschlange nehmen.
+      var weg = r.ok || (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429);
+      if (!r.ok && weg) console.warn('Verkaufsmeldung abgelehnt', r.status, v.verkauf_id);
+      return weg;
+    }).catch(function () { return false; }).then(function (weg) {
+      sendetGerade = false;
+      if (!weg) return zeigeWarteschlange();
+      warteschlangeSchreiben(warteschlangeLesen().filter(function (x) { return x.verkauf_id !== v.verkauf_id; }));
+      warteschlangeSenden();
+    });
+  }
+  window.addEventListener('online', warteschlangeSenden);
+  setInterval(warteschlangeSenden, 60000);
+  warteschlangeSenden();
+
   function verkaufAbschliessen(terminalInfo) {
     var items = PRODUCTS
       .filter(function (p) { return counts[p.key] > 0; })
       .map(function (p) { return { name: p.name, qty: counts[p.key], price: p.price, pfand: p.pfand || 0 }; });
     if (items.length) {
-      fetch('https://ticketing.basketball-loewen.com/webhook/ausschank-verkauf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Kassen-Token': (window.OpiBridge && window.OpiBridge.token()) || '' },
-        body: JSON.stringify({ items: items, total: total(), terminal: terminalInfo || null })
-      }).catch(function () {});
+      var liste = warteschlangeLesen();
+      liste.push({ verkauf_id: verkaufsKennung(), zeit: new Date().toISOString(), items: items, total: total(), terminal: terminalInfo || null });
+      warteschlangeSchreiben(liste);
+      warteschlangeSenden();
     }
     document.getElementById('au-overlay-total').textContent = fmtEUR(total());
     if (overlayTimer) clearTimeout(overlayTimer);
