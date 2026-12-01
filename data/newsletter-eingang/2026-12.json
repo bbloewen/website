@@ -1,0 +1,254 @@
+{
+  "nr": 1,
+  "monat": "Dezember 2026",
+  "ausgabe": "2026-12",
+  "betreff": "Löwen-Post Dezember 2026",
+  "bausteine": {
+    "nr": 1,
+    "art": "loewen-post",
+    "fuss": "dunkel",
+    "kopf": false,
+    "gruss": "Viele Grüße vom Parkett\nMarko\nBasketball Löwen Erfurt",
+    "monat": "Dezember 2026",
+    "ausgabe": "2026-12",
+    "schluss": "Fragen oder Ideen? Antworte einfach auf diese Mail.",
+    "einstieg": "der November endet mit zwei Siegen: 104:75 gegen den FC Bayern und 76:64 in Speyer. Im Dezember sammeln wir Spenden für den CATL Löwenpark, spielen dreimal zu Hause und stehen am 17. Dezember mit unserer Vereinshütte auf dem Weihnachtsmarkt.",
+    "rubriken": [
+      {
+        "art": "schwerpunkt",
+        "cta": {
+          "link": "https://basketball-loewen.com/trainieren/loewenpark-spenden.html#wunschliste",
+          "stil": "voll",
+          "text": "Jetzt Wunschliste einsehen"
+        },
+        "text": "Jede Spende fließt in die Einrichtung des CATL Löwenpark. Auf unserer Wunschliste siehst du, was schon finanziert ist und was noch fehlt.",
+        "titel": "Schwerpunkt · CATL Löwenpark",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/mail/loewen-post/loewenpark-vorher-heute-halle.jpg?v=3",
+            "text": "Im CATL Löwenpark kommen bald jeden Tag 60 bis 100 Kinder und Jugendliche zusammen, um gemeinsam zu kochen, Basketball zu spielen und zu lernen. Ohne Anmeldung, ohne Kosten, ohne Hürden. Damit dieser Ort lebendig wird, fehlt noch die Einrichtung.",
+            "titel": "Ein Ort für jeden Tag",
+            "bild_alt": "Die Halle im CATL Löwenpark vorher und heute mit neuem Parkett"
+          }
+        ],
+        "kaesten": [
+          [
+            {
+              "k": "25 €",
+              "v": "ein neuer Basketball"
+            },
+            {
+              "k": "40 €",
+              "v": "ein großer Kochtopf für die Küche"
+            },
+            {
+              "k": "80 €",
+              "v": "ein Stuhl für den Lernraum"
+            },
+            {
+              "k": "250 €",
+              "v": "ein Spind für die Kabine"
+            }
+          ]
+        ],
+        "ueberschrift": "Hilf mit, den CATL Löwenpark einzurichten"
+      },
+      {
+        "an": false,
+        "art": "hintergrund",
+        "cta": null,
+        "titel": "Hintergrund",
+        "karten": []
+      },
+      {
+        "art": "sport",
+        "cta": {
+          "link": "https://basketball-loewen.com/news/aktuelles.html",
+          "text": "Alle Spielberichte lesen"
+        },
+        "text": "Die CATL Basketball Löwinnen trainieren hart für ihren ersten Sieg, den wir sehr bald erwarten. Die U19, die CATL Basketball Löwen, gewann ihr Heimspiel gegen die Sartorius Juniors mit 106:102.",
+        "liste": [
+          {
+            "text": "28.11. Auswärts bei den Ahorn Camp Baskets",
+            "wert": "76:64",
+            "marke": "S"
+          },
+          {
+            "text": "20.11. Heim gegen FC Bayern Basketball II",
+            "wert": "104:75",
+            "marke": "S"
+          },
+          {
+            "text": "15.11. Auswärts bei den SKYLINERS Juniors",
+            "wert": "56:64",
+            "marke": "N"
+          },
+          {
+            "text": "13.11. Heim gegen Dresden Titans",
+            "wert": "66:91",
+            "marke": "N"
+          },
+          {
+            "text": "08.11. Heim gegen Culture City Weimar",
+            "wert": "69:74",
+            "marke": "N"
+          }
+        ],
+        "titel": "Sport · Rückblick November",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/share/news-305-99319-20261121130459.jpg",
+            "text": "Anthony (25 Punkte) und Ilias (20 Punkte) führen die Löwen zum 104:75. Eine Woche später legen sie in Speyer nach: 76:64 bei den Ahorn Camp Baskets, Tim mit 14 Punkten und 9 Rebounds.",
+            "titel": "Über 100 Punkte gegen den FC Bayern",
+            "bild_alt": "Basketball Löwen Erfurt gegen FC Bayern Basketball II"
+          }
+        ],
+        "liste_titel": "Alle Profi-Spiele im November",
+        "ueberschrift": "Zwei Siege zum Monatsende"
+      },
+      {
+        "art": "heimspiele",
+        "cta": {
+          "link": "https://basketball-loewen.com/saison/profis/gameday/2026-12-06-bg-leitershofen.html",
+          "text": "Jetzt Tickets sichern"
+        },
+        "titel": "Nächste Heimspiele",
+        "karten": [],
+        "kaesten": [
+          [
+            {
+              "k": "Fr 04.12.",
+              "u": "Sporthalle am Südpark",
+              "v": "**20:00 · CATL Basketball Löwinnen – DJK Don Bosco Bamberg**"
+            }
+          ],
+          [
+            {
+              "k": "So 06.12.",
+              "u": "Riethsporthalle",
+              "v": "**17:00 · Basketball Löwen – BG Hessing Leitershofen**"
+            }
+          ],
+          [
+            {
+              "k": "So 13.12.",
+              "u": "Riethsporthalle",
+              "v": "**17:00 · Basketball Löwen – TSV Oberhaching Tropics**"
+            }
+          ]
+        ],
+        "vortext": "Den Anfang machen am Freitag die **CATL Basketball Löwinnen**: Sie empfangen DJK Don Bosco Bamberg in der Sporthalle am Südpark. Komm vorbei und feuer sie an, der erste Sieg ist zum Greifen nah.",
+        "ueberschrift": "Dreimal zu Hause vor Weihnachten"
+      },
+      {
+        "art": "soziales",
+        "cta": {
+          "link": "https://basketball-loewen.com/news/artikel/2026-11-24_club_mut-braucht-orte-basketball-loewen-bei-der-werkstatt-der-mut.html",
+          "text": "Jetzt weiterlesen"
+        },
+        "titel": "Soziales",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/mail/loewen-post/loewenpark-seite-2026-12.jpg",
+            "text": "Rund 600 Engagierte aus ganz Deutschland kamen Mitte November zur „Werkstatt der Mutigen“ nach Weimar. Wir waren dabei, eingeladen von unserem Partner, der Kinnings Foundation, und haben von FACK aus Altenburg viel für den CATL Löwenpark mitgenommen.",
+            "titel": "Bei der Werkstatt der Mutigen in Weimar",
+            "bild_alt": "Der CATL Löwenpark von der Seite, Dezember 2026",
+            "bild_klein": true
+          }
+        ],
+        "ueberschrift": "Mut braucht Orte"
+      },
+      {
+        "art": "veranstaltungen",
+        "cta": {
+          "link": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vereinsh%C3%BCtte+der+Basketball+L%C3%B6wen&dates=20261217T100000%2F20261217T210000&ctz=Europe%2FBerlin&location=Erfurter+Weihnachtsmarkt%2C+Erfurt&details=Einen+Tag+lang+geh%C3%B6rt+die+Vereinsh%C3%BCtte+auf+dem+Erfurter+Weihnachtsmarkt+dem+F%C3%B6rderverein+Basketball.+https%3A%2F%2Fbasketball-loewen.com%2Ffans%2Fcommunity-events.html",
+          "text": "Im Kalender eintragen"
+        },
+        "text": "Rückblick: Beim 3x3-Sponsorenturnier holte CATL den Sieg vor Kallinich Media und LEG Thüringen.",
+        "titel": "Veranstaltungen",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/mail/loewen-post/2026-12-vereinshuette.jpg",
+            "text": "Einen Tag lang gehört die Vereinshütte unserem Förderverein Basketball. Komm vorbei, triff die Basketball Löwen, quatsch mit uns und erfahre, was der Förderverein für den Basketball in Erfurt bewegt.",
+            "titel": "Unsere Vereinshütte auf dem Weihnachtsmarkt",
+            "dunkel": true,
+            "bild_alt": "Vereinshütte auf dem Erfurter Weihnachtsmarkt"
+          }
+        ],
+        "kaesten": [
+          [
+            {
+              "k": "Wann",
+              "v": "Donnerstag, 17.12., 10 bis 21 Uhr"
+            },
+            {
+              "k": "Wo",
+              "v": "Erfurter Weihnachtsmarkt"
+            }
+          ]
+        ],
+        "ueberschrift": "Vereinshütte am 17. Dezember"
+      },
+      {
+        "art": "podcast",
+        "cta": {
+          "link": "https://basketball-loewen.com/news/aktuelles.html#podcast",
+          "text": "Jetzt reinhören"
+        },
+        "titel": "Podcast Tip-Off · Folge 4",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/mail/loewen-post/podcast-folge-4.jpg",
+            "text": "Mit 14 fand er in Marokko keine Jugendmannschaft, heute scoutet er für die Charlotte Hornets: Yassin Idbihi über den Alltag eines NBA-Scouts und warum Talententwicklung für Clubs wie Erfurt der richtige Weg ist.",
+            "titel": "Yassin Idbihi, Scout der Charlotte Hornets",
+            "bild_klein": true
+          }
+        ],
+        "ueberschrift": "Wie kommt man aufs Radar der NBA?"
+      },
+      {
+        "art": "unterstuetzer",
+        "cta": {
+          "link": "https://www.juettner.de/",
+          "text": "Zu Jüttner"
+        },
+        "titel": "Unsere Unterstützer",
+        "karten": [
+          {
+            "bild": "https://basketball-loewen.com/assets/img/mail/loewen-post/juettner.png",
+            "logo": true,
+            "text": "Sanitätshaus mit Orthopädietechnik, Orthopädieschuhtechnik und Rehatechnik.\n\n**Für Mitglieder:** 10 % Rabatt auf alle frei verkäuflichen Waren in allen Filialen.",
+            "titel": "Jüttner",
+            "bild_alt": "Jüttner"
+          }
+        ],
+        "ueberschrift": "10 % bei Jüttner für Mitglieder"
+      },
+      {
+        "art": "abschluss",
+        "cta": {
+          "link": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Heimspiel+Basketball+L%C3%B6wen+%E2%80%93+Dragons+Rh%C3%B6ndorf&dates=20270103T170000%2F20270103T190000&ctz=Europe%2FBerlin&location=Riethsporthalle%2C+Essener+Stra%C3%9Fe+20%2C+99089+Erfurt&details=Erstes+Heimspiel+2027.+Tickets%3A+https%3A%2F%2Fbasketball-loewen.com%2Fsaison%2Fprofis%2Fgameday%2F2027-01-03-dragons-rhoendorf.html",
+          "text": "Im Kalender eintragen"
+        },
+        "titel": "Zum Jahresende",
+        "karten": [],
+        "kaesten": [
+          [
+            {
+              "k": "So 03.01.",
+              "u": "Erstes Heimspiel 2027, Riethsporthalle",
+              "v": "**17:00 · Basketball Löwen – Dragons Rhöndorf**"
+            }
+          ]
+        ],
+        "vortext": "Falls wir uns vorher nicht mehr sehen: Wir wünschen dir und deiner Familie ein schönes Weihnachtsfest und einen guten Rutsch ins neue Jahr. Die nächste Löwen-Post kommt am Dienstag, 5. Januar. Schon jetzt vormerken und nicht verschlafen:",
+        "ueberschrift": "Frohe Weihnachten und einen guten Rutsch"
+      },
+      {
+        "art": "feedback",
+        "titel": "Wie fandest du diese Ausgabe?"
+      }
+    ]
+  },
+  "versendet_am": "2026-12-01"
+}
