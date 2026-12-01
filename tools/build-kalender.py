@@ -119,8 +119,13 @@ def spiele():
         ort = f"{s['halle']}, {s['adresse']}" if s.get("halle") and s.get("adresse") else s.get("ort", "")
         add("profis", s, False, ort, f"{BASE}/saison/spielplan.html?team=profis")
     for s in saison["damen"]["spiele"]:
-        add("damen", s, bool(s.get("heim")), RIETH if s.get("heim") else s.get("ort", ""),
-            f"{BASE}/saison/spielplan.html?team=damen")
+        # Heimspiele in der Riethsporthalle, ausser das Spiel traegt "suedpark": true
+        # (wie js/spielplan.js; Website-Feedback 01.12.2026).
+        if s.get("heim"):
+            ort = s.get("ort") or (SUEDPARK if s.get("suedpark") else RIETH)
+        else:
+            ort = s.get("ort", "")
+        add("damen", s, bool(s.get("heim")), ort, f"{BASE}/saison/spielplan.html?team=damen")
     for s in saison["nbbl"]["spiele"]:
         heim = bool(s.get("heim"))
         if heim:
