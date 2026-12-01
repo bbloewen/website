@@ -70,14 +70,30 @@ def rubrik(r, grau):
         return ""
     karten = [k for k in (r.get("karten") or []) if k.get("an") is not False and (k.get("titel") or k.get("text") or k.get("bild"))]
     liste = r.get("liste") or []
-    if not karten and not liste and not r.get("text"):
+    kaesten = [k for k in (r.get("kaesten") or []) if isinstance(k, list) and any((z or {}).get("k") or (z or {}).get("v") for z in k)]
+    if not karten and not liste and not r.get("text") and not r.get("vortext") and not kaesten:
         return ""
     teile = str(r.get("titel") or "").split(" · ")
     sw = r.get("art") == "schwerpunkt"
-    banner = (f'<div style="display:flex;margin-bottom:4px"><span style="width:6px;flex:none;background:{"#00122D" if sw else "#E5710B"}"></span>'
+    if str(r.get("ueberschrift") or "").strip():
+        # konkrete Überschrift (Marko 01.12.2026): Rubrik als Augenbraue, darunter die Nachricht
+        banner = (f'<div style="display:flex;margin-bottom:4px"><span style="width:6px;flex:none;background:{"#00122D" if sw else "#E5710B"}"></span>'
+                  f'<div style="flex:1;background:{"#B55709" if sw else "#00122D"};color:#fff;padding:10px 16px">'
+                  f'<span style="display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:{"#FFE3C7" if sw else "#F7A35C"}">{esc(du(r.get("titel")))}</span>'
+                  f'<h2 style="margin:2px 0 0;color:#fff;font-size:20px;line-height:1.3">{esc(du(r["ueberschrift"]))}</h2></div></div>')
+    else:
+     banner = (f'<div style="display:flex;margin-bottom:4px"><span style="width:6px;flex:none;background:{"#00122D" if sw else "#E5710B"}"></span>'
               f'<h2 style="flex:1;margin:0;background:{"#B55709" if sw else "#00122D"};color:#fff;padding:12px 16px;font-size:18px;letter-spacing:.04em;text-transform:uppercase">'
               f'{esc(du(teile[0]))}' + (f'<span style="font-weight:400;text-transform:none;letter-spacing:0;color:{"#FFE3C7" if sw else "#F7A35C"}"> &nbsp;{esc(du(" · ".join(teile[1:])))}</span>' if len(teile) > 1 else "") + "</h2></div>")
-    h = banner + "".join(karte(k) for k in karten)
+    h = banner + (f'<div style="margin-top:12px">{absatz(r["vortext"])}</div>' if r.get("vortext") else "") + "".join(karte(k) for k in karten)
+    for k in kaesten:
+        zeilen_k = "".join(
+            f'<tr><td style="width:84px;padding:3px 10px 3px 0;color:#5A6577;font-size:14px;vertical-align:top;white-space:nowrap">{esc(du(z.get("k")))}</td>'
+            f'<td style="padding:3px 0;vertical-align:top">{re.sub(r"[*][*]([^*]+)[*][*]", r"<b>\1</b>", esc(du(z.get("v"))))}'
+            + (f'<br><span style="font-size:14px;color:#5A6577">{esc(du(z.get("u")))}</span>' if z.get("u") else "") + "</td></tr>"
+            for z in k if z and (z.get("k") or z.get("v")))
+        h += (f'<div style="border-left:4px solid #E5710B;background:{"#fff" if grau else "#F4F6F9"};padding:10px 14px;margin-top:12px">'
+              f'<table style="width:100%;border-collapse:collapse">{zeilen_k}</table></div>')
     if liste:
         if r.get("liste_titel"):
             h += f'<h3 style="font-size:17px;margin:18px 0 6px">{esc(du(r["liste_titel"]))}</h3>'
@@ -126,6 +142,7 @@ def seite(a):
             grau = not grau
     gruss = du(b.get("gruss") if b.get("gruss") is not None else "Viele Grüße vom Parkett\nMarko\nBasketball Löwen Erfurt")
     fuss = (f'<section class="section" style="padding:28px 0"><div class="container container-narrow">'
+            # b.schluss („Antworte einfach auf diese Mail“) gilt nur in der Mail, nicht auf der Website
             + (f'<p class="t-body"><b>{esc(gruss.splitlines()[0])}</b><br>' + "<br>".join(esc(x) for x in gruss.splitlines()[1:]) + "</p>" if gruss.strip() else "")
             + '<p class="t-body mt-4"><a href="/news/newsletter/">Alle Ausgaben und Anmeldung zur Löwen-Post</a></p></div></section>')
     main = '<main id="main">' + kopf + rubriken + fuss + "</main>"
