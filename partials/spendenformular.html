@@ -1,0 +1,112 @@
+<!-- Gemeinsamer Spendenbaustein (Marko 01.12.2026): gleich auf spenden.html und trainieren/loewenpark-spenden.html.
+     Ablauf: Betrag, Zweck, Zahlweg, Spendenbescheinigung ja/nein und Angaben VOR dem Absprung zu PayPal;
+     die Angaben gehen mit einer Spendennummer (SP-…) an 305, danach PayPal oder direkt die Dankesseite mit Bankdaten.
+     Eingebaut von tools/build-partials.py, Logik in js/spenden-formular.js. Seitenwerte am umgebenden Element:
+     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet). -->
+<style>
+  .spenden-formular .sf-wahl { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 400; margin-bottom: 8px; cursor: pointer; }
+  .spenden-formular .sf-wahl input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .spenden-formular legend { font-size: 12px; font-weight: var(--weight-semibold); margin-bottom: 8px; padding: 0; }
+  .spenden-formular .sf-zahlweg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .spenden-formular .sf-zahlweg label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: #fff; cursor: pointer; font-size: 14px; }
+  .spenden-formular .sf-zahlweg label:has(input:checked) { border-color: var(--color-brand-orange); }
+  .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
+</style>
+<form class="form-panel spenden-formular" id="spenden-formular" novalidate>
+  <fieldset>
+    <legend>Betrag</legend>
+    <div class="filter-row" id="sf-betraege" role="group" aria-label="Betrag auswählen">
+      <button type="button" class="filter-chip" data-betrag="20">20 €</button>
+      <button type="button" class="filter-chip" data-betrag="50">50 €</button>
+      <button type="button" class="filter-chip is-active" data-betrag="100">100 €</button>
+      <button type="button" class="filter-chip" data-betrag="250">250 €</button>
+      <button type="button" class="filter-chip" data-betrag="500">500 €</button>
+    </div>
+    <div class="field" style="margin:10px 0 0">
+      <label class="sr-only" for="sf-betrag">Anderer Betrag in €</label>
+      <input type="text" id="sf-betrag" name="betrag" inputmode="decimal" placeholder="oder anderer Betrag in €" />
+    </div>
+  </fieldset>
+
+  <div class="field" id="sf-zweck-feld">
+    <label for="sf-zweck">Zweck</label>
+    <select id="sf-zweck" name="zweck">
+      <option value="allgemein" selected>Nicht zweckgebunden, dort, wo es am meisten hilft</option>
+      <option value="loewenpark">LÖWENPARK</option>
+      <option value="baskidball">BasKIDball</option>
+      <option value="sportvernetzt">SPORT VERNETZT</option>
+      <option value="waidloewen">WAID-Löwen</option>
+      <option value="nachwuchs">Nachwuchs</option>
+    </select>
+  </div>
+
+  <fieldset>
+    <legend>Zahlweg</legend>
+    <div class="sf-zahlweg">
+      <label><input type="radio" name="zahlweg" value="paypal" checked /> PayPal oder Karte</label>
+      <label><input type="radio" name="zahlweg" value="ueberweisung" /> Überweisung</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Spendenbescheinigung</legend>
+    <label class="sf-wahl"><input type="radio" name="bescheinigung" value="ja" checked /> Ja, bitte schickt mir eine Spendenbescheinigung</label>
+    <label class="sf-wahl"><input type="radio" name="bescheinigung" value="nein" /> Nein, ich brauche keine</label>
+  </fieldset>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="sf-vorname">Vorname</label>
+      <input type="text" id="sf-vorname" name="vorname" required maxlength="80" autocomplete="given-name" />
+    </div>
+    <div class="field">
+      <label for="sf-nachname">Nachname</label>
+      <input type="text" id="sf-nachname" name="nachname" required maxlength="80" autocomplete="family-name" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="sf-firma">Firma (optional)</label>
+    <input type="text" id="sf-firma" name="firma" maxlength="120" autocomplete="organization" />
+  </div>
+  <div class="field">
+    <label for="sf-email">E-Mail</label>
+    <input type="email" id="sf-email" name="email" required maxlength="200" autocomplete="email" />
+  </div>
+
+  <div id="sf-anschrift">
+    <div class="field">
+      <label for="sf-strasse">Straße und Hausnummer</label>
+      <input type="text" id="sf-strasse" name="strasse" required minlength="3" maxlength="120" autocomplete="street-address" />
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="sf-plz">PLZ</label>
+        <input type="text" id="sf-plz" name="plz" required minlength="3" maxlength="10" inputmode="numeric" autocomplete="postal-code" />
+      </div>
+      <div class="field">
+        <label for="sf-ort">Ort</label>
+        <input type="text" id="sf-ort" name="ort" required minlength="2" maxlength="80" autocomplete="address-level2" />
+      </div>
+    </div>
+  </div>
+
+  <fieldset id="sf-wand" hidden>
+    <legend>Dein Name auf unserer Danke-Liste</legend>
+    <label class="sf-wahl"><input type="radio" name="wand" value="nein" checked /> Mein Name soll nicht sichtbar sein</label>
+    <label class="sf-wahl"><input type="radio" name="wand" value="ja" /> Mein Name soll sichtbar sein</label>
+    <div class="field" id="sf-anzeigename-feld" hidden style="margin-top:8px">
+      <label for="sf-anzeigename" title="Wir nennen nur den Namen, ohne Betrag, ohne Logo und ohne Link.">So soll dein Name erscheinen</label>
+      <input type="text" id="sf-anzeigename" name="anzeigename" maxlength="60" autocomplete="name" placeholder="z. B. Familie Muster oder Muster GmbH" />
+    </div>
+  </fieldset>
+
+  <div style="position:absolute;left:-9999px" aria-hidden="true">
+    <label for="sf-website">Webseite</label>
+    <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="sf-klein">Wir nutzen deine Angaben nur für deine Spende, die Spendenbescheinigung und unseren Dank. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
+  <button type="submit" class="btn btn-primary btn-block btn-lg" id="sf-absenden">Weiter zu PayPal</button>
+  <div class="form-status" id="sf-status" role="status"></div>
+</form>

@@ -42,6 +42,15 @@
 <meta name="twitter:image" content="https://basketball-loewen.com/assets/img/share/seite-hero-basketball.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://basketball-loewen.com/"},{"@type":"ListItem","position":2,"name":"Spenden","item":"https://basketball-loewen.com/spenden.html"}]}]}</script>
 <!-- SEO:auto END -->
+<style>
+  /* Hero der Spendenseiten: Bild (Herz bzw. Logo) als eigenes Element, genau so hoch wie der Textblock von
+     Oberkante Eyebrow bis Unterkante Einleitung (Marko 01.12.2026). Die Höhe setzt das Skript am Seitenende. */
+  .hero-mit-logo { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
+  .hero-mit-logo > div:first-child > :last-child { margin-bottom: 0; }
+  .hero-mit-logo .hero-logo { flex: none; }
+  .hero-mit-logo .hero-logo img { display: block; height: var(--hero-logo-h, 0); width: auto; }
+  @media (max-width: 700px) { .hero-mit-logo .hero-logo { display: none; } }
+</style>
 </head>
 <body data-nav-group="">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -244,88 +253,134 @@
 </nav>
 <!--/PARTIAL:header--></div>
 <main id="main">
-  <section class="hero-photo hero-half">
-    <div class="container">
-    <span class="eyebrow">Spenden</span>
-    <h1>Hilf uns, <span class="kw">groß<span class="swoosh" aria-hidden="true"></span></span> zu werden.</h1>
-    <p class="lead">Deine Spende hilft zum Beispiel beim LÖWENPARK oder unserer sozialen Sportidee (BasKIDball, SPORT VERNETZT, WAID-Löwen).</p>
+  <section class="hero-photo hero-half" style="--hero-photo-url:url('/assets/img/spenden-hero-verlauf.webp');--hero-overlay:linear-gradient(90deg,rgba(0,18,45,.5) 0%,rgba(0,18,45,0) 55%);--hero-overlay-mobile:linear-gradient(180deg,rgba(0,18,45,.6) 0%,rgba(0,18,45,0) 70%)">
+    <div class="container hero-mit-logo">
+      <div>
+        <span class="eyebrow">Spenden</span>
+        <h1>Gemeinsam <span class="kw">stark<span class="swoosh" aria-hidden="true"></span></span>.</h1>
+        <p class="lead">Mit deiner Spende bringst du Kinder und Jugendliche in Erfurt zum Sport: im CATL LÖWENPARK, bei BasKIDball, SPORT VERNETZT, den WAID-Löwen und im Nachwuchs.</p>
+      </div>
+      <div class="hero-logo hero-herz" aria-hidden="true"><img src="/assets/img/spenden-herz.svg" width="600" height="560" alt="" /></div>
     </div>
-    <span class="photo-note">Platzhalterbild — echtes Foto folgt</span>
   </section>
 
   <section class="section bg-subtle">
     <div class="container container-narrow">
-      <div class="card form-panel" id="spenden-panel">
+      <div data-spenden-quelle="spenden">
+        <div id="site-spendenformular-placeholder"><!--PARTIAL:spendenformular-->
+<!-- Gemeinsamer Spendenbaustein (Marko 01.12.2026): gleich auf spenden.html und trainieren/loewenpark-spenden.html.
+     Ablauf: Betrag, Zweck, Zahlweg, Spendenbescheinigung ja/nein und Angaben VOR dem Absprung zu PayPal;
+     die Angaben gehen mit einer Spendennummer (SP-…) an 305, danach PayPal oder direkt die Dankesseite mit Bankdaten.
+     Eingebaut von tools/build-partials.py, Logik in js/spenden-formular.js. Seitenwerte am umgebenden Element:
+     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet). -->
+<style>
+  .spenden-formular .sf-wahl { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 400; margin-bottom: 8px; cursor: pointer; }
+  .spenden-formular .sf-wahl input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .spenden-formular legend { font-size: 12px; font-weight: var(--weight-semibold); margin-bottom: 8px; padding: 0; }
+  .spenden-formular .sf-zahlweg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .spenden-formular .sf-zahlweg label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: #fff; cursor: pointer; font-size: 14px; }
+  .spenden-formular .sf-zahlweg label:has(input:checked) { border-color: var(--color-brand-orange); }
+  .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
+</style>
+<form class="form-panel spenden-formular" id="spenden-formular" novalidate>
+  <fieldset>
+    <legend>Betrag</legend>
+    <div class="filter-row" id="sf-betraege" role="group" aria-label="Betrag auswählen">
+      <button type="button" class="filter-chip" data-betrag="20">20 €</button>
+      <button type="button" class="filter-chip" data-betrag="50">50 €</button>
+      <button type="button" class="filter-chip is-active" data-betrag="100">100 €</button>
+      <button type="button" class="filter-chip" data-betrag="250">250 €</button>
+      <button type="button" class="filter-chip" data-betrag="500">500 €</button>
+    </div>
+    <div class="field" style="margin:10px 0 0">
+      <label class="sr-only" for="sf-betrag">Anderer Betrag in €</label>
+      <input type="text" id="sf-betrag" name="betrag" inputmode="decimal" placeholder="oder anderer Betrag in €" />
+    </div>
+  </fieldset>
 
-        <div class="field">
-          <span style="display:block;font-weight:var(--weight-semibold);margin-bottom:10px">Betrag</span>
-          <div class="filter-row" id="spenden-betrag-row" role="group" aria-label="Spendenbetrag auswählen">
-            <button type="button" class="filter-chip" data-amount="20">20 €</button>
-            <button type="button" class="filter-chip" data-amount="50">50 €</button>
-            <button type="button" class="filter-chip is-active" data-amount="100">100 €</button>
-            <button type="button" class="filter-chip" data-amount="250">250 €</button>
-            <button type="button" class="filter-chip" data-amount="500">500 €</button>
-          </div>
-          <label class="sr-only" for="spenden-betrag-custom">Individueller Betrag in Euro</label>
-          <input type="number" id="spenden-betrag-custom" min="1" step="1" placeholder="oder individueller Betrag in €" style="margin-top:10px" />
-        </div>
+  <div class="field" id="sf-zweck-feld">
+    <label for="sf-zweck">Zweck</label>
+    <select id="sf-zweck" name="zweck">
+      <option value="allgemein" selected>Nicht zweckgebunden, dort, wo es am meisten hilft</option>
+      <option value="loewenpark">LÖWENPARK</option>
+      <option value="baskidball">BasKIDball</option>
+      <option value="sportvernetzt">SPORT VERNETZT</option>
+      <option value="waidloewen">WAID-Löwen</option>
+      <option value="nachwuchs">Nachwuchs</option>
+    </select>
+  </div>
 
-        <div class="field">
-          <label for="spenden-zweck">Zweck</label>
-          <select id="spenden-zweck">
-            <option value="allgemein" selected>Nicht zweckgebunden — dort, wo es am meisten hilft</option>
-            <option value="loewenpark">LÖWENPARK</option>
-            <option value="baskidball">BasKIDball</option>
-            <option value="sportvernetzt">SPORT VERNETZT</option>
-            <option value="waidloewen">WAID-Löwen</option>
-            <option value="nachwuchs">Nachwuchs</option>
-          </select>
-        </div>
+  <fieldset>
+    <legend>Zahlweg</legend>
+    <div class="sf-zahlweg">
+      <label><input type="radio" name="zahlweg" value="paypal" checked /> PayPal oder Karte</label>
+      <label><input type="radio" name="zahlweg" value="ueberweisung" /> Überweisung</label>
+    </div>
+  </fieldset>
 
-        <div class="field-checkbox" style="align-items:flex-start;margin:16px 0 8px">
-          <input type="checkbox" id="spenden-bescheinigung" class="mt-1" />
-          <label for="spenden-bescheinigung" class="t-body-sm">Zuwendungsbestätigung erhalten (für die Steuererklärung)</label>
-        </div>
+  <fieldset>
+    <legend>Spendenbescheinigung</legend>
+    <label class="sf-wahl"><input type="radio" name="bescheinigung" value="ja" checked /> Ja, bitte schickt mir eine Spendenbescheinigung</label>
+    <label class="sf-wahl"><input type="radio" name="bescheinigung" value="nein" /> Nein, ich brauche keine</label>
+  </fieldset>
 
-        <div id="spenden-bescheinigung-felder" class="hidden">
-          <div class="field">
-            <label class="sr-only" for="spenden-vorname">Vorname</label>
-            <input type="text" id="spenden-vorname" autocomplete="given-name" placeholder="Vorname" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-nachname">Nachname</label>
-            <input type="text" id="spenden-nachname" autocomplete="family-name" placeholder="Nachname" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-firma">Firma (optional)</label>
-            <input type="text" id="spenden-firma" autocomplete="organization" placeholder="Firma (optional)" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-strasse">Straße und Hausnummer</label>
-            <input type="text" id="spenden-strasse" autocomplete="street-address" placeholder="Straße und Hausnummer" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-plz">PLZ</label>
-            <input type="text" id="spenden-plz" autocomplete="postal-code" placeholder="PLZ" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-ort">Ort</label>
-            <input type="text" id="spenden-ort" autocomplete="address-level2" placeholder="Ort" />
-          </div>
-          <div class="field">
-            <label class="sr-only" for="spenden-email">E-Mail</label>
-            <input type="email" id="spenden-email" autocomplete="email" placeholder="E-Mail" />
-          </div>
-          <p class="hint">Wir nutzen diese Angaben ausschließlich, um dir die Zuwendungsbestätigung zuzusenden. Mehr dazu in unserer <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
-        </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="sf-vorname">Vorname</label>
+      <input type="text" id="sf-vorname" name="vorname" required maxlength="80" autocomplete="given-name" />
+    </div>
+    <div class="field">
+      <label for="sf-nachname">Nachname</label>
+      <input type="text" id="sf-nachname" name="nachname" required maxlength="80" autocomplete="family-name" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="sf-firma">Firma (optional)</label>
+    <input type="text" id="sf-firma" name="firma" maxlength="120" autocomplete="organization" />
+  </div>
+  <div class="field">
+    <label for="sf-email">E-Mail</label>
+    <input type="email" id="sf-email" name="email" required maxlength="200" autocomplete="email" />
+  </div>
 
-        <a href="#" class="btn btn-primary btn-block" id="spenden-paypal-btn">Mit PayPal spenden</a>
+  <div id="sf-anschrift">
+    <div class="field">
+      <label for="sf-strasse">Straße und Hausnummer</label>
+      <input type="text" id="sf-strasse" name="strasse" required minlength="3" maxlength="120" autocomplete="street-address" />
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label for="sf-plz">PLZ</label>
+        <input type="text" id="sf-plz" name="plz" required minlength="3" maxlength="10" inputmode="numeric" autocomplete="postal-code" />
+      </div>
+      <div class="field">
+        <label for="sf-ort">Ort</label>
+        <input type="text" id="sf-ort" name="ort" required minlength="2" maxlength="80" autocomplete="address-level2" />
+      </div>
+    </div>
+  </div>
 
-        <div class="mt-6" style="text-align:center;padding-top:20px;border-top:1px solid var(--border)">
-          <p class="t-body-sm" style="font-weight:var(--weight-semibold);margin-bottom:6px">Lieber per Überweisung spenden?</p>
-          <p class="t-body-sm" style="margin-bottom:6px">Empfänger: Basketball Löwen e.V.<br />IBAN: DE68 8205 1000 0163 1313 76</p>
-          <p class="hint">Bitte gib als Verwendungszweck deinen Namen und bei Bedarf den Zweck an (z. B. „LÖWENPARK"). Für eine Zuwendungsbestätigung schreib uns zusätzlich kurz an <a href="mailto:info@basketball-loewen.com">info@basketball-loewen.com</a>.</p>
-        </div>
+  <fieldset id="sf-wand" hidden>
+    <legend>Dein Name auf unserer Danke-Liste</legend>
+    <label class="sf-wahl"><input type="radio" name="wand" value="nein" checked /> Mein Name soll nicht sichtbar sein</label>
+    <label class="sf-wahl"><input type="radio" name="wand" value="ja" /> Mein Name soll sichtbar sein</label>
+    <div class="field" id="sf-anzeigename-feld" hidden style="margin-top:8px">
+      <label for="sf-anzeigename" title="Wir nennen nur den Namen, ohne Betrag, ohne Logo und ohne Link.">So soll dein Name erscheinen</label>
+      <input type="text" id="sf-anzeigename" name="anzeigename" maxlength="60" autocomplete="name" placeholder="z. B. Familie Muster oder Muster GmbH" />
+    </div>
+  </fieldset>
+
+  <div style="position:absolute;left:-9999px" aria-hidden="true">
+    <label for="sf-website">Webseite</label>
+    <input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="sf-klein">Wir nutzen deine Angaben nur für deine Spende, die Spendenbescheinigung und unseren Dank. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
+  <button type="submit" class="btn btn-primary btn-block btn-lg" id="sf-absenden">Weiter zu PayPal</button>
+  <div class="form-status" id="sf-status" role="status"></div>
+</form>
+<!--/PARTIAL:spendenformular--></div>
       </div>
     </div>
   </section>
@@ -472,75 +527,16 @@
 <script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
+<script src="/js/spenden-formular.js?v=1"></script>
 <script>
-  var PAYPAL_BUSINESS_ID = '2NYCEWVGCGCF2';
-
-  var betragRow = document.getElementById('spenden-betrag-row');
-  var customInput = document.getElementById('spenden-betrag-custom');
-  var selectedAmount = 100;
-
-  betragRow.querySelectorAll('.filter-chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      betragRow.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('is-active'); });
-      chip.classList.add('is-active');
-      selectedAmount = Number(chip.dataset.amount);
-      customInput.value = '';
-    });
-  });
-  customInput.addEventListener('input', function () {
-    if (customInput.value) {
-      betragRow.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('is-active'); });
-      selectedAmount = Number(customInput.value);
-    }
-  });
-
-  var bescheinigungCheck = document.getElementById('spenden-bescheinigung');
-  var bescheinigungFelder = document.getElementById('spenden-bescheinigung-felder');
-  bescheinigungCheck.addEventListener('change', function () {
-    bescheinigungFelder.classList.toggle('hidden', !this.checked);
-  });
-
-  var ZWECK_LABEL = {
-    allgemein: '',
-    loewenpark: 'LÖWENPARK',
-    baskidball: 'BasKIDball',
-    sportvernetzt: 'SPORT VERNETZT',
-    waidloewen: 'WAID-Löwen',
-    nachwuchs: 'Nachwuchs'
-  };
-
-  /* Vorauswahl per Link, z. B. /spenden.html?zweck=nachwuchs (Spieltagsinfo) */
+  /* Bild im Hero so hoch wie der Textblock (s. Stil .hero-mit-logo im Kopf) */
   (function () {
-    var wunsch = new URLSearchParams(location.search).get('zweck');
-    var feld = document.getElementById('spenden-zweck');
-    if (wunsch && feld && Object.prototype.hasOwnProperty.call(ZWECK_LABEL, wunsch)) feld.value = wunsch;
+    var t = document.querySelector('.hero-mit-logo > div:first-child'), l = document.querySelector('.hero-mit-logo .hero-logo');
+    if (!t || !l) return;
+    function setzen() { l.style.setProperty('--hero-logo-h', t.getBoundingClientRect().height + 'px'); }
+    setzen();
+    if (window.ResizeObserver) new ResizeObserver(setzen).observe(t); else window.addEventListener('resize', setzen);
   })();
-
-  document.getElementById('spenden-paypal-btn').addEventListener('click', function (e) {
-    e.preventDefault();
-    if (!PAYPAL_BUSINESS_ID) return;
-
-    var amount = selectedAmount > 0 ? selectedAmount : 100;
-    var zweck = document.getElementById('spenden-zweck').value;
-    var itemName = 'Spende Basketball Löwen Erfurt' + (ZWECK_LABEL[zweck] ? ' — ' + ZWECK_LABEL[zweck] : '');
-
-    var custom = '';
-    if (bescheinigungCheck.checked) {
-      var vorname = document.getElementById('spenden-vorname').value;
-      var nachname = document.getElementById('spenden-nachname').value;
-      var firma = document.getElementById('spenden-firma').value;
-      var strasse = document.getElementById('spenden-strasse').value;
-      var plz = document.getElementById('spenden-plz').value;
-      var ort = document.getElementById('spenden-ort').value;
-      var email = document.getElementById('spenden-email').value;
-      custom = 'Zuwendungsbestätigung: ' + vorname + ' ' + nachname + (firma ? ' (' + firma + ')' : '') + ', ' + strasse + ', ' + plz + ' ' + ort + ', ' + email;
-    }
-
-    var paypalUrl = 'https://www.paypal.com/donate?business=' + encodeURIComponent(PAYPAL_BUSINESS_ID) +
-      '&amount=' + amount + '&currency_code=EUR&item_name=' + encodeURIComponent(itemName);
-    if (custom) paypalUrl += '&custom=' + encodeURIComponent(custom);
-    window.open(paypalUrl, '_blank', 'noopener');
-  });
 </script>
 </body>
 </html>

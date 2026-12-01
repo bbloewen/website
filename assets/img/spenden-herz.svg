@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" role="img" aria-label="Herz aus einem Basketball">
+  <!-- Hero der Spendenseite (Marko 01.12.2026): Herz aus Basketball, steht neben der Überschrift, so hoch wie der Textblock -->
+  <defs>
+    <radialGradient id="ball" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#F59A45"/>
+      <stop offset="0.55" stop-color="#E5710B"/>
+      <stop offset="1" stop-color="#C85F06"/>
+    </radialGradient>
+    <path id="herz" d="M300 530 C 130 410 24 300 24 172 C 24 86 92 24 174 24 C 234 24 280 58 300 104 C 320 58 366 24 426 24 C 508 24 576 86 576 172 C 576 300 470 410 300 530 Z"/>
+    <clipPath id="innen"><use href="#herz"/></clipPath>
+  </defs>
+  <use href="#herz" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linejoin="round"/>
+  <use href="#herz" fill="url(#ball)"/>
+  <g clip-path="url(#innen)" fill="none" stroke="#0C163E" stroke-width="12" stroke-linecap="round">
+    <line x1="300" y1="0" x2="300" y2="560"/>
+    <line x1="0" y1="232" x2="600" y2="232"/>
+    <ellipse cx="-30" cy="232" rx="210" ry="330"/>
+    <ellipse cx="630" cy="232" rx="210" ry="330"/>
+  </g>
+</svg>

@@ -38,8 +38,10 @@ PARTIALS = {
 }
 # Bausteine, die nur auf einzelnen Seiten stehen: eingebaut, wo der Platzhalter steht, sonst still uebersprungen.
 # club100-anfrage: Kasten „Persönliches Angebot anfordern“ (Club-100- und Sponsoring-Seite, Marko 27.11.2026)
+# spendenformular: gemeinsamer Spendenbaustein auf spenden.html und der Löwenpark-Spendenseite (Marko 01.12.2026)
 OPTIONAL = {
     "club100-anfrage": REPO / "partials" / "club100-anfrage.html",
+    "spendenformular": REPO / "partials" / "spendenformular.html",
 }
 
 # Die Insta-Archivseiten unter news/insta-archiv/ wurden am 19.10.2026 geloescht
