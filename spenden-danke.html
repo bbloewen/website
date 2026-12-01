@@ -260,6 +260,10 @@
           <dt>Verwendungszweck</dt><dd style="margin:0"><strong id="sd-zweck">Spende</strong> <button type="button" class="btn-link" data-sd-kopieren="sd-zweck">Kopieren</button></dd>
         </dl>
         <p class="t-body-sm" style="color:var(--text-muted);margin:16px 0 0">Bitte übernimm den Verwendungszweck genau so. Daran erkennen wir deine Spende.</p>
+        <div id="sd-girocode" style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)" hidden>
+          <img id="sd-girocode-bild" width="200" height="200" alt="GiroCode für die Überweisung" style="display:inline-block;width:200px;height:200px;image-rendering:pixelated" />
+          <p class="t-body-sm" style="color:var(--text-muted);margin:10px 0 0">Mit der Banking-App scannen: Empfänger, Betrag und Verwendungszweck sind dann schon ausgefüllt.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -427,7 +431,8 @@
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
 <script src="/js/konfetti.js?v=2"></script>
-<script src="/js/spenden-danke.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="/js/spenden-danke.js?v=2"></script>
 <script>if (window.lucide) lucide.createIcons();</script>
 <script>
   /* Bild im Hero so hoch wie der Textblock (s. Stil .hero-mit-logo im Kopf) */

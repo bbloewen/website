@@ -33,6 +33,20 @@
     if (spende.betrag) $('sd-betrag').textContent = euro(spende.betrag);
     $('sd-zweck').textContent = spende.verwendungszweck || ((lp ? 'LÖWENPARK ' : 'Spende ') + nr).trim();
   }
+  // GiroCode (EPC-QR) für die Banking-App: Empfänger, IBAN, Betrag und Verwendungszweck mit Spendennummer, genau wie
+  // angezeigt (Marko 01.12.2026). Ohne Löwen in der Mitte (GiroCodes bleiben schlicht, s. js/qr-loewe.js).
+  // Format EPC069-12: BCD / 002 / 1 (UTF-8) / SCT / BIC / Name / IBAN / EUR<Betrag> / Zweckcode / Referenz / Text
+  if (weg === 'ueberweisung' && window.qrcode) {
+    var b = Number(spende.betrag);
+    var epc = ['BCD', '002', '1', 'SCT', 'HELADEF1WEM', 'Basketball Löwen e.V.', 'DE68820510000163131376',
+      b > 0 && b < 1000000000 ? 'EUR' + b.toFixed(2) : '', '', '', $('sd-zweck').textContent.trim().slice(0, 140)].join('\n');
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      var q = qrcode(0, 'M'); q.addData(epc, 'Byte'); q.make();
+      $('sd-girocode-bild').src = q.createDataURL(8, 16);
+      $('sd-girocode').hidden = false;
+    } catch (e) { /* ohne Code bleiben IBAN und Verwendungszweck zum Kopieren */ }
+  }
   document.querySelectorAll('[data-sd-kopieren]').forEach(function (k) {
     k.addEventListener('click', function () { kopieren($(k.getAttribute('data-sd-kopieren')).textContent.trim(), k); });
   });
