@@ -1,4 +1,12 @@
 {
   "hinweis": "Liste vergangener Newsletter-Ausgaben. Jeder Eintrag braucht 'datum', 'titel', 'teaser' und 'url' (Link zur jeweiligen Ausgabe, z.B. /news/newsletter/2026-08_ausgabe-1.html). Neueste Ausgabe zuerst.",
-  "ausgaben": []
+  "ausgaben": [
+    {
+      "datum": "01.12.2026",
+      "titel": "Löwen-Post Dezember 2026",
+      "teaser": "Der November endet mit zwei Siegen: 104:75 gegen den FC Bayern und 76:64 in Speyer.",
+      "url": "/news/newsletter/2026-12_ausgabe-1.html",
+      "ausgabe": "2026-12"
+    }
+  ]
 }

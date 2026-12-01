@@ -76,6 +76,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://basketball-loewen.com/firmenevent/tact/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://basketball-loewen.com/foerderer/</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.7</priority>
@@ -347,7 +352,12 @@
   </url>
   <url>
     <loc>https://basketball-loewen.com/news/newsletter/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://basketball-loewen.com/news/newsletter/2026-12_ausgabe-1.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
