@@ -55,6 +55,10 @@ def karte(k):
     zeile = f'<span class="card-label">{esc(du(k["zeile"]))}</span>' if k.get("zeile") else ""
     titel = f'<h3 style="font-size:20px;margin:6px 0 0">{esc(du(k["titel"]))}</h3>' if k.get("titel") else ""
     inhalt = zeile + titel + absatz(k.get("text"))
+    if bild and k.get("logo"):
+        # Logo groß (Marko 01.12.2026): mittig über Titel und Text
+        return (f'<div class="card" style="margin-top:12px;padding:20px"><div style="text-align:center"><img src="{esc(bild)}" alt="{esc(k.get("bild_alt") or k.get("titel") or "")}" loading="lazy" style="width:280px;max-width:100%;height:auto"></div>'
+                f'<div style="margin-top:10px">{inhalt}</div></div>')
     if bild and k.get("bild_klein"):
         return (f'<div class="card" style="display:flex;gap:16px;padding:16px;margin-top:12px;align-items:flex-start">'
                 f'<img src="{esc(bild)}" alt="{esc(k.get("bild_alt") or k.get("titel") or "")}" loading="lazy" style="width:120px;height:auto;border-radius:8px;flex:none">'
