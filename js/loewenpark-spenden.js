@@ -1,7 +1,7 @@
 /* Spendenaktion CATL Löwenpark (Briefing Valentin Kern, November 2026).
    Liest data/loewenpark-wunschliste.json (Wünsche in fester Reihenfolge, von Hand bzw. aus 305 gepflegt)
    und data/loewenpark-spendenstand.json (Summe, Anzahl, Spender mit Zustimmung zur Nennung; schreibt n8n).
-   Eine Spende ist nie an einen Wunsch gebunden: der Stand füllt die Wunschliste der Reihe nach.
+   Eine Spende ist nie an einen Wunsch gebunden: der Stand hakt die Wünsche vom kleinsten zum größten Betrag ab.
    Seite:   #ls-stand, #ls-liste, #ls-spender, #ls-zweck, Knöpfe [data-ls-kopieren], [data-ls-paypal]
    Teaser:  #ls-teaser (Löwenpark-Seite) zeigt Balken und die nächsten offenen Wünsche. */
 (function () {
@@ -18,16 +18,19 @@
   function laden(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function icons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
 
-  // Statuslogik aus dem Briefing: gedeckte Wünsche sind finanziert, der erste nicht gedeckte ist in Arbeit
+  // Statuslogik (Marko 02.12.2026): die Gesamtsumme hakt die Wünsche vom kleinsten zum größten Betrag ab
+  // (gleiche Beträge in der Reihenfolge der Datei). Gedeckt = finanziert, alles andere bleibt „Offen“;
+  // anteil zeigt nur beim nächsten Wunsch, wie viel bis zum Abhaken fehlt.
   function verteilen(wuensche, gesamt) {
     var rest = gesamt;
-    return wuensche.map(function (w) {
-      var x = Object.assign({}, w);
-      if (rest >= w.betrag) { x.status = 'finanziert'; x.anteil = 1; rest -= w.betrag; }
-      else if (rest > 0) { x.status = 'arbeit'; x.anteil = rest / w.betrag; rest = 0; }
-      else { x.status = 'offen'; x.anteil = 0; }
-      return x;
-    });
+    return wuensche.map(function (w, i) { return { w: w, i: i }; })
+      .sort(function (a, b) { return (a.w.betrag - b.w.betrag) || (a.i - b.i); })
+      .map(function (x, pos) {
+        var w = Object.assign({}, x.w, { nr: pos + 1 });
+        if (rest >= w.betrag) { w.status = 'finanziert'; w.anteil = 1; rest -= w.betrag; }
+        else { w.status = 'offen'; w.anteil = rest > 0 ? rest / w.betrag : 0; rest = 0; }
+        return w;
+      });
   }
 
   function balken(gesamt, ziel, label) {
@@ -55,7 +58,6 @@
 
   function statusText(w) {
     return w.status === 'finanziert' ? '<span class="ls-status ls-status-ok"><i data-lucide="circle-check" class="icon-16"></i>Finanziert</span>'
-      : w.status === 'arbeit' ? '<span class="ls-status ls-status-arbeit">Zu ' + Math.floor(w.anteil * 100) + ' % finanziert</span>'
       : '<span class="ls-status">Offen</span>';
   }
   function bild(w, klasse) {
@@ -69,7 +71,7 @@
     return '<div class="ls-bereiche" role="group" aria-label="Nach Bereich filtern">' + daten.liste.bereiche.map(function (b) {
       var eigene = liste.filter(function (w) { return w.bereich === b.id; });
       var summe = eigene.reduce(function (s, w) { return s + w.betrag; }, 0);
-      var gedeckt = eigene.reduce(function (s, w) { return s + w.anteil * w.betrag; }, 0);
+      var gedeckt = eigene.reduce(function (s, w) { return s + (w.status === 'finanziert' ? w.betrag : 0); }, 0);
       var fertig = eigene.filter(function (w) { return w.status === 'finanziert'; }).length;
       var aktiv = LS.filter === b.id;
       return '<button type="button" class="ls-bereich-knopf' + (aktiv ? ' is-active' : '') + '" data-ls-filter="' + b.id + '" aria-pressed="' + aktiv + '">' +
@@ -78,7 +80,7 @@
     }).join('') + '</div>';
   }
   function naechsterHtml(daten, liste) {
-    var w = liste.filter(function (x) { return x.status === 'arbeit'; })[0] || liste.filter(function (x) { return x.status === 'offen'; })[0];
+    var w = liste.filter(function (x) { return x.status === 'offen'; })[0];
     if (!w) return '<div class="ls-naechster ls-fertig"><strong>Alle Wünsche sind erfüllt. Danke!</strong></div>';
     var fehlt = w.betrag * (1 - w.anteil);
     return '<div class="ls-naechster" data-status="' + w.status + '">' + bild(w, 'ls-naechster-bild') +
