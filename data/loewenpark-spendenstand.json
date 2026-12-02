@@ -3,8 +3,10 @@
   "start": "2026-11-01",
   "summe": 150,
   "anzahlSpender": 2,
+  "parkettStuecke": 1,
+  "parkettZuschlag": 0,
   "manuellerZuschlag": 0,
-  "aktualisiert": "2026-11-30T11:05:01.609Z",
+  "aktualisiert": "2026-12-02T21:21:24.207Z",
   "spender": [
     {
       "name": "André Grenzdörffer"
