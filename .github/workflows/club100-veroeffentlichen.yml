@@ -1,0 +1,60 @@
+# Setzt neue Club-100-Mitglieder (Logo, Tagline, Link) auf partner/club-100.html (Marko 03.12.2026).
+#
+# Ablauf:
+#   1. Ein Club-100-Vertrag ist unterschrieben. n8n („305: Verträge“) nimmt das Mitglied in club100_wand auf
+#      (crm-db Migration 683), lädt das Logo nach assets/logos/club100/ und schreibt data/club100.json.
+#   2. Dieser Lauf baut die Seite (tools/build-club100.py über tools/bauen.sh) und committet.
+#   3. Erst danach geht die Dankesmail mit dem Link auf die Seite raus.
+
+
+name: Club 100 veroeffentlichen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/club100.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: club100-veroeffentlichen
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Seiten bauen
+        run: |
+          pip install --quiet --disable-pip-version-check pillow
+          sh tools/bauen.sh
+          git checkout -- assets/presse/pakete/ 2>/dev/null || true
+
+      - name: Aenderungen committen
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nichts zu veroeffentlichen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Club 100: Mitglieder aus 305 auf die Seite gesetzt"
+          for versuch in 1 2 3 4; do
+            git push && exit 0
+            echo "Push abgelehnt (Versuch $versuch), hole Aenderungen und versuche es erneut."
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null; exit 1; }
+          done
+          exit 1

@@ -18,7 +18,7 @@ F="$1"
 for s in build-lucide-icons build-galerie-thumbs build-galerie-html build-dauerkartenpreise \
          build-gameday-hub build-spieltagsinfo build-spieltagsinfo-fragment build-spieltagsseiten build-spielerseiten build-freiplatz-seiten \
          build-basketballevent build-partner-wall build-fanshop build-trainingszeiten-liste build-nachwuchs-spielplan-liste build-news-thumbs build-home-news \
-         build-next-game build-team-news build-newsletter-archiv build-freundeskreis \
+         build-next-game build-team-news build-newsletter-archiv build-freundeskreis build-club100 \
          build-spielplan-liste build-kalender build-news-list build-podcast build-article-nav build-freiplaetze \
          build-community-events build-weiterleitungen build-pressefotos build-pakete build-partials build-bildmasse \
          build-share-images build-head-meta build-sitemap; do
