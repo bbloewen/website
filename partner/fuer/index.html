@@ -201,8 +201,30 @@ main#main { background: #fff; color: var(--color-brand-navy); }
 .ang-opt { display: flex; gap: 12px; align-items: center; border: 1px dashed #c9d0db; border-radius: 14px; padding: 12px 16px; margin: 0 0 8px; background: #fff; }
 .ang-opt .t { flex: 1; } .ang-opt .t b { display: block; font-weight: 700; font-size: 15px; } .ang-opt .t span { font-size: 13px; color: #4a5568; }
 .ang-opt .p { white-space: nowrap; font-weight: 700; } .ang-opt .p s { color: #6b7280; font-weight: 400; margin-right: 6px; }
-.ang-opt button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #0028AA; background: #fff; color: #0028AA; font: 600 14px 'Lexend', sans-serif; cursor: pointer; white-space: nowrap; }
-.ang-opt button:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
+.ang-opt button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #1f8a4c; background: #fff; color: #1f7a45; font: 600 14px 'Lexend', sans-serif; cursor: pointer; white-space: nowrap; }
+.ang-opt button:focus-visible { outline: 3px solid #1f8a4c; outline-offset: 2px; }
+/* Bilder aus dem Produktkatalog (crm-db Migration 666): kleines Vorschaubild in der Zeile, groß im Pop-up */
+.ang-bild { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #eef1f5; cursor: zoom-in; }
+.ang-bild img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.ang-bild:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
+.pf-liste li .ang-bild, .pf-zugabe .ang-bild { margin-top: 1px; }
+.ang-gruppe-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: -2px 0 10px; }
+.ang-spieler { display: flex; flex-direction: column; border: 1px solid #e3e6ec; border-radius: 14px; overflow: hidden; background: #fff; }
+.ang-spieler .ang-bild { width: 100%; height: 150px; border-radius: 0; }
+.ang-spieler .s { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.ang-spieler .s b { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.ang-spieler button, .ang-spieler label { min-height: 36px; border-radius: 999px; border: 1px solid #1f8a4c; background: #fff; color: #1f7a45; font: 600 13px 'Lexend', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: auto; }
+.ang-spieler label input { width: 18px; height: 18px; accent-color: #E5710B; margin: 0; }
+.ang-spieler button:focus-visible, .ang-spieler label:focus-within { outline: 3px solid #1f8a4c; outline-offset: 2px; }
+.ang-spieler.drin { border-color: #1f8a4c; background: #f3faf6; }
+.ang-spieler.vergeben { opacity: .5; } .ang-spieler.vergeben .ang-bild img { filter: grayscale(1); }
+.ang-spieler.vergeben button, .ang-spieler.vergeben label { border-color: #9aa3b2; color: #6b7280; cursor: not-allowed; }
+.pf-zugaben .ang-gruppe-liste { grid-column: 1 / -1; margin: 0; }
+.ang-lupe { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; }
+.ang-lupe::backdrop { background: rgba(0,18,45,.75); }
+.ang-lupe img { display: block; max-width: 100%; max-height: 86vh; border-radius: 14px; }
+.ang-lupe p { color: #fff; margin: 8px 0 0; font-size: 14px; text-align: center; }
+.ang-lupe button { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: rgba(0,18,45,.7); color: #fff; font-size: 22px; cursor: pointer; }
 .ang-opt.aus { opacity: .5; } .ang-opt.aus button { border-color: #9aa3b2; color: #6b7280; cursor: default; }
 .ang-hinweis { font-size: 14px; color: #4a5568; margin: -4px 0 12px; }
 .ang-dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,18,45,.35); }
@@ -987,9 +1009,27 @@ main#main { background: #fff; color: var(--color-brand-navy); }
   var HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   function liste(eintraege) {
     var ul = neu('ul', 'pf-liste');
-    eintraege.forEach(function (x) { var li = document.createElement('li'); li.innerHTML = HAKEN; var d = document.createElement('div'); d.appendChild(neu('b', null, x.name)); if (x.text) d.appendChild(neu('span', null, W(x.text))); li.appendChild(d); ul.appendChild(li); });
+    eintraege.forEach(function (x) { var li = document.createElement('li'); li.innerHTML = HAKEN; var d = document.createElement('div'); d.appendChild(neu('b', null, x.name)); if (x.text) d.appendChild(neu('span', null, W(x.text))); li.appendChild(d); if (x.bild) li.appendChild(bildKlein(x.bild, x.name)); ul.appendChild(li); });
     return ul;
   }
+  // Bild aus dem Produktkatalog (crm-db Migration 666): kleines Vorschaubild, ein Klick öffnet es groß im Pop-up
+  var lupe = null;
+  function bildGross(url, titel) {
+    if (!lupe) { lupe = document.createElement('dialog'); lupe.className = 'ang-lupe'; document.body.appendChild(lupe); lupe.addEventListener('click', function (e) { if (e.target === lupe || e.target.tagName === 'BUTTON') lupe.close(); }); }
+    lupe.innerHTML = ''; var im = document.createElement('img'); im.src = url; im.alt = titel || ''; lupe.appendChild(im); if (titel) lupe.appendChild(neu('p', null, titel));
+    var zu = neu('button', null, '×'); zu.type = 'button'; zu.setAttribute('aria-label', 'Bild schließen'); lupe.appendChild(zu);
+    if (lupe.showModal) lupe.showModal(); else lupe.setAttribute('open', '');
+  }
+  function bildKlein(url, titel) {
+    var b = neu('button', 'ang-bild'); b.type = 'button'; b.setAttribute('aria-label', 'Bild vergrößern: ' + (titel || ''));
+    var im = document.createElement('img'); im.src = url; im.alt = ''; im.loading = 'lazy'; b.appendChild(im);
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); bildGross(url, titel); });
+    return b;
+  }
+  // Zeilen mit gleicher Gruppe (z. B. Spielerpatenschaft) stehen einmal im Angebot und klappen zur Auswahl auf; Spielername ohne den Gruppennamen davor
+  function gruppiert(liste) { var aus = [], gr = {}; (liste || []).forEach(function (x) { if (!x.gruppe) return aus.push(x); if (!gr[x.gruppe]) { gr[x.gruppe] = { gruppe: x.gruppe, glieder: [] }; aus.push(gr[x.gruppe]); } gr[x.gruppe].glieder.push(x); }); return aus; }
+  function gliedName(x, g) { var t = x.titel || x.name || ''; return t.indexOf(g + ' ') === 0 ? t.slice(g.length + 1) : t; }
+  var offeneGruppen = {};
   function angebotSenden(daten, fertig) {
     if (LOKAL || VORSCHAU) return fertig({ ok: true, vorschau: true, angebot: Object.assign({}, D.angebot, { status: daten.aktion === 'annehmen' ? 'angenommen' : (daten.aktion === 'ablehnen' ? 'abgelehnt' : D.angebot.status), zugaben: daten.zugaben || D.angebot.zugaben, vip_extra: daten.vip_extra != null ? daten.vip_extra : D.angebot.vip_extra }) });
     fetch(API + 'partner-angebot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code: CODE }, daten)) })
@@ -1130,14 +1170,32 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var gew = (offen ? (a.zugaben && a.zugaben.length ? a.zugaben : a.vorschlag) : a.zugaben) || [];
     var fs = document.createElement('fieldset'); fs.className = 'pf-zugaben ang-block';
     fs.appendChild(neu('legend', null, offen ? T('Zwei Zugaben nach deiner Wahl', 'Zwei Zugaben nach Ihrer Wahl') : 'Zugaben'));
-    (P.zugaben || []).forEach(function (z) {
+    // Gruppen (z. B. Spielerpatenschaft, crm-db Migration 666): eine Zugabe, die zur Auswahl der Spieler mit Bild aufklappt; vergebene Spieler grau und nicht wählbar
+    gruppiert(P.zugaben || []).forEach(function (z) {
+      if (z.glieder) {
+        var gw = z.glieder.filter(function (x) { return gew.indexOf(x.k) >= 0; });
+        if (!offen) { gw.forEach(function (x) { var l2 = neu('div', 'pf-zugabe'); var hk = neu('span'); hk.innerHTML = HAKEN; hk.style.cssText = 'width:22px;height:22px;color:#1f8a4c;flex:none;display:inline-flex'; l2.appendChild(hk); if (x.bild) l2.appendChild(bildKlein(x.bild, x.name)); var d2 = document.createElement('div'); d2.appendChild(neu('b', null, x.name)); l2.appendChild(d2); fs.appendChild(l2); }); return; }
+        var auf = gw.length > 0, kopf = neu('div', 'pf-zugabe'); kopf.style.cursor = 'default';
+        var dk = document.createElement('div'); dk.style.flex = '1'; dk.appendChild(neu('b', null, z.gruppe)); var frei = z.glieder.filter(function (x) { return !x.belegt; }).length;
+        dk.appendChild(neu('span', null, frei ? 'Spieler nach ' + T('deiner', 'Ihrer') + ' Wahl, ' + frei + ' von ' + z.glieder.length + ' noch frei.' : 'Für diese Saison schon alle vergeben.')); kopf.appendChild(dk);
+        var tb = neu('button', 'pf-link', auf ? 'Schließen' : 'Spieler wählen'); tb.type = 'button'; tb.setAttribute('aria-expanded', String(auf)); kopf.appendChild(tb); fs.appendChild(kopf);
+        var gl = neu('div', 'ang-gruppe-liste'); gl.hidden = !auf; fs.appendChild(gl);
+        tb.addEventListener('click', function () { gl.hidden = !gl.hidden; tb.setAttribute('aria-expanded', String(!gl.hidden)); tb.textContent = gl.hidden ? 'Spieler wählen' : 'Schließen'; });
+        z.glieder.forEach(function (x) {
+          var c = neu('div', 'ang-spieler' + (x.belegt ? ' vergeben' : '')); if (x.bild) c.appendChild(bildKlein(x.bild, x.name)); var sd = neu('div', 's'); sd.appendChild(neu('b', null, gliedName(x, z.gruppe)));
+          var l3 = document.createElement('label'); var cb3 = document.createElement('input'); cb3.type = 'checkbox'; cb3.value = x.k; cb3.name = 'zugabe'; cb3.checked = gew.indexOf(x.k) >= 0; cb3.disabled = !!x.belegt; if (x.belegt) cb3.dataset.vergeben = '1';
+          cb3.addEventListener('change', function () { c.classList.toggle('drin', cb3.checked); }); if (cb3.checked) c.classList.add('drin');
+          l3.appendChild(cb3); l3.appendChild(document.createTextNode(x.belegt ? 'Vergeben' : 'Wählen')); sd.appendChild(l3); c.appendChild(sd); gl.appendChild(c);
+        });
+        return;
+      }
       if (!offen && gew.indexOf(z.k) < 0) return;
       var l = document.createElement('label'); l.className = 'pf-zugabe'; var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = z.k; cb.name = 'zugabe'; cb.checked = gew.indexOf(z.k) >= 0; cb.disabled = !offen;
-      var dv = document.createElement('div'); dv.appendChild(neu('b', null, z.name)); dv.appendChild(neu('span', null, W(z.text))); l.appendChild(cb); l.appendChild(dv); fs.appendChild(l);
+      var dv = document.createElement('div'); dv.appendChild(neu('b', null, z.name)); dv.appendChild(neu('span', null, W(z.text))); l.appendChild(cb); l.appendChild(dv); if (z.bild) l.appendChild(bildKlein(z.bild, z.name)); fs.appendChild(l);
     });
     box.appendChild(fs);
     var zug = function () { return Array.prototype.slice.call(fs.querySelectorAll('input[name=zugabe]:checked')).map(function (x) { return x.value; }); };
-    fs.addEventListener('change', function () { var n = zug().length; fs.querySelectorAll('input[name=zugabe]').forEach(function (x) { x.disabled = !offen || (!x.checked && n >= 2); }); });
+    fs.addEventListener('change', function () { var n = zug().length; fs.querySelectorAll('input[name=zugabe]').forEach(function (x) { x.disabled = !offen || !!x.dataset.vergeben || (!x.checked && n >= 2); }); });
     fs.dispatchEvent(new Event('change'));
     var ziel = $('ang-preis'); ziel.textContent = ''; ziel.appendChild(neu('h2', 'pf-h2', 'Preis und Bedingungen'));
     var pb = preisBox(ziel, [['Löwenstarker Partner, ' + (a.start_text || 'Saison 2026/27'), Number(a.preis || P.preis || 5000)]],
@@ -1208,28 +1266,50 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var zeilen;
     var zeichnenKorb = function () {
       leistListe.innerHTML = '';
-      var zeile = function (titel, unter, preis, fest, idx) {
+      var zeile = function (titel, unter, preis, fest, idx, bild) {
         var r = neu(fest || !offen ? 'div' : 'label', 'ang-zeile' + (fest ? ' fest' : '')); var cb;
         if (fest || !offen) { cb = neu('span'); cb.innerHTML = HAKEN; cb.style.cssText = 'width:22px;height:22px;color:#1f8a4c;flex:none;display:inline-flex'; }
         else { cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.setAttribute('aria-label', titel + ' abwählen'); cb.addEventListener('change', function () { korb.splice(idx, 1); zeichnenKorb(); }); }
         var t = neu('div', 't'); t.appendChild(neu('b', null, titel)); if (unter) t.appendChild(neu('span', null, unter));
-        r.appendChild(cb); r.appendChild(t); r.appendChild(preis); leistListe.appendChild(r);
+        r.appendChild(cb); if (bild) r.appendChild(bildKlein(bild, titel)); r.appendChild(t); r.appendChild(preis); leistListe.appendChild(r);
       };
       var pText = function (txt2) { return neu('span', 'p', txt2); }, pRabatt = function (alt, neuP) { var x = neu('span', 'p'); if (Number(alt) === Number(neuP)) { x.textContent = euro(neuP); return x; } x.appendChild(neu('s', null, euro(alt))); x.appendChild(document.createTextNode(euro(neuP))); return x; };
-      (P.standard || []).forEach(function (x) { zeile(x.titel, erkl(x), pText('inklusive'), true); });
-      korb.forEach(function (e, idx) { var b = bsK(e.k); if (b && e.inkl) zeile(b.titel, (erkl(b) ? erkl(b) + ' · ' : '') + 'Wahlleistung im Paket', pText('Wert ' + euro(b.listenpreis)), false, idx); });
-      korb.forEach(function (e, idx) { var b = bsK(e.k); if (b && !e.inkl) zeile(b.titel, 'zusätzlich zum Paket, ' + b.rabatt + ' % Rabatt' + (b.anteilig && monate < 12 ? ', anteilig für ' + monate + ' Monate' : ''), pRabatt(ant(b, b.listenpreis), ant(b, b.aufpreis)), false, idx); });
-      korb.forEach(function (e, idx) { var x = apK(e.k); if (x) zeile(x.titel, (erkl(x) ? erkl(x) + ' ' : '') + (x.anteilig ? (monate < 12 ? 'Anteilig für ' + monate + ' Monate der Saison ' : 'Für die Saison ') : 'Einmalig für die Saison ') + (rg.saison || '') + '.', pRabatt(ant(x, x.listenpreis), ant(x, x.preis)), false, idx); });
+      (P.standard || []).forEach(function (x) { zeile(x.titel, erkl(x), pText('inklusive'), true, null, x.bild); });
+      korb.forEach(function (e, idx) { var b = bsK(e.k); if (b && e.inkl) zeile(b.titel, (erkl(b) ? erkl(b) + ' · ' : '') + 'Wahlleistung im Paket', pText('Wert ' + euro(b.listenpreis)), false, idx, b.bild); });
+      korb.forEach(function (e, idx) { var b = bsK(e.k); if (b && !e.inkl) zeile(b.titel, 'zusätzlich zum Paket, ' + b.rabatt + ' % Rabatt' + (b.anteilig && monate < 12 ? ', anteilig für ' + monate + ' Monate' : ''), pRabatt(ant(b, b.listenpreis), ant(b, b.aufpreis)), false, idx, b.bild); });
+      korb.forEach(function (e, idx) { var x = apK(e.k); if (x) zeile(x.titel, (erkl(x) ? erkl(x) + ' ' : '') + (x.anteilig ? (monate < 12 ? 'Anteilig für ' + monate + ' Monate der Saison ' : 'Für die Saison ') : 'Einmalig für die Saison ') + (rg.saison || '') + '.', pRabatt(ant(x, x.listenpreis), ant(x, x.preis)), false, idx, x.bild); });
       wahlListe.innerHTML = ''; zusListe.innerHTML = '';
-      BS.forEach(function (b) {
+      // Gruppe (z. B. Spielerpatenschaft): eine Zeile wie bisher, „Spieler wählen“ klappt die Auswahl mit Bild auf; vergebene Spieler grau und nicht wählbar
+      var gruppeZeile = function (g, ziel, preisEl, waehlen) {
+        var drin = g.glieder.some(function (x) { return anzahl(x.k) > 0; }), auf = !!offeneGruppen[g.gruppe];
+        var o = neu('div', 'ang-opt'); var t = neu('div', 't'); t.appendChild(neu('b', null, g.gruppe));
+        var frei = g.glieder.filter(function (x) { return !x.belegt; }).length;
+        t.appendChild(neu('span', null, (erkl(g.glieder[0]) ? erkl(g.glieder[0]) + ' ' : '') + (frei ? frei + ' von ' + g.glieder.length + ' noch frei.' : 'Für diese Saison schon alle vergeben.'))); o.appendChild(t);
+        o.appendChild(preisEl);
+        var btn = neu('button', null, auf ? 'Schließen' : (drin ? 'Weitere wählen' : 'Auswählen')); btn.type = 'button'; btn.setAttribute('aria-expanded', String(auf)); btn.setAttribute('aria-label', g.gruppe + (auf ? ': Auswahl schließen' : ': Auswahl öffnen'));
+        btn.addEventListener('click', function () { offeneGruppen[g.gruppe] = !auf; zeichnenKorb(); }); o.appendChild(btn); ziel.appendChild(o);
+        if (!auf) return;
+        var gl = neu('div', 'ang-gruppe-liste'); ziel.appendChild(gl);
+        g.glieder.forEach(function (x) {
+          var im = anzahl(x.k) > 0, name = gliedName(x, g.gruppe), c = neu('div', 'ang-spieler' + (x.belegt ? ' vergeben' : '') + (im ? ' drin' : ''));
+          if (x.bild) c.appendChild(bildKlein(x.bild, (x.titel || name))); var sd = neu('div', 's'); sd.appendChild(neu('b', null, name));
+          var kb = neu('button', null, x.belegt ? 'Vergeben' : (im ? 'Im Angebot' : 'Hinzufügen')); kb.type = 'button'; kb.disabled = !!(x.belegt || im);
+          kb.setAttribute('aria-label', (x.titel || name) + (x.belegt ? ' ist für diese Saison schon vergeben' : (im ? ' ist im Angebot' : ' hinzufügen')));
+          kb.addEventListener('click', function () { waehlen(x); }); sd.appendChild(kb); c.appendChild(sd); gl.appendChild(c);
+        });
+      };
+      gruppiert(BS).forEach(function (b) {
+        if (b.glieder) return gruppeZeile(b, wahlListe, neu('span', 'p', 'Wert je ' + euro(b.glieder[0].listenpreis)), function (x) { hinzufuegen(x); });
         var voll = b.max && anzahl(b.k) >= b.max;
-        var o = neu('div', 'ang-opt' + (voll ? ' aus' : '')); var t = neu('div', 't'); t.appendChild(neu('b', null, b.titel)); if (erkl(b)) t.appendChild(neu('span', null, erkl(b))); o.appendChild(t);
+        var o = neu('div', 'ang-opt' + (voll ? ' aus' : '')); if (b.bild) o.appendChild(bildKlein(b.bild, b.titel)); var t = neu('div', 't'); t.appendChild(neu('b', null, b.titel)); if (erkl(b)) t.appendChild(neu('span', null, erkl(b))); o.appendChild(t);
         o.appendChild(neu('span', 'p', 'Wert ' + euro(b.listenpreis)));
         var btn = neu('button', null, voll ? 'Im Angebot' : 'Hinzufügen'); btn.type = 'button'; btn.disabled = !!voll; btn.setAttribute('aria-label', b.titel + (voll ? ' ist im Angebot' : ' hinzufügen'));
         btn.addEventListener('click', function () { hinzufuegen(b); }); o.appendChild(btn); wahlListe.appendChild(o);
       });
-      AP.forEach(function (x) {
-        var drin = anzahl(x.k) > 0; var o = neu('div', 'ang-opt' + (drin ? ' aus' : '')); var t = neu('div', 't'); t.appendChild(neu('b', null, x.titel)); if (erkl(x)) t.appendChild(neu('span', null, erkl(x))); o.appendChild(t);
+      gruppiert(AP).forEach(function (x) {
+        if (x.glieder) return gruppeZeile(x, zusListe, (function () { var e = pRabatt(ant(x.glieder[0], x.glieder[0].listenpreis), ant(x.glieder[0], x.glieder[0].preis)); e.insertBefore(document.createTextNode('je '), e.firstChild); return e; })(),
+          function (y) { if (!anzahl(y.k) && !y.belegt) { korb.push({ k: y.k, inkl: false }); zeichnenKorb(); } });
+        var drin = anzahl(x.k) > 0; var o = neu('div', 'ang-opt' + (drin ? ' aus' : '')); if (x.bild) o.appendChild(bildKlein(x.bild, x.titel)); var t = neu('div', 't'); t.appendChild(neu('b', null, x.titel)); if (erkl(x)) t.appendChild(neu('span', null, erkl(x))); o.appendChild(t);
         o.appendChild(pRabatt(ant(x, x.listenpreis), ant(x, x.preis)));
         var btn = neu('button', null, drin ? 'Im Angebot' : 'Hinzufügen'); btn.type = 'button'; btn.disabled = drin; btn.setAttribute('aria-label', x.titel + (drin ? ' ist im Angebot' : ' hinzufügen'));
         btn.addEventListener('click', function () { if (!anzahl(x.k)) { korb.push({ k: x.k, inkl: false }); zeichnenKorb(); } }); o.appendChild(btn); zusListe.appendChild(o);
