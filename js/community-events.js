@@ -16,7 +16,8 @@ function initCommunityEvents(containerId, jsonPath) {
     'Turnier': { icon: 'trophy', tint: 'tint-orange' },
     'Vereinsfest': { icon: 'party-popper', tint: 'tint-violet' },
     'Auswärtsspieltag': { icon: 'bus', tint: 'tint-orange' },
-    'Fan-Event': { icon: 'bus', tint: 'tint-orange' }
+    'Fan-Event': { icon: 'bus', tint: 'tint-orange' },
+    'Netzwerk': { icon: 'handshake', tint: 'tint-blue' }
   };
   var FALLBACK_DESCRIPTION = 'Die Basketball Löwen Erfurt sind mit dabei — Details folgen in Kürze.';
 
@@ -95,6 +96,14 @@ function initCommunityEvents(containerId, jsonPath) {
       : ev.location
         ? '<a class="t-caption card-location" style="display:flex;align-items:center;gap:4px;margin:0 0 10px;color:var(--text-muted)" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.location) + '" target="_blank" rel="noopener"><i data-lucide="map-pin" class="icon-12"></i> <span class="card-location-text">' + displayLocation + '</span></a>'
         : '';
+    // „Offen für“ (Marko 02.12.2026): Zielgruppe als eigene Zeile unter dem Ort, gepflegt an der
+    // Veranstaltung in Löwen OS 305 (z. B. „Offen für alle“, „Offen für Mitglieder“, „Auf Einladung“).
+    // Steht schon „Offen für“, „Auf Einladung“ oder „willkommen“ im Text, kommt kein Vorsatz davor.
+    var offen = String(ev.offenFuer || '').trim();
+    var offenText = /^(offen f\u00fcr|offen fuer|auf einladung|alle willkommen|nur )/i.test(offen) || /willkommen/i.test(offen) ? offen : 'Offen für: ' + offen;
+    var offenHTML = offen
+      ? '<span class="t-caption card-offen" style="display:flex;align-items:center;gap:4px;margin:-6px 0 10px;color:var(--text-muted)"><i data-lucide="users" class="icon-12"></i> <span>' + offenText.replace(/</g, '&lt;') + '</span></span>'
+      : '';
     var description = ev.description || FALLBACK_DESCRIPTION;
     // Optionaler Link zur Veranstaltungsseite des Veranstalters (nicht bei uns
     // organisiert, z.B. Christophoruswerk-Jahresfest) -- neuer Tab.
@@ -117,6 +126,7 @@ function initCommunityEvents(containerId, jsonPath) {
           '</span>' +
           '<h3>' + ev.name + '</h3>' +
           locationHTML +
+          offenHTML +
           '<p>' + description + '</p>' +
           urlHTML +
         '</div>' +

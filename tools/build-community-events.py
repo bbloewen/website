@@ -44,6 +44,7 @@ CATEGORY_ICON = {
     "Vereinsfest": ("party-popper", "tint-violet"),
     "Auswärtsspieltag": ("bus", "tint-orange"),
     "Fan-Event": ("bus", "tint-orange"),
+    "Netzwerk": ("handshake", "tint-blue"),
 }
 FALLBACK_DESCRIPTION = "Die Basketball Löwen Erfurt sind mit dabei — Details folgen in Kürze."
 
@@ -135,6 +136,16 @@ def card_html(ev):
     # Veranstalters mitten im Satz), analog zur JS-Fassung, die description
     # ebenfalls ungeprueft einfuegt. Kommt nur aus unserer eigenen Pflege,
     # nicht direkt aus Notion-Nutzereingaben.
+    # „Offen für“ (Marko 02.12.2026): Zielgruppe unter dem Ort, gepflegt an der Veranstaltung in
+    # Löwen OS 305; gleiche Regel wie js/community-events.js.
+    offen = (ev.get("offenFuer") or "").strip()
+    if offen and not (re.match(r"(?i)^(offen f(ü|ue)r|auf einladung|alle willkommen|nur )", offen) or re.search(r"(?i)willkommen", offen)):
+        offen = "Offen für: " + offen
+    offen_html = (
+        '<span class="t-caption card-offen" style="display:flex;align-items:center;gap:4px;margin:-6px 0 10px;'
+        f'color:var(--text-muted)"><i data-lucide="users" class="icon-12"></i> <span>{e(offen)}</span></span>'
+        if offen else ""
+    )
     description = ev.get("description") or FALLBACK_DESCRIPTION
     url_html = (
         f'<a class="card-link mt-2" href="{e(ev["url"])}" target="_blank" rel="noopener">'
@@ -155,6 +166,7 @@ def card_html(ev):
         + '<i data-lucide="calendar-plus" class="icon-18"></i></a></span>'
         + f'<h3>{e(ev.get("name", ""))}</h3>'
         + location_html
+        + offen_html
         + f'<p>{description}</p>'
         + url_html
         + '</div></div>'
