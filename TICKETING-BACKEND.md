@@ -612,6 +612,12 @@ Ticket-Mail-Workflow. Beide Workflows laufen nur in n8n, hier steht der Stand.
   Ausfall, fehlende Passbooks, Dauerkarte), danach in Produktion bei Bestellung MC377
   (Ausführung 79456, 3 von 3 PDFs). Zwei pretix-Ereignisse derselben Quelle innerhalb von
   ca. 100 ms wären weiterhin theoretisch racy.
+- **Seit 02.12.2026 keine .pkpass-Anhänge mehr** (Marko): Der Passbook-Zweig ist entfernt
+  („Alle PDFs vorhanden?“ geht direkt zu „Anhänge zusammenführen“), an der Mail hängen nur
+  die PDFs. In die Handy-Wallet kommen die Tickets über die Knöpfe Apple Wallet / Google
+  Wallet im Wallet-Kasten (Workflow „305: Ticket-Wallet“, `SDPe6j9esvJYrDKm`, Quelle
+  `loewen-os/crm-db/n8n/ticket-mail-html.js`). Dasselbe gilt für die Freikarten-Mail aus 305
+  (`zX4Pl28bcXjyVY71`, Knöpfe unter „Ihre Karten“, Vorlage per Migration 654 angepasst).
 
 **3. Betroffene Kunden (Stand 30.09.):** Doppelt, aber identisch: DSFZB, DQZLF, ZKYEU.
 Unvollständig: UHJPU (8 Plätze, Platz 2292 fehlte) und MC377 (Platz 2300 fehlte), für beide
