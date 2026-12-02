@@ -1,7 +1,7 @@
 /* Spendenaktion CATL Löwenpark (Briefing Valentin Kern, November 2026).
    Liest data/loewenpark-wunschliste.json (Wünsche in fester Reihenfolge, von Hand bzw. aus 305 gepflegt)
    und data/loewenpark-spendenstand.json (Summe, Anzahl, Spender mit Zustimmung zur Nennung; schreibt n8n).
-   Eine Spende ist nie an einen Wunsch gebunden: der Stand hakt die Wünsche vom kleinsten zum größten Betrag ab.
+   Eine Spende ist nie an einen Wunsch gebunden: der Stand hakt die Wünsche in der Reihenfolge der Liste ab (nach Wichtigkeit).
    Seite:   #ls-stand, #ls-liste, #ls-spender, #ls-zweck, Knöpfe [data-ls-kopieren], [data-ls-paypal]
    Teaser:  #ls-teaser (Löwenpark-Seite) zeigt Balken und die nächsten offenen Wünsche. */
 (function () {
@@ -18,19 +18,17 @@
   function laden(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function icons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
 
-  // Statuslogik (Marko 02.12.2026): die Gesamtsumme hakt die Wünsche vom kleinsten zum größten Betrag ab
-  // (gleiche Beträge in der Reihenfolge der Datei). Gedeckt = finanziert, alles andere bleibt „Offen“;
+  // Statuslogik (Marko 02.12.2026): die Gesamtsumme hakt die Wünsche in der Reihenfolge der Wunschliste ab
+  // (nach Wichtigkeit sortiert). Gedeckt = finanziert, alles andere bleibt „Offen“;
   // anteil zeigt nur beim nächsten Wunsch, wie viel bis zum Abhaken fehlt.
   function verteilen(wuensche, gesamt) {
     var rest = gesamt;
-    return wuensche.map(function (w, i) { return { w: w, i: i }; })
-      .sort(function (a, b) { return (a.w.betrag - b.w.betrag) || (a.i - b.i); })
-      .map(function (x, pos) {
-        var w = Object.assign({}, x.w, { nr: pos + 1 });
-        if (rest >= w.betrag) { w.status = 'finanziert'; w.anteil = 1; rest -= w.betrag; }
-        else { w.status = 'offen'; w.anteil = rest > 0 ? rest / w.betrag : 0; rest = 0; }
-        return w;
-      });
+    return wuensche.map(function (x, pos) {
+      var w = Object.assign({}, x, { nr: pos + 1 });
+      if (rest >= w.betrag) { w.status = 'finanziert'; w.anteil = 1; rest -= w.betrag; }
+      else { w.status = 'offen'; w.anteil = rest > 0 ? rest / w.betrag : 0; rest = 0; }
+      return w;
+    });
   }
 
   function balken(gesamt, ziel, label) {

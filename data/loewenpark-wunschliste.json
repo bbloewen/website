@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Wunschliste der Spendenaktion CATL Löwenpark (Briefing Valentin Kern, Stand November 2026). Beträge sind Richtwerte; die Reihenfolge bestimmt, in welcher Folge Wünsche als finanziert gelten. Bilder: Illustrationen aus dem Drive-Ordner zur Spendenseite (LIESMICH), offen = grau, finanziert = farbig.",
+  "_hinweis": "Wunschliste der Spendenaktion CATL Löwenpark (Briefing Valentin Kern, Stand November 2026). Beträge sind Richtwerte; die Reihenfolge (nach Wichtigkeit, Marko 02.12.2026) bestimmt, in welcher Folge Wünsche als finanziert gelten. Bilder: Illustrationen aus dem Drive-Ordner zur Spendenseite (LIESMICH), offen = grau, finanziert = farbig.",
   "ziel": 188500,
   "bereiche": [
     {
@@ -31,24 +31,24 @@
   "wuensche": [
     {
       "nr": 1,
-      "bereich": "halle",
-      "bezeichnung": "Standkorb 1 von 2 (wettkampftauglich)",
-      "betrag": 30000,
-      "bild": "/assets/img/spenden-loewenpark/standkorb.svg"
+      "bereich": "fitness",
+      "bezeichnung": "Racks, Hantelbänke und Langhanteln",
+      "betrag": 7500,
+      "bild": "/assets/img/spenden-loewenpark/rack.svg"
     },
     {
       "nr": 2,
-      "bereich": "halle",
-      "bezeichnung": "Standkorb 2 von 2",
-      "betrag": 30000,
-      "bild": "/assets/img/spenden-loewenpark/standkorb.svg"
+      "bereich": "fitness",
+      "bezeichnung": "Ausdauergeräte (Ruder- und Radergometer)",
+      "betrag": 5500,
+      "bild": "/assets/img/spenden-loewenpark/ausdauer.svg"
     },
     {
       "nr": 3,
       "bereich": "fitness",
-      "bezeichnung": "Spiegel, Matten und Kleingeräte",
-      "betrag": 2250,
-      "bild": "/assets/img/spenden-loewenpark/matten.svg"
+      "bezeichnung": "Gummiboden",
+      "betrag": 4500,
+      "bild": "/assets/img/spenden-loewenpark/gummiboden.svg"
     },
     {
       "nr": 4,
@@ -60,163 +60,163 @@
     {
       "nr": 5,
       "bereich": "fitness",
-      "bezeichnung": "Gummiboden",
-      "betrag": 4500,
-      "bild": "/assets/img/spenden-loewenpark/gummiboden.svg"
+      "bezeichnung": "Spiegel, Matten und Kleingeräte",
+      "betrag": 2250,
+      "bild": "/assets/img/spenden-loewenpark/matten.svg"
     },
     {
       "nr": 6,
-      "bereich": "fitness",
-      "bezeichnung": "Ausdauergeräte (Ruder- und Radergometer)",
-      "betrag": 5500,
-      "bild": "/assets/img/spenden-loewenpark/ausdauer.svg"
-    },
-    {
-      "nr": 7,
-      "bereich": "fitness",
-      "bezeichnung": "Racks, Hantelbänke und Langhanteln",
-      "betrag": 7500,
-      "bild": "/assets/img/spenden-loewenpark/rack.svg"
-    },
-    {
-      "nr": 8,
       "bereich": "kabinen",
       "bezeichnung": "Kabine 1: Bänke, Haken und Spinde",
       "betrag": 4500,
       "bild": "/assets/img/spenden-loewenpark/kabine.svg"
     },
     {
-      "nr": 9,
+      "nr": 7,
       "bereich": "kabinen",
       "bezeichnung": "Kabine 2: Bänke, Haken und Spinde",
       "betrag": 4500,
       "bild": "/assets/img/spenden-loewenpark/kabine.svg"
     },
     {
-      "nr": 10,
+      "nr": 8,
       "bereich": "kabinen",
       "bezeichnung": "Kabine 3: Bänke, Haken und Spinde",
       "betrag": 4500,
       "bild": "/assets/img/spenden-loewenpark/kabine.svg"
     },
     {
-      "nr": 11,
+      "nr": 9,
       "bereich": "kabinen",
       "bezeichnung": "Kabine 4: Bänke, Haken und Spinde",
       "betrag": 4500,
       "bild": "/assets/img/spenden-loewenpark/kabine.svg"
     },
     {
-      "nr": 12,
+      "nr": 10,
       "bereich": "halle",
       "bezeichnung": "Bälle in verschiedenen Größen",
       "betrag": 2500,
       "bild": "/assets/img/spenden-loewenpark/baelle.svg"
     },
     {
-      "nr": 13,
+      "nr": 11,
       "bereich": "halle",
       "bezeichnung": "Ballwagen, Leibchen und Kleingeräte",
       "betrag": 1500,
       "bild": "/assets/img/spenden-loewenpark/kleingeraete.svg"
     },
     {
-      "nr": 14,
+      "nr": 12,
       "bereich": "halle",
       "bezeichnung": "Musikanlage",
       "betrag": 1500,
       "bild": "/assets/img/spenden-loewenpark/musikanlage.svg"
     },
     {
-      "nr": 15,
+      "nr": 13,
       "bereich": "halle",
       "bezeichnung": "Anzeigetafel mit Shotclock",
       "betrag": 7500,
       "bild": "/assets/img/spenden-loewenpark/anzeigetafel.svg"
     },
     {
-      "nr": 16,
+      "nr": 14,
       "bereich": "kueche",
       "bezeichnung": "Töpfe, Messer, Geschirr und Besteck für 100 Kinder",
       "betrag": 4000,
       "bild": "/assets/img/spenden-loewenpark/kuechenzubehoer.svg"
     },
     {
-      "nr": 17,
+      "nr": 15,
       "bereich": "kueche",
       "bezeichnung": "Kühl- und Gefriergeräte",
       "betrag": 3500,
       "bild": "/assets/img/spenden-loewenpark/kuehlung.svg"
     },
     {
-      "nr": 18,
+      "nr": 16,
       "bereich": "kueche",
       "bezeichnung": "Gewerbespülmaschine",
       "betrag": 4500,
       "bild": "/assets/img/spenden-loewenpark/spuelmaschine.svg"
     },
     {
-      "nr": 19,
+      "nr": 17,
       "bereich": "kueche",
       "bezeichnung": "Kochinseln",
       "betrag": 10000,
       "bild": "/assets/img/spenden-loewenpark/kochinsel.svg"
     },
     {
-      "nr": 20,
+      "nr": 18,
       "bereich": "kueche",
       "bezeichnung": "Herd und Kombidämpfer",
       "betrag": 10000,
       "bild": "/assets/img/spenden-loewenpark/herd.svg"
     },
     {
-      "nr": 21,
+      "nr": 19,
       "bereich": "lernraum",
       "bezeichnung": "Brett- und Gesellschaftsspiele",
       "betrag": 750,
       "bild": "/assets/img/spenden-loewenpark/spiele.svg"
     },
     {
-      "nr": 22,
+      "nr": 20,
       "bereich": "lernraum",
       "bezeichnung": "Bildschirm für Workshops",
       "betrag": 2250,
       "bild": "/assets/img/spenden-loewenpark/bildschirm.svg"
     },
     {
-      "nr": 23,
+      "nr": 21,
       "bereich": "lernraum",
       "bezeichnung": "Regale",
       "betrag": 2250,
       "bild": "/assets/img/spenden-loewenpark/regale.svg"
     },
     {
-      "nr": 24,
+      "nr": 22,
       "bereich": "lernraum",
       "bezeichnung": "Tische und Stühle",
       "betrag": 9000,
       "bild": "/assets/img/spenden-loewenpark/tische.svg"
     },
     {
-      "nr": 25,
+      "nr": 23,
       "bereich": "lernraum",
       "bezeichnung": "Akustik und Licht",
       "betrag": 5500,
       "bild": "/assets/img/spenden-loewenpark/akustik.svg"
     },
     {
-      "nr": 26,
+      "nr": 24,
       "bereich": "halle",
       "bezeichnung": "Automatische Wurfmaschine (Rebound- und Passmaschine)",
       "betrag": 10000,
       "bild": "/assets/img/spenden-loewenpark/wurfmaschine.svg"
     },
     {
-      "nr": 27,
+      "nr": 25,
       "bereich": "halle",
       "bezeichnung": "Trinkwassersprudler für die Halle (gekühlt, still und sprudelnd)",
       "betrag": 5500,
       "bild": "/assets/img/spenden-loewenpark/wassersprudler.svg"
+    },
+    {
+      "nr": 26,
+      "bereich": "halle",
+      "bezeichnung": "Standkorb 1 von 2 (wettkampftauglich)",
+      "betrag": 30000,
+      "bild": "/assets/img/spenden-loewenpark/standkorb.svg"
+    },
+    {
+      "nr": 27,
+      "bereich": "halle",
+      "bezeichnung": "Standkorb 2 von 2",
+      "betrag": 30000,
+      "bild": "/assets/img/spenden-loewenpark/standkorb.svg"
     },
     {
       "nr": 28,
