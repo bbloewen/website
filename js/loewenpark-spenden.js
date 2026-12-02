@@ -77,16 +77,9 @@
         balken(gedeckt, summe, b.name + ': ' + fertig + ' von ' + eigene.length + ' Wünschen erfüllt') + '</button>';
     }).join('') + '</div>';
   }
-  function naechsterHtml(daten, liste) {
-    var w = liste.filter(function (x) { return x.status === 'offen'; })[0];
-    if (!w) return '<div class="ls-naechster ls-fertig"><strong>Alle Wünsche sind erfüllt. Danke!</strong></div>';
-    var fehlt = w.betrag * (1 - w.anteil);
-    return '<div class="ls-naechster" data-status="' + w.status + '">' + bild(w, 'ls-naechster-bild') +
-      '<div class="ls-naechster-text"><span class="eyebrow">Als Nächstes erfüllen wir</span>' +
-      '<h3 class="t-h4">' + esc(w.bezeichnung) + '</h3>' +
-      '<p class="t-body-sm ls-naechster-bereich">' + esc(bereichName(daten, w.bereich)) + ' · ' + euro(w.betrag) + '</p>' +
-      balken(w.anteil * w.betrag, w.betrag, w.bezeichnung + ': ' + Math.floor(w.anteil * 100) + ' % finanziert') +
-      '<p class="t-body-sm"><strong>Noch ' + euro(fehlt) + '</strong>, dann ist dieser Wunsch erfüllt.</p></div></div>';
+  // Spendenstand in der grünen Box über der Liste (Marko 02.12.2026: statt „Als Nächstes erfüllen wir“; der eigene Abschnitt „Spendenstand“ entfällt)
+  function standBoxHtml(daten, liste) {
+    return '<div class="ls-naechster ls-stand-box" aria-live="polite"><span class="eyebrow">Spendenstand</span>' + standHtml(daten, liste) + '</div>';
   }
   function zeileHtml(daten, w) {
     return '<li class="ls-zeile ls-' + w.status + '" data-status="' + w.status + '">' +
@@ -108,7 +101,7 @@
       (LS.filter ? '<button type="button" class="btn-link ls-mehr" data-ls-filter="">Alle Bereiche zeigen</button>' : '');
   }
   function listeHtml(daten, liste) {
-    return bereicheHtml(daten, liste) + naechsterHtml(daten, liste) + flachHtml(daten, liste);
+    return bereicheHtml(daten, liste) + standBoxHtml(daten, liste) + flachHtml(daten, liste);
   }
   function listeZeichnen() {
     var el = document.getElementById('ls-liste');
