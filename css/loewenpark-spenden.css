@@ -24,9 +24,6 @@
 .ls-status-ok, .ls-status-arbeit { color: var(--color-success); font-weight: 600; }
 .ls-bild-ersatz { display: grid; place-items: center; background: var(--bg-subtle); color: var(--color-brand-navy); }
 
-.ls-beispiele { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-.ls-beispiele li { background: #fff; border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 4px; }
-.ls-beispiele strong { font-size: 22px; font-weight: 800; color: var(--color-heart-green); }
 
 .ls-sichtbar { padding: 20px 24px; margin: 20px 0; border: 1px solid var(--border); }
 .ls-sichtbar legend { padding: 0 6px; }
