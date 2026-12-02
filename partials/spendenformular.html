@@ -12,6 +12,7 @@
   .spenden-formular .sf-zahlweg label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: #fff; cursor: pointer; font-size: 14px; }
   .spenden-formular .sf-zahlweg label:has(input:checked) { border-color: var(--color-brand-orange); }
   .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular .sf-parkett { margin: 10px 0 0; font-size: 14px; font-weight: var(--weight-semibold); color: #8A5A12; }
   .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
 </style>
 <form class="form-panel spenden-formular" id="spenden-formular" novalidate>
@@ -28,6 +29,7 @@
       <label class="sr-only" for="sf-betrag">Anderer Betrag in €</label>
       <input type="text" id="sf-betrag" name="betrag" inputmode="decimal" placeholder="oder anderer Betrag in €" />
     </div>
+    <p class="sf-parkett" id="sf-parkett" hidden>Damit bekommst du dein Parkettstück an der Wand im LÖWENPARK.</p>
   </fieldset>
 
   <div class="field" id="sf-zweck-feld">

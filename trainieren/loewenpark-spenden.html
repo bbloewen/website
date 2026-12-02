@@ -43,6 +43,12 @@
 <meta name="twitter:image" content="https://basketball-loewen.com/assets/img/share/seite-news-loewenpark-dach.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://basketball-loewen.com/"},{"@type":"ListItem","position":2,"name":"Trainieren","item":"https://basketball-loewen.com/trainieren/loewenpark.html"},{"@type":"ListItem","position":3,"name":"Spenden für den CATL LÖWENPARK","item":"https://basketball-loewen.com/trainieren/loewenpark-spenden.html"}]}]}</script>
 <!-- SEO:auto END -->
+<style>
+  /* Parkettwand im Hero (Marko 02.12.2026): helle Karte, damit die graue Fläche auf dem Foto lesbar ist */
+  .pw-karte { background: #F6F7FA; border-radius: var(--radius-xl); padding: 18px 18px 16px; box-shadow: 0 10px 30px rgba(0,18,45,.25); max-width: 340px; width: 100%; justify-self: end; }
+  .pw-zaehler { margin: 10px 0 12px; text-align: center; font-size: 14px; font-weight: var(--weight-semibold); color: #1B2265; min-height: 1.4em; }
+  @media (max-width: 1024px) { .pw-karte { justify-self: start; } }
+</style>
 </head>
 <body data-nav-group="trainieren">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -249,12 +255,14 @@
     <div class="container">
       <div class="hero-lg-grid">
         <div>
-          <span class="eyebrow">CATL LÖWENPARK · Spendenaktion</span>
-          <h1>Hier entsteht ein <span class="kw">Zuhause<span class="swoosh" aria-hidden="true"></span></span>.</h1>
-          <p class="lead">Im CATL LÖWENPARK kommen bald jeden Tag 60 bis 100 Kinder und Jugendliche zusammen, um gemeinsam zu kochen, Basketball zu spielen und zu lernen. Ohne Anmeldung, ohne Kosten, ohne Hürden. Damit dieser Ort lebendig wird, fehlt noch die Einrichtung. Jede Spende bringt uns ein Stück näher.</p>
+          <span class="eyebrow">CATL LÖWENPARK · Die Parkettwand</span>
+          <h1>Was entsteht <span class="kw">hier<span class="swoosh" aria-hidden="true"></span></span>?</h1>
+          <p class="lead">Aus den Parkettstücken unseres alten Hallenbodens entsteht eine Wand im CATL LÖWENPARK. Ab 100 € bekommst du dein Parkettstück daran, mit deinem Namen auf der Tafel. Mit jeder Spende wird ein Stück sichtbar: Finde heraus, was daraus wird.</p>
         </div>
-        <div style="display:flex;align-items:center;justify-content:center">
-          <a class="btn btn-primary btn-lg ls-spenden-btn" href="#spenden"><i data-lucide="heart" class="icon-18"></i>Jetzt spenden</a>
+        <div class="pw-karte">
+          <div data-parkettwand></div>
+          <p class="pw-zaehler" data-parkettwand-zaehler></p>
+          <a class="btn btn-primary btn-block ls-spenden-btn" href="#spenden"><i data-lucide="heart" class="icon-18"></i>Jetzt spenden</a>
         </div>
       </div>
     </div>
@@ -262,8 +270,11 @@
 
   <section class="section">
     <div class="container ls-schmal">
-      <span class="eyebrow">Endspurt</span>
-      <h2 class="t-h2">Gebaut haben wir <span class="kw">gemeinsam</span>.</h2>
+      <span class="eyebrow">Spendenaktion</span>
+      <h2 class="t-h2">Hier entsteht ein <span class="kw">Zuhause</span>.</h2>
+      <p class="t-body">Im CATL LÖWENPARK kommen bald jeden Tag 60 bis 100 Kinder und Jugendliche zusammen, um gemeinsam zu kochen, Basketball zu spielen und zu lernen. Ohne Anmeldung, ohne Kosten, ohne Hürden. Damit dieser Ort lebendig wird, fehlt noch die Einrichtung. Jede Spende bringt uns ein Stück näher.</p>
+
+      <h2 class="t-h2" style="margin-top:56px">Gebaut haben wir <span class="kw">gemeinsam</span>.</h2>
       <p class="t-body">Von Oktober bis Dezember 2022 haben über 250 Unterstützerinnen und Unterstützer in unserer ersten Crowdfunding-Aktion 42.584,29 € für den Start der Sanierung gesammelt. Danke an alle <a href="/trainieren/loewenpark.html#unterstuetzer">Unterstützer der ersten Stunde</a>! Jetzt geht es in den Endspurt: Die Halle steht, es fehlt die Ausstattung. Dafür sammeln wir neu.</p>
 
       <h2 class="t-h2" style="margin-top:56px">Ein Nachmittag im LÖWENPARK.</h2>
@@ -305,6 +316,7 @@
   .spenden-formular .sf-zahlweg label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: #fff; cursor: pointer; font-size: 14px; }
   .spenden-formular .sf-zahlweg label:has(input:checked) { border-color: var(--color-brand-orange); }
   .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
+  .spenden-formular .sf-parkett { margin: 10px 0 0; font-size: 14px; font-weight: var(--weight-semibold); color: #8A5A12; }
   .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
 </style>
 <form class="form-panel spenden-formular" id="spenden-formular" novalidate>
@@ -321,6 +333,7 @@
       <label class="sr-only" for="sf-betrag">Anderer Betrag in €</label>
       <input type="text" id="sf-betrag" name="betrag" inputmode="decimal" placeholder="oder anderer Betrag in €" />
     </div>
+    <p class="sf-parkett" id="sf-parkett" hidden>Damit bekommst du dein Parkettstück an der Wand im LÖWENPARK.</p>
   </fieldset>
 
   <div class="field" id="sf-zweck-feld">
@@ -444,6 +457,7 @@
     <div class="container ls-schmal">
       <h2 class="t-h2">Fragen und <span class="kw">Antworten</span>.</h2>
       <div class="ls-faq">
+        <details><summary>Wie bekomme ich ein Parkettstück an der Wand?</summary><p class="t-body-sm">Ab einer Spende von 100 € bekommst du dein Parkettstück, ein Stück je Spenderin oder Spender, auch bei höheren Beträgen. Wählst du im Formular „Mein Name soll sichtbar sein“, kommt dein Name auf die Tafel neben der Wand. Was die Wand zeigt, verraten wir nicht: Mit jeder Spende wird ein Stück sichtbar.</p></details>
         <details><summary>Kann ich für einen bestimmten Gegenstand spenden?</summary><p class="t-body-sm">Deine Spende fließt in die gesamte Einrichtung. Die Wunschliste zeigt, was damit möglich wird, und wird in der gezeigten Reihenfolge abgehakt.</p></details>
         <details><summary>Wie aktuell ist der Spendenstand?</summary><p class="t-body-sm">Der Stand aktualisiert sich automatisch. PayPal-Spenden erscheinen zeitnah, Überweisungen nach Eingang auf unserem Konto.</p></details>
         <details><summary>Erscheint mein Name auf der Seite?</summary><p class="t-body-sm">Nur, wenn du es möchtest. Wählst du oben „Mein Name soll sichtbar sein“, steht dein Wunschname im Verwendungszweck bzw. bei PayPal, und wir nennen ihn auf der Danke-Liste. Ohne diese Angabe bleibst du anonym.</p></details>
@@ -598,7 +612,8 @@
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
 <script src="/js/loewenpark-spenden.js?v=7"></script>
-<script src="/js/spenden-formular.js?v=1"></script>
+<script src="/js/spenden-formular.js?v=2"></script>
+<script src="/js/parkettwand.js?v=1"></script>
 <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>

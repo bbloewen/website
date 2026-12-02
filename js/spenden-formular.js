@@ -68,6 +68,9 @@
     $('sf-wand').hidden = !lp;
     $('sf-anzeigename-feld').hidden = !(lp && wert('wand') === 'ja');
     knopf.textContent = wert('zahlweg') === 'ueberweisung' ? 'Weiter zu den Bankdaten' : 'Weiter zu PayPal';
+    // Parkettwand (Marko 02.12.2026): ab 100 € genau ein Stück je Spender, Hinweis nur bei Löwenpark-Spenden
+    var b = betrag();
+    $('sf-parkett').hidden = !(lp && b !== null && b >= 100);
   }
 
   // Seitenwerte: fester Zweck (Löwenpark-Seite) oder Vorauswahl per ?zweck=… (z. B. Spieltagsinfo)
@@ -77,16 +80,23 @@
     if (wunsch && ZWECK[wunsch]) $('sf-zweck').value = wunsch;
   }
 
+  if (fest === 'loewenpark') {
+    var knoepfe = form.querySelectorAll('[data-betrag]');
+    [50, 100, 250, 500].forEach(function (w, i) { knoepfe[i].setAttribute('data-betrag', w); knoepfe[i].textContent = w + ' €'; knoepfe[i].classList.toggle('is-active', w === 100); });
+    for (var k = 4; k < knoepfe.length; k++) knoepfe[k].remove();
+  }
   form.querySelectorAll('[data-betrag]').forEach(function (b) {
     b.addEventListener('click', function () {
       form.querySelectorAll('[data-betrag]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
       gewaehlt = Number(b.getAttribute('data-betrag'));
       $('sf-betrag').value = '';
+      umschalten();
     });
   });
   $('sf-betrag').addEventListener('input', function () {
     var leer = !this.value.trim();
     form.querySelectorAll('[data-betrag]').forEach(function (x) { x.classList.toggle('is-active', leer && Number(x.getAttribute('data-betrag')) === gewaehlt); });
+    umschalten();
   });
   form.addEventListener('change', umschalten);
   umschalten();
