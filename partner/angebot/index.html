@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="robots" content="noindex, nofollow, noai, noimageai" />
+<meta name="referrer" content="no-referrer" />
+<title>Ihr Angebot — Basketball Löwen</title>
+<meta name="description" content="Persönliches Angebot der Basketball Löwen Erfurt." />
+<link rel="icon" href="/assets/logo/loewen-logo-4c.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png" />
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+<link rel="stylesheet" href="/css/colors_and_type.css?v=1785398309" />
+<link rel="stylesheet" href="/css/site.css?v=1795528716" />
+<!-- Persönliche Angebotsseite (Marko 03.12.2026). Eine Vorlage für alle Angebote: ?c=<12 Hex-Zeichen> holt Angebot und
+     Positionen aus 305 (Webhook partner-angebot). Ansicht, PDF, Weiterleiten, Annehmen und Ablehnen gehen an denselben Webhook.
+     &vorschau=1 ist die interne Ansicht: zählt nichts, Annehmen und Ablehnen sind gesperrt.
+     GoatCounter zählt nur den Pfad ohne Code, damit kein Angebotscode in der Statistik steht. -->
+<script>window.goatcounter = { path: function () { return '/partner/angebot/'; } };</script>
+<script data-goatcounter="https://goatcounter-production-5d8c.up.railway.app/count"
+        async src="//goatcounter-production-5d8c.up.railway.app/count.js"></script>
+<!-- ANALYTICS:ahrefs — Vergleichstest neben GoatCounter, gestartet 25.08.2026.
+     Cookiefrei, kein Zugriff auf den Endgeraetespeicher (im Skript geprueft:
+     kein localStorage, kein Cookie). Empfaenger Ahrefs Pte Ltd, Singapur;
+     Standardvertragsklauseln Modul 2 am 25.08.2026 abgeschlossen, Abschnitt 4
+     der Datenschutzerklaerung. Entfernen: Block zwischen den beiden Markern
+     loeschen, in allen Seiten. -->
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="5TVH543YAI/GzTMbTLbbbg" async></script>
+<!--/ANALYTICS:ahrefs-->
+<style>
+main#main { background: #fff; color: var(--color-brand-navy, #00122D); }
+.ag-wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
+.ag-schmal { max-width: 720px; }
+.ag-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #B55709; margin: 0 0 10px; }
+.ag-h1 { font-weight: 900; font-size: clamp(28px, 7vw, 44px); line-height: 1.08; letter-spacing: -.01em; margin: 0 0 12px; overflow-wrap: anywhere; }
+.ag-or { color: #B55709; }
+.ag-meta { font-size: 15px; color: #4a5568; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ag-meta span { white-space: nowrap; }
+.ag-meta span + span::before { content: '·'; margin-right: 14px; color: #9aa3b2; }
+@media (max-width: 479px) { .ag-meta span + span::before { content: none; } }
+.ag-text { font-size: 16px; line-height: 1.6; font-weight: 300; margin: 0 0 12px; }
+.ag-hero { padding: 28px 0 18px; }
+.ag-vorschau { background: #FFF4E8; border-bottom: 1px solid #FBDDC0; color: #7a3a06; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 8px 16px; }
+.ag-hinweis { border-radius: 14px; padding: 14px 16px; margin: 16px 0 0; font-size: 15px; line-height: 1.55; border: 1px solid #f1d3b0; background: #fff8f1; }
+.ag-hinweis.gut { border-color: #b9dcc4; background: #eef8f1; }
+.ag-hinweis.neutral { border-color: #e3e6ec; background: #f6f7f9; }
+.ag-hinweis b { display: block; font-weight: 800; margin: 0 0 2px; }
+.ag-hinweis a { color: #0028AA; }
+.ag-raster { display: grid; gap: 24px; padding: 8px 0 40px; }
+@media (min-width: 960px) { .ag-raster { grid-template-columns: minmax(0, 1fr) 360px; gap: 36px; align-items: start; } }
+.ag-raster > * { min-width: 0; }
+.ag-leistungen { border: 1px solid #e3e6ec; border-radius: 14px; padding: 16px 18px; margin: 0 0 24px; background: #fafbfc; }
+.ag-leistungen h2 { font-weight: 800; font-size: 18px; margin: 0 0 6px; }
+.ag-leistungen p { white-space: pre-line; margin: 0; font-size: 15px; line-height: 1.6; font-weight: 300; }
+.ag-gruppe { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+.ag-gruppe > legend, .ag-gruppe > h2 { font-weight: 800; font-size: 19px; margin: 0 0 10px; padding: 0; }
+.ag-gruppe > legend span { color: #B55709; }
+.ag-gruppe-hilfe { font-size: 14px; color: #5b6475; margin: -4px 0 10px; }
+.ag-pos { display: flex; gap: 12px; align-items: flex-start; border: 1px solid #e3e6ec; border-radius: 14px; padding: 14px 16px; background: #fff; margin: 0 0 8px; }
+.ag-pos.fest { background: #f7f9fb; }
+label.ag-pos { cursor: pointer; border-width: 2px; padding: 13px 15px; }
+label.ag-pos:has(input:checked) { border-color: #E5710B; background: #fff8f1; }
+label.ag-pos:focus-within { outline: 3px solid #0028AA; outline-offset: 2px; }
+label.ag-pos:has(input:disabled) { cursor: default; }
+.ag-pos input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: #E5710B; }
+.ag-pos .ag-haken { flex: none; width: 22px; height: 22px; color: #1f8a4c; margin-top: 1px; }
+.ag-bild { flex: none; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: #eef1f5; }
+.ag-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ag-t { flex: 1; min-width: 0; }
+.ag-t b { display: block; font-weight: 800; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.ag-t .ag-zusatz { font-weight: 400; color: #3d4757; }
+.ag-t .ag-beschr { display: block; font-size: 14px; line-height: 1.45; font-weight: 300; color: #3d4757; margin-top: 3px; overflow-wrap: anywhere; }
+.ag-t .ag-menge { display: block; font-size: 13px; color: #5b6475; margin-top: 4px; }
+.ag-p { flex: none; text-align: right; font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ag-p small { display: block; font-size: 12px; font-weight: 600; color: #B55709; white-space: nowrap; margin-left: auto; line-height: 1.3; }
+.ag-p small.ag-wert { color: #5b6475; font-weight: 400; }
+@media (max-width: 479px) {
+  .ag-pos { flex-wrap: wrap; }
+  .ag-p { flex-basis: 100%; text-align: left; padding-left: 34px; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+  .ag-pos.mit-bild .ag-p { padding-left: 0; }
+  .ag-p small { display: inline; max-width: none; margin: 0; white-space: normal; }
+}
+.ag-seite { position: relative; }
+@media (min-width: 960px) { .ag-seite { position: sticky; top: 96px; } .ag-seite.offen { position: static; } }
+.ag-summe { border-radius: 16px; background: #00122D; color: #fff; padding: 18px 20px; }
+.ag-summe h2 { font-weight: 800; font-size: 18px; margin: 0 0 10px; color: #fff; }
+.ag-summe table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ag-summe td { padding: 4px 0; vertical-align: top; }
+.ag-summe td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 10px; }
+.ag-summe tr.klein td { color: #c9cfdb; font-size: 14px; }
+.ag-summe tr.ges td { border-top: 1px solid #3a4a6b; padding-top: 10px; font-weight: 800; font-size: 18px; }
+.ag-summe p { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #c9cfdb; }
+.ag-aktionen { display: grid; gap: 10px; margin: 16px 0 0; }
+.ag-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 22px; border-radius: 999px; border: 2px solid #00122D; background: #fff; color: #00122D; font: 700 16px/1.2 'Lexend', sans-serif; cursor: pointer; text-decoration: none; box-sizing: border-box; width: 100%; text-align: center; }
+.ag-btn:hover { background: #f2f4f7; text-decoration: none; }
+.ag-btn.haupt { background: var(--action-primary, #E5710B); border-color: var(--action-primary, #E5710B); }
+.ag-btn.haupt:hover { background: var(--action-primary-hover, #c8620a); border-color: var(--action-primary-hover, #c8620a); }
+.ag-btn:focus-visible, .ag-link:focus-visible { outline: 3px solid #0028AA; outline-offset: 3px; }
+.ag-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ag-btn svg { width: 18px; height: 18px; flex: none; }
+.ag-link { background: none; border: 0; padding: 6px 2px; font: 600 15px 'Lexend', sans-serif; color: #0028AA; text-decoration: underline; cursor: pointer; justify-self: center; }
+.ag-link:disabled { color: #8a93a3; cursor: not-allowed; }
+.ag-sperre { font-size: 13px; color: #5b6475; text-align: center; margin: 0; }
+.ag-form { border: 1px solid #e3e6ec; border-radius: 14px; padding: 16px; margin: 12px 0 0; background: #fff; }
+.ag-form h3 { font-weight: 800; font-size: 17px; margin: 0 0 10px; }
+.ag-form label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.ag-form input[type=text], .ag-form textarea { width: 100%; box-sizing: border-box; min-height: 46px; border: 1px solid #c5ccd8; border-radius: 10px; padding: 10px 12px; font: 400 16px 'Lexend', sans-serif; color: #00122D; background: #fff; margin: 0 0 12px; }
+.ag-form textarea { min-height: 90px; resize: vertical; }
+.ag-form input:focus-visible, .ag-form textarea:focus-visible { outline: 3px solid #0028AA; outline-offset: 1px; }
+.ag-form .ag-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; line-height: 1.45; margin: 0 0 12px; }
+.ag-form .ag-check input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: #E5710B; }
+.ag-form .ag-zeile { display: flex; flex-wrap: wrap; gap: 8px; }
+.ag-form .ag-zeile .ag-btn { width: auto; flex: 1 1 160px; }
+.ag-opt { font-weight: 400; color: #5b6475; }
+.ag-fehlerbox { border: 1px solid #f1b5b5; background: #fdf0f0; border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; font-size: 15px; color: #7a1414; }
+.ag-teilen { display: grid; gap: 8px; }
+.ag-teilen input { margin: 0 !important; font-size: 14px !important; }
+.ag-danke { border: 1px solid #b9dcc4; background: #eef8f1; border-radius: 14px; padding: 16px 18px; margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #00122D; }
+.ag-danke b { display: block; font-size: 17px; font-weight: 800; margin: 0 0 4px; }
+.ag-kontakt { border-top: 1px solid #eef0f4; padding: 24px 0 44px; font-size: 15px; line-height: 1.6; color: #3d4757; }
+.ag-kontakt a { color: #0028AA; font-weight: 600; }
+.ag-laden, .ag-fehler { padding: 80px 0; text-align: center; color: #5b6475; }
+.ag-fehler h1 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); color: #00122D; margin: 0 0 12px; }
+.ag-fehler .ag-btn { width: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body data-nav-group="partner">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<div id="site-header-placeholder"><!--PARTIAL:header-->
+<header class="site-header">
+  <div class="utility-bar">
+    <div class="container">
+      <button type="button" class="utility-link" data-search-toggle aria-label="Suche öffnen" aria-haspopup="true" aria-expanded="false"><i data-lucide="search" class="icon-16"></i></button>
+      <a class="utility-link" data-page-group="gameday" href="/saison/profis/gameday/"><i data-lucide="ticket" class="icon-16"></i><span class="label-text">Game Day</span></a>
+      <a class="utility-link" href="/fanshop.html"><i data-lucide="shopping-bag" class="icon-16"></i><span class="label-text">Fanshop</span></a>
+      <a class="utility-link" href="/mitglied-werden.html"><i data-lucide="user-plus" class="icon-16"></i><span class="label-text">Mitglied werden</span></a>
+      <a class="utility-link emphasis" href="/spenden.html" aria-label="Spenden"><i data-lucide="heart" class="icon-16"></i></a>
+    </div>
+  </div>
+
+  <div class="main-nav-bar">
+    <div class="container">
+      <a class="brand-lockup no-underline" href="/">
+        <img class="brand-logo" src="/assets/logo/loewen-logo-4c.svg" width="600" height="565" alt="Basketball Löwen Erfurt" />
+        <span class="brand-name">Basketball Löwen</span>
+      </a>
+
+      <nav class="main-nav tablet-visible" aria-label="Hauptnavigation">
+        <div class="nav-item" data-nav-item>
+          <a class="nav-link" data-page-group="club" href="/club/ueber-uns.html">Club</a>
+          <button type="button" class="nav-link-chevron" aria-haspopup="true" aria-expanded="false" aria-label="Club-Untermenü öffnen"><i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/club/ueber-uns.html">Über uns</a>
+            <a href="/club/organisation.html">Organisation</a>
+            <a href="/club/kinderschutz.html">Kinderschutz</a>
+            <a href="/club/soziales-engagement.html">Soziales Engagement</a>
+            <a href="/mitglied-werden.html">Mitglied werden</a>
+            <a href="/club/jobs.html">Jobs</a>
+          </div>
+        </div>
+        <div class="nav-item" data-nav-item>
+          <button class="nav-link" data-page-group="saison">Saison &amp; Teams <i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/saison/profis.html">Profis</a>
+            <a href="/saison/damen.html">Damen</a>
+            <a href="/saison/nbbl.html">NBBL</a>
+            <a href="/saison/nachwuchs.html">Nachwuchs</a>
+            <a href="/saison/spielplan.html">Spielplan</a>
+            <a href="/saison/tabelle.html">Tabellen</a>
+          </div>
+        </div>
+        <div class="nav-item" data-nav-item>
+          <button class="nav-link" data-page-group="trainieren">Trainieren <i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/trainieren/loewenpark.html">LÖWENPARK</a>
+            <a href="/trainieren/baskidball.html">BasKIDball</a>
+            <a href="/trainieren/sportvernetzt.html">SPORT VERNETZT</a>
+            <a href="/trainieren/schulprogramm.html">Schulprogramm</a>
+            <a href="/trainieren/feriencamps.html">Feriencamps</a>
+            <a href="/trainieren/inklusion.html">WAID Löwen</a>
+            <a href="/trainieren/trainingszeiten.html">Trainingszeiten</a>
+            <a href="/trainieren/freiplaetze.html">Freiplätze</a>
+          </div>
+        </div>
+        <div class="nav-item drawer-only-4" data-nav-item>
+          <a class="nav-link" data-page-group="partner" href="/partner/sponsoring.html">Partner</a>
+          <button type="button" class="nav-link-chevron" aria-haspopup="true" aria-expanded="false" aria-label="Partner-Untermenü öffnen"><i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/partner/sponsoring.html">Sponsoren</a>
+            <a href="/partner/club-100.html">Club der 100</a>
+            <a href="/partner/investoren.html">Gesellschafter</a>
+            <a href="/partner/freundeskreis.html">Freundeskreis</a>
+            <a href="/partner/netzwerktreffen.html">Netzwerk-Treffen</a>
+          </div>
+        </div>
+        <div class="nav-item drawer-only-4" data-nav-item>
+          <a class="nav-link" data-page-group="news" href="/news/aktuelles.html">News</a>
+          <button type="button" class="nav-link-chevron" aria-haspopup="true" aria-expanded="false" aria-label="News-Untermenü öffnen"><i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/news/aktuelles.html">Aktuelles</a>
+            <a href="/news/newsletter/">Newsletter</a>
+            <a href="/presse.html">Presse</a>
+          </div>
+        </div>
+        <div class="nav-item drawer-only-4" data-nav-item>
+          <button class="nav-link" data-page-group="fans">Fans <i data-lucide="chevron-down" class="chev icon-14"></i></button>
+          <div class="dropdown-panel">
+            <a href="/fans/fanclub.html">Fanclub</a>
+            <a href="/mitglied-werden/formular.html">Mitglied werden</a>
+            <a href="/fans/ehrenamt.html">Ehrenamt</a>
+            <a href="/fans/community-events.html">Community-Events</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="more-btn" id="more-btn" aria-haspopup="true" aria-expanded="false">
+          Mehr <i data-lucide="chevron-down" class="icon-14"></i>
+        </button>
+        <a class="icon-btn mobile-cta" href="/saison/profis/gameday/" aria-label="Game Day"><i data-lucide="ticket" class="icon-18"></i></a>
+        <button class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Menü öffnen" aria-haspopup="true" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seitensuche: Panel klappt unter dem Header auf, durchsucht
+       data/search-index.json client-seitig (js/nav.js). -->
+  <div class="site-search-panel" id="site-search-panel" hidden>
+    <div class="container">
+      <div class="site-search-input-wrap">
+        <i data-lucide="search" class="icon-18"></i>
+        <input type="text" id="site-search-input" placeholder="Seite suchen — z. B. Tickets, Camps, Newsletter …" autocomplete="off" />
+        <button type="button" class="icon-btn" id="site-search-close" aria-label="Suche schließen"><i data-lucide="x" class="icon-16"></i></button>
+      </div>
+      <div class="site-search-results" id="site-search-results"></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+<nav class="nav-drawer" id="nav-drawer" aria-label="Mobile Navigation" aria-hidden="true" inert>
+  <div class="nav-drawer-head">
+    <img src="/assets/logo/loewen-logo-4c.svg" width="600" height="565" alt="Basketball Löwen Erfurt" style="height:36px" />
+    <div class="nav-drawer-head-actions">
+      <!-- Nur das Icon, ohne Beschriftung (Markos Ansage 27.08.2026) -- Gegenstueck
+           zur .mobile-cta in der Kopfleiste, gleiches Ziel, gleiche Optik. Auf den
+           Seiten mit body.hide-mobile-cta faellt es weg, weil man dort schon ist. -->
+      <a class="icon-btn drawer-cta" href="/saison/profis/gameday/" aria-label="Game Day"><i data-lucide="ticket" class="icon-18"></i></a>
+      <button class="icon-btn" id="drawer-close" aria-label="Menü schließen"><i data-lucide="x"></i></button>
+    </div>
+  </div>
+  <ul>
+    <li class="drawer-nav-item core-item">
+      <button class="drawer-nav-link" data-drawer-toggle>Club <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/club/ueber-uns.html">Über uns</a>
+        <a href="/club/organisation.html">Organisation</a>
+        <a href="/club/kinderschutz.html">Kinderschutz</a>
+        <a href="/club/soziales-engagement.html">Soziales Engagement</a>
+        <a href="/mitglied-werden.html">Mitglied werden</a>
+        <a href="/club/jobs.html">Jobs</a>
+      </div>
+    </li>
+    <li class="drawer-nav-item core-item">
+      <button class="drawer-nav-link" data-drawer-toggle>Saison &amp; Teams <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/saison/profis.html">Profis</a>
+        <a href="/saison/damen.html">Damen</a>
+        <a href="/saison/nbbl.html">NBBL</a>
+        <a href="/saison/nachwuchs.html">Nachwuchs</a>
+        <a href="/saison/spielplan.html">Spielplan</a>
+        <a href="/saison/tabelle.html">Tabellen</a>
+      </div>
+    </li>
+    <li class="drawer-nav-item core-item">
+      <button class="drawer-nav-link" data-drawer-toggle>Trainieren <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/trainieren/loewenpark.html">LÖWENPARK</a>
+        <a href="/trainieren/baskidball.html">BasKIDball</a>
+        <a href="/trainieren/sportvernetzt.html">SPORT VERNETZT</a>
+        <a href="/trainieren/schulprogramm.html">Schulprogramm</a>
+        <a href="/trainieren/feriencamps.html">Feriencamps</a>
+        <a href="/trainieren/inklusion.html">WAID Löwen</a>
+        <a href="/trainieren/trainingszeiten.html">Trainingszeiten</a>
+        <a href="/trainieren/freiplaetze.html">Freiplätze</a>
+      </div>
+    </li>
+    <li class="drawer-nav-item">
+      <button class="drawer-nav-link" data-drawer-toggle>Partner <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/partner/sponsoring.html">Sponsoren</a>
+        <a href="/partner/club-100.html">Club der 100</a>
+        <a href="/partner/investoren.html">Gesellschafter</a>
+        <a href="/partner/freundeskreis.html">Freundeskreis</a>
+        <a href="/partner/netzwerktreffen.html">Netzwerk-Treffen</a>
+      </div>
+    </li>
+    <li class="drawer-nav-item">
+      <button class="drawer-nav-link" data-drawer-toggle>News <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/news/aktuelles.html">Aktuelles</a>
+        <a href="/news/newsletter/">Newsletter</a>
+        <a href="/presse.html">Presse</a>
+      </div>
+    </li>
+    <li class="drawer-nav-item">
+      <button class="drawer-nav-link" data-drawer-toggle>Fans <i data-lucide="chevron-down" class="chev icon-16"></i></button>
+      <div class="drawer-sub-panel">
+        <a href="/fans/fanclub.html">Fanclub</a>
+        <a href="/mitglied-werden/formular.html">Mitglied werden</a>
+        <a href="/fans/ehrenamt.html">Ehrenamt</a>
+        <a href="/fans/community-events.html">Community-Events</a>
+      </div>
+    </li>
+  </ul>
+  <div class="drawer-utility-section">
+    <a href="/saison/profis/gameday/">Game Day</a>
+    <a href="/fanshop.html">Fanshop</a>
+    <a href="/mitglied-werden.html">Mitglied werden</a>
+    <a href="/spenden.html">Spenden</a>
+    <button type="button" data-search-toggle aria-haspopup="true" aria-expanded="false">Suche</button>
+  </div>
+</nav>
+<!--/PARTIAL:header--></div>
+
+<main id="main">
+  <div class="ag-vorschau" id="ag-vorschau" role="note" hidden>Vorschau (wird nicht gezählt)</div>
+  <div class="ag-wrap ag-laden" id="ag-laden" role="status">Ihr Angebot wird geladen …</div>
+
+  <div class="ag-wrap ag-schmal ag-fehler" id="ag-fehler" hidden>
+    <h1>Dieses Angebot können wir gerade nicht anzeigen.</h1>
+    <p class="ag-text" id="ag-fehler-text">Vielleicht ist der Link nicht vollständig angekommen. Schreiben Sie uns gern, wir schicken Ihnen das Angebot noch einmal.</p>
+    <p><a class="ag-btn haupt" href="mailto:info@basketball-loewen.com?subject=Angebot%20der%20Basketball%20L%C3%B6wen%20Erfurt">info@basketball-loewen.com</a></p>
+  </div>
+
+  <div id="ag-inhalt" hidden>
+    <section class="ag-hero" aria-labelledby="ag-h1">
+      <div class="ag-wrap">
+        <p class="ag-eyebrow">Ihr Angebot</p>
+        <h1 class="ag-h1" id="ag-h1"></h1>
+        <p class="ag-meta" id="ag-meta"></p>
+        <div class="ag-hinweis" id="ag-status" role="status" hidden></div>
+      </div>
+    </section>
+
+    <div class="ag-wrap">
+      <div class="ag-raster">
+        <div id="ag-spalte">
+          <section class="ag-leistungen" id="ag-leistungen" aria-labelledby="ag-leist-h2" hidden>
+            <h2 id="ag-leist-h2">Leistungen</h2>
+            <p id="ag-leist-text"></p>
+          </section>
+          <form id="ag-auswahl" novalidate onsubmit="return false"></form>
+        </div>
+
+        <aside class="ag-seite" id="ag-seite" aria-label="Zusammenfassung und nächste Schritte">
+          <div class="ag-summe" id="ag-summe-box">
+            <h2>Ihre Zusammenstellung</h2>
+            <table aria-live="polite" aria-atomic="true" id="ag-summe">
+              <tbody>
+                <tr><td>Summe netto</td><td class="num" id="ag-netto"></td></tr>
+                <tr class="klein" id="ag-zeile-cash" hidden><td>davon Zahlung</td><td class="num" id="ag-cash"></td></tr>
+                <tr class="klein" id="ag-zeile-barter" hidden><td>davon Gegenleistung (Barter)</td><td class="num" id="ag-barter"></td></tr>
+                <tr class="klein"><td id="ag-ust-label">USt</td><td class="num" id="ag-ust"></td></tr>
+                <tr class="ges"><td>Summe brutto</td><td class="num" id="ag-brutto"></td></tr>
+              </tbody>
+            </table>
+            <p id="ag-summe-hinweis"></p>
+          </div>
+
+          <div class="ag-aktionen" id="ag-aktionen">
+            <button type="button" class="ag-btn haupt" id="ag-annehmen" aria-expanded="false" aria-controls="ag-annehmen-form">Angebot annehmen</button>
+            <a class="ag-btn" id="ag-pdf" href="#" target="_blank" rel="noopener noreferrer">Als PDF herunterladen</a>
+            <button type="button" class="ag-btn" id="ag-weiter" aria-expanded="false" aria-controls="ag-teilen">Weiterleiten</button>
+            <button type="button" class="ag-link" id="ag-ablehnen" aria-expanded="false" aria-controls="ag-ablehnen-form">Angebot ablehnen</button>
+            <p class="ag-sperre" id="ag-sperre" hidden></p>
+          </div>
+
+          <div class="ag-form" id="ag-teilen" hidden>
+            <h3>Angebot weiterleiten</h3>
+            <div class="ag-teilen">
+              <label for="ag-teilen-url">Link zu diesem Angebot</label>
+              <input type="text" id="ag-teilen-url" readonly />
+              <div class="ag-zeile">
+                <button type="button" class="ag-btn" id="ag-kopieren">Link kopieren</button>
+                <a class="ag-btn" id="ag-mail" href="#">Per E-Mail senden</a>
+              </div>
+              <p class="ag-sperre" id="ag-teilen-meldung" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <form class="ag-form" id="ag-annehmen-form" novalidate hidden>
+            <h3>Angebot verbindlich annehmen</h3>
+            <label for="ag-name">Ihr Name</label>
+            <input type="text" id="ag-name" maxlength="120" autocomplete="name" required />
+            <label for="ag-funktion">Ihre Funktion <span class="ag-opt">(optional)</span></label>
+            <input type="text" id="ag-funktion" maxlength="120" autocomplete="organization-title" />
+            <label class="ag-check"><input type="checkbox" id="ag-bestaetigt" required /> <span>Ich nehme das Angebot mit der gewählten Zusammenstellung verbindlich an.</span></label>
+            <div class="ag-fehlerbox" id="ag-annehmen-fehler" role="alert" hidden></div>
+            <div class="ag-zeile">
+              <button type="submit" class="ag-btn haupt" id="ag-annehmen-senden">Verbindlich annehmen</button>
+              <button type="button" class="ag-btn" id="ag-annehmen-abbruch">Abbrechen</button>
+            </div>
+          </form>
+
+          <form class="ag-form" id="ag-ablehnen-form" novalidate hidden>
+            <h3>Angebot ablehnen</h3>
+            <label for="ag-grund">Möchten Sie uns einen Grund nennen? <span class="ag-opt">(optional)</span></label>
+            <textarea id="ag-grund" maxlength="1000"></textarea>
+            <div class="ag-fehlerbox" id="ag-ablehnen-fehler" role="alert" hidden></div>
+            <div class="ag-zeile">
+              <button type="submit" class="ag-btn" id="ag-ablehnen-senden">Absage senden</button>
+              <button type="button" class="ag-btn" id="ag-ablehnen-abbruch">Abbrechen</button>
+            </div>
+          </form>
+
+          <div class="ag-danke" id="ag-danke" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="ag-wrap">
+    <p class="ag-kontakt">Fragen zum Angebot? Die Basketball Löwen Erfurt sind für Sie da: <a href="mailto:info@basketball-loewen.com">info@basketball-loewen.com</a></p>
+  </div>
+</main>
+
+<div id="site-footer-placeholder"><!--PARTIAL:footer-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-col-brand">
+        <div class="footer-brand-mark">
+          <img loading="lazy" src="/assets/logo/loewen-logo-4c.svg" width="600" height="565" alt="Basketball Löwen Erfurt"  />
+          <span class="footer-brand-wordmark"><span class="line-1">Gemeinsam</span><span class="line-2">stark</span></span>
+        </div>
+        <p>Sport in Erfurt heißt für die Basketball Löwen, sich mit sportlichen Vorbildern für Chancengerechtigkeit und Zusammenhalt zu engagieren — Profi-Basketball, Frauen-Basketball und Nachwuchsförderung auf Spitzenniveau aus Thüringen.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/basketball.loewen/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.02 4.85.07 1.17.06 1.8.25 2.23.42.56.21.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.06 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.06-1.8-.25-2.23-.42-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.06-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.89 5.89 0 0 0-1.38-2.13A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.41-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+          </a>
+          <a href="https://wa.me/491756100411" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.53.12-.16.24-.61.77-.75.93-.14.16-.28.18-.51.06-.24-.12-1-.37-1.9-1.18-.71-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.53-1.29-.73-1.77-.19-.46-.39-.4-.53-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.83.81-.83 1.98s.85 2.3.97 2.46c.12.16 1.68 2.56 4.06 3.59.57.24 1.01.39 1.36.5.57.18 1.09.16 1.5.09.46-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Zm-5.44 7.42h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.5-5.26C2.15 6.44 6.58 2 12.03 2c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.82 11.82 0 0 0 12.03 0C5.49 0 .17 5.32.16 11.86c0 2.09.55 4.13 1.58 5.93L.06 24l6.35-1.67a11.86 11.86 0 0 0 5.6 1.43h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.46-8.4Z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCKV_um0lxsTkidR1Gaazlvw" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/basketball.loewen.erfurt/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103.315.038.807.124 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 9.02 9.02 0 0 0-.947-.021c-.402 0-.756.043-1.06.126-.312.076-.567.196-.766.34a1.7 1.7 0 0 0-.494.482c-.109.201-.198.443-.259.734-.024.116-.05.234-.05.354-.024.147-.037.303-.037.472v2.101h3.937l-.599 3.667h-3.338v7.98H9.101Z"/></svg>
+          </a>
+          <a href="https://open.spotify.com/show/3PlQclLrCA1G5sBTSCMl16" target="_blank" rel="noopener" aria-label="Tip-Off, der Podcast der Basketball Löwen, auf Spotify">
+            <svg width="18" height="18" viewBox="-3 -3 30 30" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Basketball</h4>
+        <a href="/trainieren/loewenpark.html">LÖWENPARK</a>
+        <a href="/trainieren/baskidball.html">BasKIDball</a>
+        <a href="/trainieren/sportvernetzt.html">SPORT VERNETZT</a>
+        <a href="/trainieren/schulprogramm.html">Schul-AGs</a>
+        <a href="/trainieren/feriencamps.html">Feriencamps</a>
+        <a href="/trainieren/inklusion.html">WAID Löwen</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Organisation</h4>
+        <a href="/partner/sponsoring.html">Sponsoren</a>
+        <a href="/partner/club-100.html">Club der 100</a>
+        <a href="/foerderer/">Förderer</a>
+        <a href="/partner/freundeskreis.html">Freundeskreis</a>
+        <a href="/presse.html">Presse</a>
+        <a href="/club/jobs.html">Jobs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <p class="footer-address">Basketball Löwen e.V.<br>(XXL Baskets GmbH)<br>99096 Erfurt</p>
+        <a href="tel:+491756100411">+49 175 6100411</a>
+        <a href="mailto:info@basketball-loewen.com">info@basketball-loewen.com</a>
+        <!-- Leerzeile: gleicht die kuerzere Kontakt-Spalte optisch an die
+             6-zeiligen Nachbarspalten "Basketball"/"Organisation" an, damit
+             "Kontaktformular" auf Desktop auf gleicher Hoehe steht (Marko,
+             18.09.2026). Hoehe/Abstand einer normalen Link-Zeile nachgebaut. -->
+        <span aria-hidden="true" style="display:block;height:14px;margin-bottom:10px"></span>
+        <a href="/kontakt.html">Kontaktformular</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-col footer-bottom-legal">
+        <a href="/impressum.html" style="color:inherit">Impressum</a>
+        <div style="display:flex;gap:6px;align-items:center">
+          <a href="/datenschutz.html" style="color:inherit">Datenschutz</a>
+          <span aria-hidden="true">|</span>
+          <a href="/agb.html" style="color:inherit">AGB</a>
+        </div>
+        <span>© 2026 Basketball Löwen Erfurt</span>
+      </div>
+
+      <div class="footer-bottom-col footer-bottom-badge">
+        <button type="button" class="footer-badge-btn" data-footer-badge-open aria-label="Zertifizierter Nachwuchsstandort 2024/2025 — Logo vergrößern">
+          <img loading="lazy" src="/assets/img/nachwuchsstandort-2024-25-silber.webp" width="495" height="700" alt="Zertifizierter Nachwuchsstandort 2024/2025"  />
+        </button>
+      </div>
+
+      <div class="footer-bottom-col footer-bottom-account">
+        <div class="footer-donate-lines">
+          <span>Basketball Löwen e.V.</span>
+          <span>DE68 8205 1000 0163 1313 76</span>
+          <span>(HELADEF1WEM)</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom-col footer-bottom-donate-btn">
+        <a class="btn btn-ghost-dark footer-donate-btn" href="/spenden.html" aria-label="Spenden">
+          <i data-lucide="heart" class="footer-donate-btn-icon icon-16" style="color:var(--color-heart-green)"></i>
+          <span class="footer-donate-btn-text">Spenden</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Nachwuchsstandort-Badge-Popup: vergrößert das Zertifikat auf Klick, Erklärung dazu steht auf /saison/nachwuchs.html.
+     Kein weißer Modal-Hintergrund: Das Zertifikat-PNG hat transparente runde Ecken, die sonst gegen die
+     weiße Modal-Box sichtbar würden statt gegen den dunklen Overlay-Hintergrund zu verschwinden. -->
+<div class="modal-backdrop" id="footer-badge-modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="footer-badge-title" style="max-width:min(90vw,340px);padding:0;background:transparent;box-shadow:none">
+    <button type="button" class="modal-close" data-footer-badge-close aria-label="Schließen" style="position:absolute;top:-14px;right:-14px;background:rgba(0,18,45,.7);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1"><i data-lucide="x" class="icon-18"></i></button>
+    <img loading="lazy" src="/assets/img/nachwuchsstandort-2024-25-silber.webp" width="495" height="700" alt="Zertifizierter Nachwuchsstandort 2024/2025" style="width:100%;display:block"  />
+    <p class="t-body-sm" id="footer-badge-title" style="margin:14px 0 0;color:rgba(255,255,255,.85);text-align:center">Zertifizierter Nachwuchsstandort seit 2022 — mehr dazu auf unserer <a href="/saison/nachwuchs.html" style="color:#fff;text-decoration:underline">Nachwuchsseite</a>.</p>
+  </div>
+</div>
+
+<!-- Feedback-Widget: nur für die Launch-Phase gedacht, kann später komplett entfernt werden
+     (dieser Block + der zugehörige JS-Abschnitt in nav.js). -->
+<div class="feedback-widget" id="feedback-widget">
+  <button type="button" class="feedback-widget-btn" id="feedback-widget-toggle">
+    <i data-lucide="message-square" class="icon-16"></i>
+    Feedback zur Webseite
+  </button>
+  <button type="button" class="feedback-widget-dismiss" id="feedback-widget-dismiss" aria-label="Feedback-Button ausblenden" title="Ausblenden"><i data-lucide="x" class="icon-14"></i></button>
+  <div class="feedback-widget-panel" role="dialog" aria-labelledby="feedback-widget-title">
+    <div class="feedback-widget-panel-head">
+      <h3 id="feedback-widget-title">Feedback zur Webseite</h3>
+      <button type="button" class="feedback-widget-close" id="feedback-widget-close" aria-label="Schließen"><i data-lucide="x" class="icon-16"></i></button>
+    </div>
+    <p class="feedback-widget-hint">Bitte hier nur Fehler zur Webseite und Verbesserungsvorschläge melden. Für alle anderen Anliegen nutze bitte unser <a href="/kontakt.html">Kontaktformular</a>.</p>
+    <form id="feedback-widget-form">
+      <span class="feedback-widget-label">Worauf bezieht sich dein Feedback?</span>
+      <select name="context" id="feedback-widget-context"></select>
+      <textarea name="message" required placeholder="Was ist dir aufgefallen?"></textarea>
+      <input type="text" name="contact" placeholder="Kontakt (optional, falls wir nachfragen dürfen)" />
+      <label class="feedback-widget-file-label" for="feedback-widget-foto">
+        <i data-lucide="paperclip" class="icon-14"></i>
+        <span id="feedback-widget-foto-text">Foto anhängen (optional)</span>
+      </label>
+      <input type="file" id="feedback-widget-foto" name="foto" accept="image/*" style="display:none" />
+      <button type="submit" class="feedback-widget-submit">Absenden</button>
+    </form>
+    <p class="feedback-widget-success" hidden>Danke fürs Feedback!</p>
+  </div>
+</div>
+<!--/PARTIAL:footer--></div>
+<script src="/js/vendor/lucide-icons.js?v=1791710586"></script>
+<script src="/js/nav.js?v=1794410638"></script>
+<script src="/js/include.js?v=1787854261"></script>
+<script src="/js/newsletter-box.js"></script>
+
+<script>
+(function () {
+  var API = 'https://ticketing.basketball-loewen.com/webhook/';
+  var sp = new URLSearchParams(location.search);
+  var CODE = (sp.get('c') || '').trim().toLowerCase();
+  var VORSCHAU = sp.get('vorschau') === '1';   // interne Ansicht: zählt nichts, Annehmen/Ablehnen gesperrt
+  var MAIL = 'info@basketball-loewen.com';
+  var $ = function (id) { return document.getElementById(id); };
+  var D = null, POS = [], weitergeleitet = false, offenFuer = false, erledigt = false;
+
+  var EUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+  function euro(n) { return EUR.format(Number(n) || 0); }
+  function zahl(n) { return new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }).format(Number(n) || 0); }
+  function cent(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+  function datum(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  function neu(tag, cls, s) { var e = document.createElement(tag); if (cls) e.className = cls; if (s != null) e.textContent = String(s); return e; }
+  function txt(el, s) { el.textContent = s == null ? '' : String(s); return el; }
+
+  function post(body) {
+    return fetch(API + 'partner-angebot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+  }
+  // Zählen (PDF, Weiterleiten): ohne Antwort, nie in der Vorschau
+  function zaehlen(aktion) {
+    if (VORSCHAU) return;
+    try { fetch(API + 'partner-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: aktion }) }).catch(function () {}); } catch (e) {}
+  }
+  function teilLink() { var u = new URL(location.href); u.searchParams.delete('vorschau'); u.hash = ''; return u.toString(); }
+
+  function fehler(meldung) {
+    $('ag-laden').hidden = true; $('ag-inhalt').hidden = true;
+    if (meldung) txt($('ag-fehler-text'), meldung + ' Schreiben Sie uns gern, wir helfen weiter.');
+    $('ag-fehler').hidden = false;
+  }
+
+  // ---------- Positionen ----------
+  function preisBox(p) {
+    var box = neu('span', 'ag-p');
+    if (p.typ === 'Barter') {
+      box.appendChild(neu('small', null, 'Gegenleistung (Barter)'));
+      box.appendChild(neu('small', 'ag-wert', 'Wert ' + euro(p.betrag)));
+    } else {
+      box.appendChild(document.createTextNode(euro(p.betrag)));
+    }
+    return box;
+  }
+  function textBox(p) {
+    var t = neu('span', 'ag-t');
+    var b = neu('b', null, p.bezeichnung || 'Position');
+    if (p.zusatz) { b.appendChild(document.createTextNode(' ')); b.appendChild(neu('span', 'ag-zusatz', p.zusatz)); }
+    t.appendChild(b);
+    if (p.beschreibung) t.appendChild(neu('span', 'ag-beschr', p.beschreibung));
+    var menge = zahl(p.menge == null ? 1 : p.menge) + (p.einheit ? ' ' + p.einheit : '');
+    if (p.einzelpreis_netto != null && Number(p.menge) !== 1) menge += ' à ' + euro(p.einzelpreis_netto);
+    if (Number(p.rabatt_prozent) > 0) menge += ' · ' + zahl(p.rabatt_prozent) + ' % Rabatt';
+    t.appendChild(neu('span', 'ag-menge', menge));
+    return t;
+  }
+  function bild(p) {
+    if (!p.bild || !/^https:\/\//i.test(p.bild)) return null;
+    var w = neu('span', 'ag-bild'); var i = document.createElement('img');
+    i.src = p.bild; i.alt = ''; i.loading = 'lazy'; i.width = 56; i.height = 56; i.referrerPolicy = 'no-referrer';
+    i.addEventListener('error', function () { w.remove(); });
+    w.appendChild(i); return w;
+  }
+  function zeileFest(p) {
+    var z = neu('div', 'ag-pos fest');
+    var bi = bild(p);
+    if (bi) { z.appendChild(bi); z.classList.add('mit-bild'); }
+    else { z.insertAdjacentHTML('beforeend', '<svg class="ag-haken" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'); }
+    z.appendChild(textBox(p)); z.appendChild(preisBox(p));
+    return z;
+  }
+  function zeileWahl(p, typ, name) {
+    var l = neu('label', 'ag-pos');
+    var inp = document.createElement('input'); inp.type = typ; inp.value = String(p.id); inp.checked = !!p.gewaehlt;
+    if (name) inp.name = name;
+    inp.setAttribute('data-pos', String(p.id));
+    l.appendChild(inp);
+    var bi = bild(p); if (bi) l.appendChild(bi);
+    l.appendChild(textBox(p)); l.appendChild(preisBox(p));
+    return l;
+  }
+
+  function positionenBauen() {
+    var f = $('ag-auswahl'); f.textContent = '';
+    var grund = POS.filter(function (p) { return p.angebot_rolle === 'grund' || !p.angebot_rolle; });
+    var wahl = POS.filter(function (p) { return p.angebot_rolle === 'wahl'; });
+    var zusatz = POS.filter(function (p) { return p.angebot_rolle === 'zusatz'; });
+    if (grund.length) {
+      var s = neu('section', 'ag-gruppe'); var h = neu('h2', null, 'Im Angebot enthalten'); h.id = 'ag-h-grund';
+      s.setAttribute('aria-labelledby', 'ag-h-grund'); s.appendChild(h);
+      grund.forEach(function (p) { s.appendChild(zeileFest(p)); });
+      f.appendChild(s);
+    }
+    var gruppen = [];
+    wahl.forEach(function (p) { var g = p.wahlgruppe || 'Variante'; if (gruppen.indexOf(g) < 0) gruppen.push(g); });
+    gruppen.forEach(function (g, gi) {
+      var fs = neu('fieldset', 'ag-gruppe'); var lg = neu('legend', null, 'Bitte wählen Sie: '); lg.appendChild(neu('span', null, g));
+      fs.appendChild(lg); fs.setAttribute('data-gruppe', g);
+      var opts = wahl.filter(function (p) { return (p.wahlgruppe || 'Variante') === g; });
+      var vor = false;
+      opts.forEach(function (p) { if (p.gewaehlt && !vor) vor = true; else if (p.gewaehlt) p = Object.assign(p, { gewaehlt: false }); fs.appendChild(zeileWahl(p, 'radio', 'ag-wahl-' + gi)); });
+      f.appendChild(fs);
+    });
+    if (zusatz.length) {
+      var fz = neu('fieldset', 'ag-gruppe'); fz.appendChild(neu('legend', null, 'Optional dazu'));
+      fz.appendChild(neu('p', 'ag-gruppe-hilfe', 'Wählen Sie aus, was Sie zusätzlich möchten.'));
+      zusatz.forEach(function (p) { fz.appendChild(zeileWahl(p, 'checkbox', null)); });
+      f.appendChild(fz);
+    }
+    f.addEventListener('change', rechnen);
+  }
+
+  function gewaehlteIds() {
+    return Array.prototype.map.call($('ag-auswahl').querySelectorAll('input[data-pos]:checked'), function (i) { return i.value; });
+  }
+  function rechnen() {
+    var ids = gewaehlteIds();
+    var netto = 0, cash = 0, barter = 0, ust = 0, saetze = {};
+    POS.forEach(function (p) {
+      var drin = (p.angebot_rolle === 'grund' || !p.angebot_rolle) || ids.indexOf(String(p.id)) >= 0;
+      if (!drin) return;
+      var b = Number(p.betrag) || 0;
+      var satz = p.ust != null && p.ust !== '' ? Number(p.ust) : Number(D.ust || 0);
+      netto += b; if (p.typ === 'Barter') barter += b; else cash += b;
+      ust += b * satz / 100; saetze[satz] = 1;
+    });
+    netto = cent(netto); ust = cent(ust);
+    txt($('ag-netto'), euro(netto));
+    var satzListe = Object.keys(saetze);
+    txt($('ag-ust-label'), 'USt ' + (satzListe.length === 1 ? zahl(satzListe[0]) : zahl(D.ust)) + ' %');
+    txt($('ag-ust'), euro(ust));
+    txt($('ag-brutto'), euro(cent(netto + ust)));
+    var mitBarter = barter > 0;
+    $('ag-zeile-cash').hidden = !mitBarter; $('ag-zeile-barter').hidden = !mitBarter;
+    txt($('ag-cash'), euro(cent(cash))); txt($('ag-barter'), euro(cent(barter)));
+  }
+
+  // ---------- Status ----------
+  function statusZeigen(art, titel, text, mitMail) {
+    var s = $('ag-status'); s.textContent = ''; s.className = 'ag-hinweis' + (art ? ' ' + art : '');
+    s.appendChild(neu('b', null, titel));
+    if (text) s.appendChild(document.createTextNode(text));
+    if (mitMail) { var a = neu('a', null, MAIL); a.href = 'mailto:' + MAIL; s.appendChild(document.createTextNode(' ')); s.appendChild(a); s.appendChild(document.createTextNode('.')); }
+    s.hidden = false;
+  }
+  function eingabenSperren() {
+    Array.prototype.forEach.call($('ag-auswahl').querySelectorAll('input'), function (i) { i.disabled = true; });
+  }
+  function entscheidenSperren(hinweis) {
+    $('ag-annehmen').disabled = true; $('ag-ablehnen').disabled = true;
+    if (hinweis) { txt($('ag-sperre'), hinweis); $('ag-sperre').hidden = false; }
+  }
+  function abschluss(titel, text) {
+    erledigt = true;
+    ['ag-annehmen-form', 'ag-ablehnen-form', 'ag-teilen'].forEach(function (id) { $(id).hidden = true; });
+    $('ag-annehmen').hidden = true; $('ag-ablehnen').hidden = true; $('ag-sperre').hidden = true; $('ag-weiter').hidden = true;
+    $('ag-seite').classList.remove('offen');
+    eingabenSperren();
+    var d = $('ag-danke'); d.textContent = ''; d.appendChild(neu('b', null, titel)); if (text) d.appendChild(document.createTextNode(text));
+    d.hidden = false; d.focus();
+  }
+
+  function zeigen(d) {
+    D = d; POS = Array.isArray(d.positionen) ? d.positionen : [];
+    var firma = d.firma || 'Ihr Unternehmen';
+    document.title = 'Angebot für ' + firma + ' — Basketball Löwen';
+    var h = $('ag-h1'); h.textContent = 'Angebot für '; h.appendChild(neu('span', 'ag-or', firma));
+    var m = $('ag-meta'); m.textContent = '';
+    if (d.nr) m.appendChild(neu('span', null, 'Angebot Nr. ' + d.nr));
+    if (d.datum) m.appendChild(neu('span', null, 'vom ' + datum(d.datum)));
+    if (d.gueltig_bis) m.appendChild(neu('span', null, 'gültig bis ' + datum(d.gueltig_bis)));
+    if (d.saison) m.appendChild(neu('span', null, 'Saison ' + d.saison));
+    if (d.leistungen && String(d.leistungen).trim()) { txt($('ag-leist-text'), String(d.leistungen).trim()); $('ag-leistungen').hidden = false; }
+    positionenBauen(); rechnen();
+    var hin = 'Alle Preise zzgl. USt.';
+    if (d.zahlungsziel_tage) hin += ' Zahlungsziel: ' + d.zahlungsziel_tage + ' Tage netto.';
+    txt($('ag-summe-hinweis'), hin);
+    $('ag-pdf').href = API + 'partner-angebot-pdf?c=' + encodeURIComponent(CODE);
+
+    var st = String(d.status || 'angebot');
+    if (st === 'entwurf' || st === 'unterschrieben') {
+      statusZeigen('gut', 'Dieses Angebot ist angenommen. Danke!', ' Den Vertrag bekommen Sie von uns. Das Angebot können Sie weiterhin als PDF herunterladen.');
+      eingabenSperren(); $('ag-annehmen').hidden = true; $('ag-ablehnen').hidden = true; erledigt = true;
+    } else if (st === 'abgelehnt') {
+      statusZeigen('neutral', 'Zu diesem Angebot haben wir Ihre Rückmeldung erhalten.', ' Möchten Sie doch noch einmal sprechen? Schreiben Sie uns an', true);
+      eingabenSperren(); $('ag-annehmen').hidden = true; $('ag-ablehnen').hidden = true; erledigt = true;
+    } else if (d.abgelaufen) {
+      statusZeigen('', 'Dieses Angebot ist abgelaufen.', ' Die Gültigkeit endete am ' + datum(d.gueltig_bis) + '. Melden Sie sich gern, wir schicken Ihnen ein aktuelles Angebot:', true);
+      entscheidenSperren('Ein abgelaufenes Angebot kann nicht mehr angenommen werden.');
+    } else if (VORSCHAU) {
+      entscheidenSperren('In der Vorschau sind Annehmen und Ablehnen gesperrt.');
+    }
+    $('ag-laden').hidden = true; $('ag-inhalt').hidden = false;
+  }
+
+  // ---------- Aktionen ----------
+  function panel(id, knopf) {
+    var ids = { 'ag-annehmen-form': 'ag-annehmen', 'ag-ablehnen-form': 'ag-ablehnen', 'ag-teilen': 'ag-weiter' };
+    Object.keys(ids).forEach(function (pid) {
+      var auf = pid === id && $(pid).hidden;
+      if (pid !== id || !auf) { $(pid).hidden = true; $(ids[pid]).setAttribute('aria-expanded', 'false'); }
+      if (auf) { $(pid).hidden = false; $(ids[pid]).setAttribute('aria-expanded', 'true'); }
+    });
+    var offen = !$('ag-annehmen-form').hidden || !$('ag-ablehnen-form').hidden || !$('ag-teilen').hidden;
+    $('ag-seite').classList.toggle('offen', offen);
+    return !$(id).hidden;
+  }
+  function weiterGezaehlt() { if (weitergeleitet) return; weitergeleitet = true; zaehlen('weitergeleitet'); }
+
+  $('ag-pdf').addEventListener('click', function () { zaehlen('pdf'); });
+
+  $('ag-weiter').addEventListener('click', function () {
+    var url = teilLink();
+    var firma = (D && D.firma) || '';
+    if (navigator.share) {
+      navigator.share({ title: 'Angebot der Basketball Löwen Erfurt', text: 'Angebot der Basketball Löwen Erfurt' + (firma ? ' für ' + firma : ''), url: url })
+        .then(weiterGezaehlt).catch(function () {});
+      return;
+    }
+    if (panel('ag-teilen')) {
+      $('ag-teilen-url').value = url;
+      $('ag-mail').href = 'mailto:?subject=' + encodeURIComponent('Angebot der Basketball Löwen Erfurt') + '&body=' + encodeURIComponent('Guten Tag,\n\nhier ist das Angebot der Basketball Löwen Erfurt' + (firma ? ' für ' + firma : '') + ':\n' + url + '\n');
+      txt($('ag-teilen-meldung'), '');
+      $('ag-kopieren').focus();
+    }
+  });
+  $('ag-kopieren').addEventListener('click', function () {
+    var inp = $('ag-teilen-url');
+    function gut() { txt($('ag-teilen-meldung'), 'Link kopiert.'); weiterGezaehlt(); }
+    function alt() { inp.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) gut(); else txt($('ag-teilen-meldung'), 'Bitte markieren und kopieren Sie den Link oben.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(gut, alt); else alt();
+  });
+  $('ag-mail').addEventListener('click', weiterGezaehlt);
+
+  $('ag-annehmen').addEventListener('click', function () {
+    if (VORSCHAU || erledigt) return;
+    if (panel('ag-annehmen-form')) $('ag-name').focus();
+  });
+  $('ag-annehmen-abbruch').addEventListener('click', function () { panel('ag-annehmen-form'); $('ag-annehmen').focus(); });
+  $('ag-ablehnen').addEventListener('click', function () {
+    if (VORSCHAU || erledigt) return;
+    if (panel('ag-ablehnen-form')) $('ag-grund').focus();
+  });
+  $('ag-ablehnen-abbruch').addEventListener('click', function () { panel('ag-ablehnen-form'); $('ag-ablehnen').focus(); });
+
+  function boxFehler(id, s) { var b = $(id); if (s) { txt(b, s); b.hidden = false; } else b.hidden = true; }
+
+  $('ag-annehmen-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (VORSCHAU || erledigt || (D && D.abgelaufen)) return;
+    var name = $('ag-name').value.trim();
+    if (!name) { boxFehler('ag-annehmen-fehler', 'Bitte tragen Sie Ihren Namen ein.'); $('ag-name').focus(); return; }
+    var offeneGruppe = Array.prototype.filter.call($('ag-auswahl').querySelectorAll('fieldset[data-gruppe]'), function (fs) { return !fs.querySelector('input:checked'); })[0];
+    if (offeneGruppe) { boxFehler('ag-annehmen-fehler', 'Bitte wählen Sie noch: ' + offeneGruppe.getAttribute('data-gruppe') + '.'); return; }
+    if (!$('ag-bestaetigt').checked) { boxFehler('ag-annehmen-fehler', 'Bitte bestätigen Sie die verbindliche Annahme.'); $('ag-bestaetigt').focus(); return; }
+    boxFehler('ag-annehmen-fehler', '');
+    var k = $('ag-annehmen-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
+    var body = { code: CODE, aktion: 'annehmen', auswahl: gewaehlteIds(), name: name };
+    var fn = $('ag-funktion').value.trim(); if (fn) body.funktion = fn;
+    post(body).then(function (r) {
+      if (r && r.ok) abschluss('Vielen Dank!', ' Wir melden uns mit dem Vertrag.');
+      else { boxFehler('ag-annehmen-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); }
+    }).catch(function () { boxFehler('ag-annehmen-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); });
+  });
+
+  $('ag-ablehnen-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (VORSCHAU || erledigt) return;
+    var k = $('ag-ablehnen-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
+    var body = { code: CODE, aktion: 'ablehnen' };
+    var g = $('ag-grund').value.trim(); if (g) body.grund = g;
+    post(body).then(function (r) {
+      if (r && r.ok) abschluss('Danke für Ihre Rückmeldung.', ' Schade, dass es diesmal nicht passt. Vielleicht kommen wir später wieder zusammen.');
+      else { boxFehler('ag-ablehnen-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Absage senden'); }
+    }).catch(function () { boxFehler('ag-ablehnen-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Absage senden'); });
+  });
+
+  // ---------- Start ----------
+  if (VORSCHAU) $('ag-vorschau').hidden = false;
+  if (!/^[0-9a-f]{12}$/.test(CODE)) { fehler(''); return; }
+  var start = { code: CODE, aktion: 'ansicht' };
+  if (VORSCHAU) start.vorschau = true;
+  post(start).then(function (d) {
+    if (!d || !d.ok) { fehler(d && d.meldung ? String(d.meldung) : ''); return; }
+    zeigen(d);
+  }).catch(function () { fehler('Das Angebot konnte gerade nicht geladen werden.'); });
+})();
+</script>
+</body>
+</html>
