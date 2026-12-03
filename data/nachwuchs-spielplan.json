@@ -124,18 +124,18 @@
           "abgesagt": false
         },
         {
-          "datum": "2026-12-06",
-          "zeit": "12:00",
-          "heim": true,
-          "gegner": "Team Halle",
-          "ergebnis": null,
-          "abgesagt": false
-        },
-        {
           "datum": "2026-12-12",
           "zeit": "14:00",
           "heim": true,
           "gegner": "NINERS Chemnitz",
+          "ergebnis": null,
+          "abgesagt": false
+        },
+        {
+          "datum": "2027-01-09",
+          "zeit": "10:00",
+          "heim": true,
+          "gegner": "Team Halle",
           "ergebnis": null,
           "abgesagt": false
         },
