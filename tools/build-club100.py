@@ -52,7 +52,8 @@ def kachel_html(m):
         front = f'<img src="{esc(logo)}"{bild_masse(logo)} alt="{esc(firma)}" loading="lazy" />'
     else:
         front = f'<span class="partner-name">{esc(firma)}</span>'
-    back = '<span class="partner-tag">Club der 100</span>'
+    # Eyebrow = Firmenname: Aus dem Logo geht der Name nicht immer hervor (Marko 03.12.2026)
+    back = f'<span class="partner-tag">{esc(firma) or "Club der 100"}</span>'
     if claim:
         back += f'<span class="partner-desc">{esc(claim)}</span>'
     inner = (f'<div class="partner-tile-inner"><div class="partner-tile-front">{front}</div>'
