@@ -611,8 +611,9 @@
        laden Einzelticket und Fanshop-Gutschein kein PayPal; Zahlart ist dann nur die Kartenzahlung
        über SumUp (sumupEinrichten). Kostenlose Bestellungen laufen weiter. Zum Freischalten
        PAYPAL_PAUSE = false setzen, dann sind PayPal und Karte wählbar.
-       Wieder freigeschaltet (Marko 21.11.2026), nachdem eine Test-Order bei PayPal angenommen wurde. */
-    var PAYPAL_PAUSE = false;
+       Wieder freigeschaltet (Marko 21.11.2026), nachdem eine Test-Order bei PayPal angenommen wurde.
+       Erneut pausiert (Marko 03.12.2026): seit 24.11. wieder PAYEE_ACCOUNT_RESTRICTED bei fast jeder Order. */
+    var PAYPAL_PAUSE = true;
 
     if (cart.productType === 'einzelticket' && !isFreeOrder) {
       document.getElementById('pay-btn').classList.add('hidden');
