@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/colors_and_type.css?v=1785398309" />
 <link rel="stylesheet" href="/css/site.css?v=1795528716" />
 <!-- Persönliche Angebotsseite (Marko 03.12.2026). Eine Vorlage für alle Angebote: ?c=<12 Hex-Zeichen> holt Angebot und
-     Positionen aus 305 (Webhook partner-angebot). Ansicht, PDF, Weiterleiten, Annehmen und Ablehnen gehen an denselben Webhook.
+     Positionen aus 305 (Webhook vertrag-angebot). Ansicht, PDF, Weiterleiten, Annehmen und Ablehnen gehen an denselben Webhook.
      &vorschau=1 ist die interne Ansicht: zählt nichts, Annehmen und Ablehnen sind gesperrt.
      GoatCounter zählt nur den Pfad ohne Code, damit kein Angebotscode in der Statistik steht. -->
 <script>window.goatcounter = { path: function () { return '/partner/angebot/'; } };</script>
@@ -593,13 +593,13 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   function txt(el, s) { el.textContent = s == null ? '' : String(s); return el; }
 
   function post(body) {
-    return fetch(API + 'partner-angebot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    return fetch(API + 'vertrag-angebot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
   }
   // Zählen (PDF, Weiterleiten): ohne Antwort, nie in der Vorschau
   function zaehlen(aktion) {
     if (VORSCHAU) return;
-    try { fetch(API + 'partner-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: aktion }) }).catch(function () {}); } catch (e) {}
+    try { fetch(API + 'vertrag-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: aktion }) }).catch(function () {}); } catch (e) {}
   }
   function teilLink() { var u = new URL(location.href); u.searchParams.delete('vorschau'); u.hash = ''; return u.toString(); }
 
@@ -753,7 +753,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var hin = 'Alle Preise zzgl. USt.';
     if (d.zahlungsziel_tage) hin += ' Zahlungsziel: ' + d.zahlungsziel_tage + ' Tage netto.';
     txt($('ag-summe-hinweis'), hin);
-    $('ag-pdf').href = API + 'partner-angebot-pdf?c=' + encodeURIComponent(CODE);
+    $('ag-pdf').href = API + 'vertrag-angebot-pdf?c=' + encodeURIComponent(CODE);
 
     var st = String(d.status || 'angebot');
     if (st === 'entwurf' || st === 'unterschrieben') {
