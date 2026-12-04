@@ -37,6 +37,7 @@ main#main { background: #fff; color: var(--color-brand-navy, #00122D); }
 .ag-or { color: #B55709; }
 .ag-meta { font-size: 15px; color: #4a5568; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .ag-meta span { white-space: nowrap; }
+.ag-einleitung { font-size: 17px; line-height: 1.6; font-weight: 300; margin: 18px 0 0; max-width: 720px; white-space: pre-line; }
 .ag-meta span + span::before { content: '·'; margin-right: 14px; color: #9aa3b2; }
 @media (max-width: 479px) { .ag-meta span + span::before { content: none; } }
 .ag-text { font-size: 16px; line-height: 1.6; font-weight: 300; margin: 0 0 12px; }
@@ -344,6 +345,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
         <p class="ag-eyebrow">Ihr Angebot</p>
         <h1 class="ag-h1" id="ag-h1"></h1>
         <p class="ag-meta" id="ag-meta"></p>
+        <p class="ag-einleitung" id="ag-einleitung" hidden></p>
         <div class="ag-hinweis" id="ag-status" role="status" hidden></div>
       </div>
     </section>
@@ -748,6 +750,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     if (d.datum) m.appendChild(neu('span', null, 'vom ' + datum(d.datum)));
     if (d.gueltig_bis) m.appendChild(neu('span', null, 'gültig bis ' + datum(d.gueltig_bis)));
     if (d.saison) m.appendChild(neu('span', null, 'Saison ' + d.saison));
+    var ein = String(d.einleitung || '').trim(); txt($('ag-einleitung'), ein); $('ag-einleitung').hidden = !ein;
     if (d.leistungen && String(d.leistungen).trim()) { txt($('ag-leist-text'), String(d.leistungen).trim()); $('ag-leistungen').hidden = false; }
     positionenBauen(); rechnen();
     var hin = 'Alle Preise zzgl. USt.';
