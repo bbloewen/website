@@ -2512,6 +2512,8 @@ a.impact-stat:hover { border-color: var(--color-brand-orange); box-shadow: var(-
   max-width: 420px; width: 100%; position: relative; box-shadow: var(--shadow-lg);
   text-align: center;
 }
+/* Bilder im Vergroesserungsfenster nie strecken: ohne height:auto gilt das height-Attribut des Bildes (Feedback 04.12.2026, Teamfoto Loewinnen). */
+.modal-box > img { height: auto; }
 .modal-box .modal-close {
   position: absolute; top: 14px; right: 14px; background: none; border: none;
   cursor: pointer; color: var(--text-muted);
@@ -3395,17 +3397,19 @@ a.training-group-header:hover { color: var(--color-brand-orange); }
 .anzeige img { display: block; width: 100%; height: auto; }
 
 /* Spielerseiten (saison/profis/spieler/, tools/build-spielerseiten.py).
-   Zwei Fotos nebeneinander, auf dem Handy untereinander. Das Portraet ist
-   342x389, das Aktionsfoto 684x778 — beide bekommen dieselbe Hoehe, damit die
-   Reihe ruhig wirkt, und object-fit: cover statt Verzerrung. */
+   Zwei Fotos nebeneinander, auf dem Handy untereinander. Beide Fotos sind
+   Hochformat (684x778) und bekommen dieselbe Hoehe; die Breite folgt dem
+   Seitenverhaeltnis, damit nichts abgeschnitten wird (Feedback 04.12.2026:
+   bei voller Breite und fester Hoehe fehlte der halbe Kopf). Ist die Spalte
+   schmaler als das Bild, wird hoechstens unten gekuerzt (object-position top). */
 .spieler-fotos { display: flex; gap: 16px; margin: 24px 0 28px; flex-wrap: wrap; }
 .spieler-fotos img {
-  flex: 1 1 260px; min-width: 0; max-height: 360px; width: 100%;
-  object-fit: cover; border-radius: 12px; background: var(--color-blue-50);
+  flex: 0 1 auto; min-width: 0; height: 360px; width: auto; max-width: 100%; aspect-ratio: 684 / 778;
+  object-fit: cover; object-position: center top; border-radius: 12px; background: var(--color-blue-50);
 }
 .spieler-daten { margin-bottom: 24px; }
 @media (max-width: 599px) {
-  .spieler-fotos img { max-height: 300px; }
+  .spieler-fotos img { height: 300px; }
 }
 
 /* Liveticker- und Livestream-Zeile im Game-Day-Hero (tools/build-gameday-hub.py). */
