@@ -43,6 +43,15 @@
 <meta name="twitter:image" content="https://basketball-loewen.com/assets/img/share/seite-news-loewenpark-dach.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","name":"CATL LÖWENPARK","alternateName":"LÖWENPARK","description":"Sanierte Sporthalle am Erfurter Südpark — Trainingsstandort der Basketball Löwen Erfurt für Nachwuchsleistungssport, Damenbasketball, BasKIDball und Feriencamps.","url":"https://basketball-loewen.com/trainieren/loewenpark.html","image":"https://basketball-loewen.com/assets/img/share/seite-news-loewenpark-dach.jpg","hasMap":"https://maps.google.com/?cid=17483735935586458406","mainEntityOfPage":{"@type":"WebPage","@id":"https://basketball-loewen.com/trainieren/loewenpark.html"},"address":{"@type":"PostalAddress","streetAddress":"Friedrich-Ebert-Straße 58","postalCode":"99096","addressLocality":"Erfurt","addressRegion":"Thüringen","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":50.963033,"longitude":11.040786},"sameAs":["https://maps.google.com/?cid=17483735935586458406"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://basketball-loewen.com/"},{"@type":"ListItem","position":2,"name":"Sport in Erfurt: der CATL LÖWENPARK","item":"https://basketball-loewen.com/trainieren/loewenpark.html"}]}]}</script>
 <!-- SEO:auto END -->
+<style>
+  /* Spendenaktion vorn auf der LÖWENPARK-Seite (Marko 05.12.2026) */
+  .lp-aktion { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .lp-aktion-text { margin: 0; }
+  .lp-aktion-link { margin-left: 16px; font-weight: var(--weight-semibold); }
+  .pw-karte { background: #F6F7FA; border-radius: var(--radius-xl); padding: 18px 18px 16px; max-width: 360px; width: 100%; justify-self: end; }
+  .pw-zaehler { margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: var(--weight-semibold); color: #1B2265; min-height: 1.4em; }
+  @media (max-width: 900px) { .lp-aktion { grid-template-columns: 1fr; } .pw-karte { justify-self: start; } }
+</style>
 </head>
 <body data-nav-group="trainieren">
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -268,6 +277,28 @@
     </div>
   </section>
 
+  <!-- Spendenaktion vorn (Marko 05.12.2026): Parkettwand als Rätsel, Spendenstand, ein Knopf -->
+  <section class="section" id="spenden">
+    <div class="container">
+      <div class="lp-aktion">
+        <div class="ls-teaser lp-aktion-text">
+          <span class="eyebrow">Spendenaktion · Die Parkettwand</span>
+          <h2 class="t-h2">Was entsteht <span class="kw">hier</span>?</h2>
+          <p class="t-body ls-teaser-intro">Aus den Parkettstücken unseres alten Hallenbodens entsteht eine Wand im CATL LÖWENPARK. Ab 100 € bekommst du dein Parkettstück daran, mit deinem Namen auf der Tafel. Mit jeder Spende wird ein Stück sichtbar: Finde heraus, was daraus wird. Jede Spende fließt in die Einrichtung, damit hier ab Februar jeden Tag 60 bis 100 Kinder kochen, spielen und lernen können.</p>
+          <div id="ls-teaser" aria-live="polite"></div>
+          <div class="ls-teaser-knoepfe">
+            <a class="btn btn-primary ls-gruen" href="/trainieren/loewenpark-spenden.html#spenden"><i data-lucide="heart" class="icon-18"></i>Jetzt spenden</a>
+            <a class="lp-aktion-link" href="/trainieren/loewenpark-spenden.html#wunschliste">Zur Wunschliste</a>
+          </div>
+        </div>
+        <div class="pw-karte lp-aktion-wand">
+          <div data-parkettwand></div>
+          <p class="pw-zaehler" data-parkettwand-zaehler></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="loewenpark-layout">
@@ -374,22 +405,6 @@
             <button class="news-slider-arrow prev" data-gallery-prev aria-label="Vorheriges Bild"><i data-lucide="chevron-left" class="icon-18"></i></button>
             <button class="news-slider-arrow next" data-gallery-next aria-label="Nächstes Bild"><i data-lucide="chevron-right" class="icon-18"></i></button>
             <p class="t-body camp-gallery-empty hidden">Fotos folgen in Kürze.</p>
-          </div>
-
-          <div class="ls-teaser" id="spenden">
-            <span class="eyebrow">Spendenaktion · Endspurt</span>
-            <h3 class="t-h3">Was uns noch fehlt? Sieh dir unsere <span class="kw">Wunschliste</span> an.</h3>
-            <p class="t-body ls-teaser-intro">Die Halle steht, jetzt kommt die Einrichtung: Standkörbe, ein Fitnessbereich, Kabinen, eine Küche und ein Lernraum. Damit hier bald jeden Tag 60 bis 100 Kinder kochen, spielen und lernen können. Jeder Betrag hilft, und auf der Liste siehst du, was damit möglich wird.</p>
-            <div id="ls-teaser" aria-live="polite"></div>
-            <ol class="ls-teaser-schritte">
-              <li><span><strong>Liste ansehen</strong>31 Wünsche von Bällen bis Anzeigetafel</span></li>
-              <li><span><strong>Spenden</strong>per Überweisung oder PayPal, jeder Betrag</span></li>
-              <li><span><strong>Mitverfolgen</strong>Wunsch für Wunsch wird abgehakt</span></li>
-            </ol>
-            <div class="ls-teaser-knoepfe">
-              <a class="btn btn-primary ls-gruen" href="/trainieren/loewenpark-spenden.html#wunschliste">Zur Wunschliste</a>
-              <a class="btn btn-ghost" href="/trainieren/loewenpark-spenden.html#spenden">Jetzt spenden</a>
-            </div>
           </div>
 
           <span class="eyebrow" style="display:block;margin-top:48px">Danke</span>
@@ -631,6 +646,7 @@
 <script src="/js/camp-galerie.js?v=1789908048"></script>
 <script src="/js/history-timeline.js?v=1786331000"></script>
 <script src="/js/loewenpark-spenden.js?v=7"></script>
+<script src="/js/parkettwand.js?v=1"></script>
 <script>initCampGallery('loewenpark-gallery', null, '/data/loewenpark-galerie.json');</script>
 <script>
   fetch('/data/instagram-loewenpark.json', { cache: 'no-cache' })
