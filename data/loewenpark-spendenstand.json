@@ -1,12 +1,12 @@
 {
   "_hinweis": "Spendenstand der Aktion CATL Löwenpark. Wird vom n8n-Workflow überschrieben (nur Summe, Zahl der Spenderinnen und Spender, Zeitstempel und Namen von Spendern, die der Nennung zugestimmt haben). manuellerZuschlag = Einnahmen außerhalb von Konto und PayPal, z. B. Spendenbox.",
   "start": "2026-11-01",
-  "summe": 530,
-  "anzahlSpender": 6,
-  "parkettStuecke": 3,
+  "summe": 780,
+  "anzahlSpender": 7,
+  "parkettStuecke": 4,
   "parkettZuschlag": 0,
   "manuellerZuschlag": 0,
-  "aktualisiert": "2026-12-05T20:05:02.063Z",
+  "aktualisiert": "2026-12-06T09:05:01.613Z",
   "spender": [
     {
       "name": "André Grenzdörffer"
@@ -19,6 +19,9 @@
     },
     {
       "name": "Sandra Mroß"
+    },
+    {
+      "name": "Sophie & Robert Scherf"
     }
   ]
 }
