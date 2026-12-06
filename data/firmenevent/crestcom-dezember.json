@@ -38,25 +38,6 @@
   "seite": "https://basketball-loewen.com/firmenevent/crestcom-dezember/",
   "spiele": [
     {
-      "slug": "2026-12-06",
-      "datum": "06.12.2026",
-      "wochentag": "Sonntag",
-      "zeit": "17:00",
-      "einlass": "16:00",
-      "gegner": "BG Hessing Leitershofen",
-      "lang": "Sonntag, 06.12.2026, 17:00 Uhr",
-      "seite": "https://basketball-loewen.com/saison/profis/gameday/2026-12-06-bg-leitershofen.html",
-      "ics": "https://basketball-loewen.com/kalender/spiel/profis-2026-12-06.ics",
-      "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Basketball%20L%C3%B6wen%20Erfurt%20%E2%80%93%20BG%20Hessing%20Leitershofen&dates=20261206T170000/20261206T190000&details=Heimspiel%20der%20Basketball%20L%C3%B6wen%20Erfurt%20in%20der%20Riethsporthalle.&location=Essener%20Stra%C3%9Fe%2020%2C%2099089%20Erfurt&ctz=Europe/Berlin",
-      "kontingentStandard": 200,
-      "kontingentVip": 30,
-      "anmeldeschluss": "2026-12-04T14:00:00+01:00",
-      "anmeldeschlussText": "Freitag, 04.12.2026, 14:00 Uhr",
-      "subevent": 15,
-      "quota": 450,
-      "standard": false
-    },
-    {
       "slug": "2026-12-13",
       "datum": "13.12.2026",
       "wochentag": "Sonntag",
