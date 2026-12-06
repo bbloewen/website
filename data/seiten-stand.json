@@ -70,8 +70,8 @@
       "lastmod": "2026-11-02"
     },
     "index.html": {
-      "hash": "235945c222f6caaed417f8abde19120cb69b4382",
-      "lastmod": "2026-12-05"
+      "hash": "8bf0a8a7982cedeebdb8a0747648d14b77120537",
+      "lastmod": "2026-12-06"
     },
     "kontakt.html": {
       "hash": "bcdee5b2d09949e6743a2841214ca41fc525ff7f",
@@ -86,12 +86,12 @@
       "lastmod": "2026-08-08"
     },
     "news/aktuelles.html": {
-      "hash": "5c8bebd0269d15c44c9600eaf1636aff74a072ab",
-      "lastmod": "2026-11-28"
+      "hash": "526590725aec71b7f2a016d74e441659644f896b",
+      "lastmod": "2026-12-06"
     },
     "news/artikel/2025-04-22_profis_playoff-heimspiel-freitag.html": {
-      "hash": "d51156aeee18d6744b94c39d21dc4d187d7bb984",
-      "lastmod": "2026-11-28"
+      "hash": "8c622cdc96ba7eadf99bbc23870e9a28fe611d47",
+      "lastmod": "2026-12-06"
     },
     "news/artikel/2025-04-29_profis_achtelfinale-aus.html": {
       "hash": "c38eb425968ac35de960a97abce9a1fde0a3192a",
@@ -274,12 +274,16 @@
       "lastmod": "2026-11-28"
     },
     "news/artikel/2026-11-28_profis_76-64-in-speyer-basketball-loewen-erfurt-holen-auswaertssieg.html": {
-      "hash": "8a02dc67e1bb52c9b7fb05409db1d359167a5078",
-      "lastmod": "2026-11-28"
+      "hash": "965301ee4b8559954235bca228fc5bbab1850e65",
+      "lastmod": "2026-12-06"
     },
     "news/artikel/2026-11-28_profis_auswaertsspiel-in-speyer-basketball-loewen-erfurt-wollen-nac.html": {
       "hash": "472d2fa7bd99651c41954c9fe7463dcaaa2165fc",
       "lastmod": "2026-11-28"
+    },
+    "news/artikel/2026-12-06_profis_heimspiel-in-der-riethsporthalle-basketball-loewen-erfurt-em.html": {
+      "hash": "8bbde481fcd5735eb88e12e81ac1805bf878e04f",
+      "lastmod": "2026-12-06"
     },
     "news/newsletter/2026-12_ausgabe-1.html": {
       "hash": "79faa8aa009779faaed3fbde9c54601cd513bc8c",
@@ -330,8 +334,8 @@
       "lastmod": "2026-11-22"
     },
     "saison/profis.html": {
-      "hash": "45546950184b016dff394ef96ccf7cbd498a84e1",
-      "lastmod": "2026-11-30"
+      "hash": "e1a4275e2bc6fdb5a6a2cdb663a70193bac225dc",
+      "lastmod": "2026-12-06"
     },
     "saison/profis/gameday/2026-10-11-bba-ludwigsburg.html": {
       "hash": "ec65bc74b9fa6dbebf16bb7f4a85e73244bf1dc8",
