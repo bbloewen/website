@@ -156,7 +156,14 @@
       "vorverkaufAb": "2026-11-05",
       "spielberichtUrl": "/saison/profis/gameday/2026-12-06-bg-leitershofen.html",
       "stehplatzBuchbar": false,
-      "livestream": "https://sporteurope.tv/basketball-loewen-erfurt/catl-basketball-loewen-vs-bg-hessing-leitershofen"
+      "livestream": "https://sporteurope.tv/basketball-loewen-erfurt/catl-basketball-loewen-vs-bg-hessing-leitershofen",
+      "ergebnis": "101 : 84",
+      "viertel": [
+        "25 : 12",
+        "25 : 24",
+        "20 : 24",
+        "31 : 24"
+      ]
     },
     {
       "datum": "13.12.2026",
