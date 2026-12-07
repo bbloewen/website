@@ -257,6 +257,19 @@
     },
     {
       "datum": "06.12.2026",
+      "kategorie": "Spielbericht",
+      "tint": "tint-blue",
+      "icon": "trophy",
+      "titel": "101:84 gegen Leitershofen: Basketball Löwen Erfurt feiern deutlichen Heimsieg",
+      "kurztext": "Die Basketball Löwen Erfurt schlagen BG Hessing Leitershofen 101:84, mit 16 Dreiern, 26 Assists und sechs Spielern mit zweistelliger Punktzahl.",
+      "url": "/news/artikel/2026-12-06_profis_101-84-gegen-leitershofen-basketball-loewen-erfurt-feiern-de.html",
+      "bild": "/assets/img/news/305-206465-20261207020157.webp",
+      "topNews": false,
+      "team": "profis",
+      "thumb": "/assets/img/thumbs/news/305-206465-20261207020157.webp"
+    },
+    {
+      "datum": "06.12.2026",
       "kategorie": "Vorbericht",
       "tint": "tint-orange",
       "icon": "calendar",

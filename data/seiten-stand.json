@@ -70,8 +70,8 @@
       "lastmod": "2026-11-02"
     },
     "index.html": {
-      "hash": "0fd6a79c6f47b278e725dc3663e659b0835d0558",
-      "lastmod": "2026-12-06"
+      "hash": "fc5c11eb7016017334dcab16528be102135cea3d",
+      "lastmod": "2026-12-07"
     },
     "kontakt.html": {
       "hash": "bcdee5b2d09949e6743a2841214ca41fc525ff7f",
@@ -86,12 +86,12 @@
       "lastmod": "2026-08-08"
     },
     "news/aktuelles.html": {
-      "hash": "526590725aec71b7f2a016d74e441659644f896b",
-      "lastmod": "2026-12-06"
+      "hash": "511be8d73f972224b6aae390ccd8b0a17673b4af",
+      "lastmod": "2026-12-07"
     },
     "news/artikel/2025-04-22_profis_playoff-heimspiel-freitag.html": {
-      "hash": "8c622cdc96ba7eadf99bbc23870e9a28fe611d47",
-      "lastmod": "2026-12-06"
+      "hash": "e078f963621b8b961fa0792692a4a1e1188e7223",
+      "lastmod": "2026-12-07"
     },
     "news/artikel/2025-04-29_profis_achtelfinale-aus.html": {
       "hash": "c38eb425968ac35de960a97abce9a1fde0a3192a",
@@ -281,9 +281,13 @@
       "hash": "472d2fa7bd99651c41954c9fe7463dcaaa2165fc",
       "lastmod": "2026-11-28"
     },
+    "news/artikel/2026-12-06_profis_101-84-gegen-leitershofen-basketball-loewen-erfurt-feiern-de.html": {
+      "hash": "a3af4b28dce382438ace900c6e74825cadafed3b",
+      "lastmod": "2026-12-07"
+    },
     "news/artikel/2026-12-06_profis_heimspiel-in-der-riethsporthalle-basketball-loewen-erfurt-em.html": {
-      "hash": "8bbde481fcd5735eb88e12e81ac1805bf878e04f",
-      "lastmod": "2026-12-06"
+      "hash": "f43d7ee78bc9aad973a87dd0382770ef38a78875",
+      "lastmod": "2026-12-07"
     },
     "news/newsletter/2026-12_ausgabe-1.html": {
       "hash": "79faa8aa009779faaed3fbde9c54601cd513bc8c",
@@ -334,8 +338,8 @@
       "lastmod": "2026-11-22"
     },
     "saison/profis.html": {
-      "hash": "e1a4275e2bc6fdb5a6a2cdb663a70193bac225dc",
-      "lastmod": "2026-12-06"
+      "hash": "ee1721a5a0925a5e698b866a402b0681b63ca4f0",
+      "lastmod": "2026-12-07"
     },
     "saison/profis/gameday/2026-10-11-bba-ludwigsburg.html": {
       "hash": "ec65bc74b9fa6dbebf16bb7f4a85e73244bf1dc8",
@@ -358,7 +362,7 @@
       "lastmod": "2026-11-24"
     },
     "saison/profis/gameday/2026-12-06-bg-leitershofen.html": {
-      "hash": "cfb56b8dbd003c1e2db54e8a1cffd8791d99e8c8",
+      "hash": "ee27b44a5cbd09acc5bf8750dbcd7d6ac79d28df",
       "lastmod": "2026-12-07"
     },
     "saison/profis/gameday/2026-12-13-tsv-oberhaching-tropics.html": {
