@@ -276,6 +276,37 @@ main#main { background: #fff; color: var(--color-brand-navy); }
 .pf-call-nav button:disabled { opacity: .35; cursor: default; }
 .pf-call-nav button:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
 .pf-call-zahl { font-size: 14px; color: #5b6475; min-width: 48px; text-align: center; }
+/* Folie „Das Löwen-Universum“ (Marko 07.12.2026): Bereiche anklickbar, Detailfolien als Exkurs außerhalb der Zählung */
+.pf-call-innen.pf-call-breit { max-width: 1400px; }
+.pf-uni { display: grid; gap: 18px 28px; align-items: center; }
+@media (min-width: 900px) { .pf-uni { grid-template-columns: 1fr minmax(200px, 280px) 1fr; } }
+.pf-uni-spalte h3 { font-weight: 900; font-size: clamp(15px, 1.6vw, 22px); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+.pf-uni-spalte.l h3 { color: #B55709; }
+.pf-uni-spalte.r h3 { color: #0028AA; }
+.pf-uni-punkt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: none; border: 0; border-radius: 14px; padding: 8px 10px; margin: 0 0 4px; cursor: pointer; color: #00122D; font-family: inherit; }
+.pf-uni-punkt:hover { background: #f3f5fa; }
+.pf-uni-punkt:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
+.pf-uni-punkt img, .pf-uni-punkt .pf-uni-trikot { flex: none; width: clamp(52px, 4.6vw, 76px); height: clamp(52px, 4.6vw, 76px); border-radius: 50%; object-fit: cover; border: 3px solid #E5710B; background: #fff; }
+.pf-uni-spalte.r .pf-uni-punkt img { border-color: #0028AA; }
+.pf-uni-punkt b { display: block; font-weight: 900; font-size: clamp(16px, 1.75vw, 26px); line-height: 1.2; }
+.pf-uni-punkt span.u { display: block; font-weight: 300; font-size: clamp(13px, 1.3vw, 19px); color: #3d4757; line-height: 1.35; }
+.pf-uni-mitte { display: none; position: relative; }
+@media (min-width: 900px) { .pf-uni-mitte { display: block; } }
+.pf-uni-mitte svg { display: block; width: 100%; height: auto; }
+.pf-uni-mitte img { position: absolute; left: 50%; top: 50%; width: 62%; transform: translate(-50%, -50%); }
+.pf-uni-claim { text-align: center; font-weight: 900; font-size: clamp(22px, 2.6vw, 34px); margin: 18px 0 0; }
+.pf-exkurs { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 900px) { .pf-exkurs { grid-template-columns: 1fr 1fr; } }
+.pf-exkurs-bild { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #eef0f4; }
+.pf-exkurs-trikot { display: flex; align-items: center; justify-content: center; }
+.pf-exkurs-trikot svg { width: 60%; height: auto; }
+.pf-exkurs-marke { font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #B55709; margin: 0 0 8px; }
+.pf-exkurs-marke.r { color: #0028AA; }
+.pf-exkurs-fakten { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.pf-exkurs-fakten li { border-left: 4px solid #E5710B; padding: 4px 0 4px 14px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.45; }
+.pf-exkurs-fakten.r li { border-color: #0028AA; }
+.pf-exkurs-zurueck { min-height: 48px; border-radius: 999px; border: 2px solid #00122D; background: #fff; color: #00122D; font: 700 16px 'Lexend', sans-serif; cursor: pointer; padding: 0 20px; }
+.pf-exkurs-zurueck:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -1349,7 +1380,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     dv.appendChild(neu('span', null, (tm.rolle ? tm.rolle + ', ' : '') + 'Basketball Löwen')); p.appendChild(im); p.appendChild(dv); box.appendChild(p);
   }
 
-  // Präsentation im Call: sechs Folien, Pfeiltasten oder Knöpfe, Esc schließt. Zählt keinen Besuch, meldet aber Start und Folien (305 zeigt „x von 6 Folien“).
+  // Präsentation im Call: sieben Folien (die zweite, Löwen-Universum, wird nicht gemeldet), Pfeiltasten oder Knöpfe, Esc schließt. Zählt keinen Besuch, meldet aber Start und Folien (305 zeigt „x von 6 Folien“).
   function callStarten(d, firma) {
     var P = d.paket || {}, b = d.branche || {}, tm = d.termin || {};
     var wrap = neu('div', 'pf-call'); wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Präsentation für ' + firma);
@@ -1360,10 +1391,56 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var aus = neu('button', null, 'Schließen'); aus.type = 'button';
     nav.appendChild(zur); nav.appendChild(zahl); nav.appendChild(vor); nav.appendChild(aus); leiste.appendChild(nav); wrap.appendChild(leiste);
     var h = function (el, s) { var x = neu('h2'); headline(x, s); el.appendChild(x); return x; };
+    // Das Löwen-Universum (Marko 07.12.2026): zweite Folie; jeder Bereich öffnet eine Detailfolie als Exkurs (nicht Teil der 15 Minuten, keine Zählung)
+    var TRIKOT = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6l-14 8 6 12 6-3v35h28V23l6 3 6-12-14-8c-2 5-6 8-12 8S22 11 20 6z" fill="#00122D"/><text x="32" y="46" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="900" font-size="17" fill="#E5710B">16</text></svg>';
+    var UNI = [
+      { s: 'l', bild: '/assets/img/team-prob-kachel.webp', titel: 'Basketball Löwen', unter: 'ProB · BARMER 2. Basketball Bundesliga',
+        h: 'Unsere *Profis*.', fakten: ['Die Profimannschaft spielt in der BARMER 2. Basketball Bundesliga ProB.', 'Ein neu formierter, hungriger Kader in der Saison 2026/27.', 'Mehrere Spieler aus der U19 trainieren und spielen schon parallel im ProB-Team.'] },
+      { s: 'l', bild: '/assets/img/team-damen-offiziell.webp', titel: 'CATL Basketball Löwinnen', unter: 'Regionalliga Südost',
+        h: 'Die *Löwinnen*.', fakten: ['Unser Damenteam spielt in der Regionalliga Südost.', 'Head Coach Wilhelm Sonnenberg, Co-Trainer Silvio Fulsche.', 'Heimspiele mit eigenem Publikum, Saison für Saison mit Kampfgeist.'] },
+      { s: 'l', bild: '/assets/img/team-nbbl-2026-27.webp', titel: 'CATL Basketball Löwen U19', unter: 'NBBL · höchste Nachwuchsliga',
+        h: 'Die *U19*.', fakten: ['Unser Nachwuchs-Flaggschiff in der U19 Bundesliga (NBBL).', 'Die Brücke vom Jugend- in den Profikader: Mehrere Spieler stehen schon im ProB-Team.', 'Kaderbreite durch die Kooperation mit dem BC Erfurt, dem USV Erfurt und BiG Gotha.'] },
+      { s: 'l', trikot: true, titel: 'Basketball Löwen U16', unter: 'in Kooperation mit BiG Gotha · JBBL',
+        h: 'Die *U16*.', fakten: ['Basketball Löwen U16 in Kooperation mit BiG Gotha.', 'Ab der U16 spielen wir zusätzlich in der Jugend-Basketball-Bundesliga (JBBL).', 'Ab der U12 in allen Jahrgängen in der Mitteldeutschen Liga, zertifizierter Nachwuchsstandort seit 2022.'] },
+      { s: 'r', bild: '/assets/img/hero-baskidball-tile.webp', titel: 'BasKIDball', unter: 'Schirmherr Dirk Nowitzki',
+        h: '*BasKIDball*.', fakten: ['Kostenlose, offene Bewegungsangebote für 12- bis 18-Jährige, ohne Anmeldung.', 'Über 2.200 Kontakte pro Jahr mit Kindern und Jugendlichen aus Erfurt.', 'Bundesweit rund 20 Standorte, Schirmherren Dirk Nowitzki und Svenja Brunckhorst.'] },
+      { s: 'r', bild: '/assets/img/hero-sportvernetzt-tile.webp', titel: 'SPORT VERNETZT', unter: 'Mobile Coaches in Kitas und Schulen',
+        h: 'SPORT *VERNETZT*.', fakten: ['Unsere Coaches bringen kostenlosen Sport direkt in Kitas und Grundschulen, für Kinder von 3 bis 10 Jahren.', 'Seit 2023, schon in 5 Erfurter Stadtteilen, mit Jugendamt, KoWo und Stadtsportbund Erfurt.', 'Bundesweite Initiative unter Führung von ALBA BERLIN.'] },
+      { s: 'r', bild: '/assets/img/hero-schulprogramm.webp', titel: 'Löwen Schulprogramm', unter: 'Jede dritte Schule in Erfurt',
+        h: 'Löwen *Schulprogramm*.', fakten: ['Schul-AG als fester wöchentlicher Anlaufpunkt für Basketball.', 'Schultour mit Aktionstagen für alle Schülerinnen und Schüler einer Schule.', 'Über 2.000 Teilnehmende an Erfurter Schulen.'] },
+      { s: 'r', bild: '/assets/img/hero-camps.webp', titel: 'Feriencamps', unter: 'Ganztägig für 7- bis 16-Jährige',
+        h: 'Die *Feriencamps*.', fakten: ['Oster-, Sommer- und Herbstcamp für Kinder und Jugendliche von 7 bis 16 Jahren.', 'Ganztägig von 9 bis 16 Uhr, mit warmem Mittagessen, Ausflug und eigenem Camp-Shirt.', 'Ein Schnupperangebot ohne Vorkenntnisse, Vereinsmitgliedschaft ist keine Voraussetzung.'] },
+      { s: 'r', bild: '/assets/img/hero-waidloewen.webp', titel: 'WAID Löwen', unter: 'Inklusion · Special Olympics',
+        h: 'Die *WAID Löwen*.', fakten: ['Unser Inklusionsteam: Basketball mit und ohne Beeinträchtigung auf einem Feld.', 'Gegründet 2022, seit 2023 in fester Kooperation mit dem Christophoruswerk Erfurt.', 'Gold bei den Nationalen Spielen von Special Olympics.'] }
+    ];
+    function universum(el) {
+      el.classList.add('pf-call-breit'); h(el, 'Das Löwen-*Universum*.'); var g = neu('div', 'pf-uni');
+      var spalte = function (s, titel) { var sp = neu('div', 'pf-uni-spalte ' + s); sp.appendChild(neu('h3', null, titel));
+        UNI.forEach(function (b, n) { if (b.s !== s) return; var k = neu('button', 'pf-uni-punkt'); k.type = 'button'; k.setAttribute('aria-label', b.titel + ': Details zeigen');
+          if (b.trikot) { var t = neu('span', 'pf-uni-trikot'); t.innerHTML = TRIKOT; k.appendChild(t); } else { var im = document.createElement('img'); im.src = b.bild; im.alt = ''; im.loading = 'lazy'; k.appendChild(im); }
+          var tx = neu('span'); tx.appendChild(neu('b', null, b.titel)); tx.appendChild(neu('span', 'u', b.unter)); k.appendChild(tx);
+          k.addEventListener('click', function () { exkurs(n); }); sp.appendChild(k); });
+        return sp; };
+      var mitte = neu('div', 'pf-uni-mitte');
+      mitte.innerHTML = '<svg viewBox="0 0 300 420" aria-hidden="true"><path d="M140 10 A130 200 0 0 0 140 410" fill="none" stroke="#E5710B" stroke-width="9" stroke-linecap="round"/><path d="M160 10 A130 200 0 0 1 160 410" fill="none" stroke="#0028AA" stroke-width="9" stroke-linecap="round"/></svg>';
+      var lg = document.createElement('img'); lg.src = '/assets/logo/loewen-logo-4c.svg'; lg.alt = 'Basketball Löwen'; mitte.appendChild(lg);
+      g.appendChild(spalte('l', 'Leistungssport')); g.appendChild(mitte); g.appendChild(spalte('r', 'Soziale Wirkung')); el.appendChild(g);
+      var c = neu('p', 'pf-uni-claim'); headline(c, 'Ein Verein. *Für Erfurt.*'); el.appendChild(c);
+    }
+    var imExkurs = false;
+    function exkurs(n) {
+      var b = UNI[n]; imExkurs = true; buehne.textContent = ''; var innen = neu('div', 'pf-call-innen pf-call-breit'); var g = neu('div', 'pf-exkurs');
+      if (b.trikot) { var t = neu('div', 'pf-exkurs-bild pf-exkurs-trikot'); t.innerHTML = TRIKOT; g.appendChild(t); } else { var im = document.createElement('img'); im.className = 'pf-exkurs-bild'; im.src = b.bild; im.alt = b.titel; g.appendChild(im); }
+      var tx = neu('div'); tx.appendChild(neu('p', 'pf-exkurs-marke' + (b.s === 'r' ? ' r' : ''), (b.s === 'r' ? 'Soziale Wirkung' : 'Leistungssport') + ' · ' + b.titel));
+      h(tx, b.h); var ul = neu('ul', 'pf-exkurs-fakten' + (b.s === 'r' ? ' r' : '')); b.fakten.forEach(function (f) { ul.appendChild(neu('li', null, f)); }); tx.appendChild(ul);
+      var zb = neu('button', 'pf-exkurs-zurueck', '← Zurück zum Löwen-Universum'); zb.type = 'button'; zb.addEventListener('click', function () { zeige(i); }); tx.appendChild(zb);
+      g.appendChild(tx); innen.appendChild(g); buehne.appendChild(innen); buehne.scrollTop = 0; zahl.textContent = 'Exkurs'; zb.focus();
+    }
     // Kundenpräsentation (Marko 27.11.2026): Lust machen, keine internen Hinweise (keine Rabatt-Sätze, kein Abschlussgeschenk, keine internen Mails)
     var folien = [
       function (el) { h(el, 'So sieht *' + firma + '* bei jedem Heimspiel aus.');
         var bild = document.querySelector('.pf-halle-bild').cloneNode(true); var v = bild.querySelector('.pf-vorschau'); if (v) v.remove(); el.appendChild(bild); },
+      universum,
       function (el) { h(el, 'Darum passt ' + firma + ' zu den *Löwen*.'); var g = neu('div', 'pf-nutzen');
         (b.nutzen || []).slice(0, 4).forEach(function (n, i) { var k = neu('div', 'pf-karte'); var hh = neu('h3'); hh.appendChild(neu('span', null, String(i + 1))); hh.appendChild(document.createTextNode(n.titel || '')); k.appendChild(hh); k.appendChild(neu('p', null, n.text || '')); g.appendChild(k); });
         el.appendChild(g); },
@@ -1378,14 +1455,15 @@ main#main { background: #fff; color: var(--color-brand-navy); }
           .forEach(function (x) { var li = document.createElement('li'); li.appendChild(neu('b', null, x[0])); li.appendChild(document.createTextNode(x[1])); ol.appendChild(li); });
         el.appendChild(ol); }
     ];
+    var MELDUNG = ['f1', null, 'f2', 'f3', 'f4', 'f5', 'f6'];
     var i = 0;
     function zeige(n) {
-      i = Math.max(0, Math.min(folien.length - 1, n)); buehne.textContent = ''; var innen = neu('div', 'pf-call-innen'); folien[i](innen); buehne.appendChild(innen); buehne.scrollTop = 0;
-      meldenCall('call_folie', 'f' + (i + 1));
+      i = Math.max(0, Math.min(folien.length - 1, n)); imExkurs = false; buehne.textContent = ''; var innen = neu('div', 'pf-call-innen'); folien[i](innen); buehne.appendChild(innen); buehne.scrollTop = 0;
+      if (MELDUNG[i]) meldenCall('call_folie', MELDUNG[i]);   // Löwen-Universum zählt nicht mit: 305 zeigt weiter „x von 6 Folien“ (Migration 542)
       zahl.textContent = (i + 1) + ' / ' + folien.length; zur.disabled = i === 0; vor.disabled = i === folien.length - 1; requestAnimationFrame(bandeSetzen);
     }
     var schliessen = function () { wrap.remove(); document.removeEventListener('keydown', taste); document.body.style.overflow = ''; };
-    function taste(e) { if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); zeige(i + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); zeige(i - 1); } else if (e.key === 'Escape') schliessen(); }
+    function taste(e) { if (imExkurs && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { e.preventDefault(); zeige(i); return; } if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); zeige(i + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); zeige(i - 1); } else if (e.key === 'Escape') { if (imExkurs) zeige(i); else schliessen(); } }
     zur.addEventListener('click', function () { zeige(i - 1); }); vor.addEventListener('click', function () { zeige(i + 1); }); aus.addEventListener('click', schliessen);
     document.addEventListener('keydown', taste); document.body.style.overflow = 'hidden'; document.body.appendChild(wrap); meldenCall('call_start'); zeige(0); vor.focus();
   }
