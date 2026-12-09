@@ -1707,7 +1707,8 @@ a.impact-stat:hover { border-color: var(--color-brand-orange); box-shadow: var(-
    läuft der breite H1/Lead-Text (kein Grid-Nachbar wie bei Profis/Spielplan)
    optisch unter das Badge und wird unlesbar. */
 @media (max-width: 599px) {
-  .hero-eyebrow-row ~ h1, .hero-eyebrow-row ~ p.lead { padding-right: 90px; }
+  /* 116 px: Badge ist 80 px Logo + 2 × 14 px Innenabstand = 108 px breit, dazu Luft (09.12.2026: „Die CATL Basketball Löwinnen“ lief unter das RLS-Logo) */
+  .hero-eyebrow-row ~ h1, .hero-eyebrow-row ~ p.lead { padding-right: 116px; }
 }
 /* align-items:center statt flex-end -- die beiden Badges haben unterschiedlich
    viel Innenabstand (.hero-league-badge padding:6px 14px, .hero-badge-plain
