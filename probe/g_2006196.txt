@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:og="http://ogp.me/ns#">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Liveticker</title>
+    <link rel="icon" href="/images/favi.png" type="image/png">
+
+    <meta property="og:title" content="Der 2. Basketball-Bundesliga Liveticker" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="http://live.zweite-basketball-bundesliga.de/images/logoliga.png" />
+    <meta property="og:description" content="Der 2. Basketball-Bundesliga Liveticker" />
+
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/lk.css" rel="stylesheet">
+    <link href="/css/animate.min.css" rel="stylesheet">
+    <link href="/css/print.css" media="print" rel="stylesheet" />
+    <script src="/js/modernizr.min.js"></script>
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+
+    <div class="loading">
+        <div class="loading-container">
+            <div>Liveticker lädt</div>
+        </div>
+    </div>
+    <div class="page-header-small">
+        <div class="container">
+            <table class="info-header-small" style="width: 100%">
+                <tr align="center">
+                    <td width="33%">
+                        <a href="#" target="_blank"><img src="" class="logo-table team-1-img" /></a>
+                        <div class="team-1-caption"></div>
+                    </td>
+                    <td width="34%">
+                        <div>
+                            <h1><span class="s1">0</span> <span class="orange quarter">--</span> <span
+                                    class="s2">0</span></h1>
+                        </div>
+                    </td>
+                    <td width="33%">
+                        <a href="#" target="_blank"><img src="" class="logo-table team-2-img" /></a>
+                        <div class="team-2-caption"></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert alert-danger" id="info" style="display: none"></div>
+        <div class="alert alert-danger" id="status" style="display: none">disconnected, trying to reconnect... Bitte
+            nicht refreshen! Bei Reconnect holen wir die verpassten Daten!</div>
+
+        <div class="page-header">
+            <div class="row text-center logo">
+                <img src="/images/ballside.png" />
+            </div>
+            <i id="help" class="pointer fa fa-question-circle"></i>
+            <i id="settings-icon" class="pointer fa fa-gear"></i>
+            <div id="settings">
+                <div class="row arrow-box">
+                    <div class="col-md-4 notifications">
+                        <div class="page-header">
+                            <i class="fa fa-bell-o"></i> Desktop Notifications
+                        </div>
+                        <table style="width: 100%">
+                            <tr>
+                                <td>Aktivieren</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle" id="notify_active">
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="notify-settings">
+                            <table style="width: 100%">
+                                <tr>
+                                    <td>Ballbesitz</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_jumpball" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sprungball</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_jumpballs" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Freiwurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_ft" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2Punkte Wurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_2p" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3Punkte Wurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_3p" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Foul</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_personalfoul" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Foul Drawn</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_fouldrawn" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Coach Foul</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rebound</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_rebound" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Rebound</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_teamrebound" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Turnover</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_turnover" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Turnover</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_teamturnover" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Steal</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_steal" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Block</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_block" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Timeout</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_timeout" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Spielerwechsel</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="notify_substitution" checked>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-4 sound">
+                        <div class="page-header">
+                            <i class="fa fa-volume-up"></i> Sound abspielen
+                        </div>
+                        <table style="width: 100%">
+                            <tr>
+                                <td>Aktivieren</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle" id="sound_active">
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="sound-settings">
+                            <table style="width: 100%">
+                                <tr>
+                                    <td>Ballbesitz</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_jumpball" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sprungball</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_jumpballs" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Freiwurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_ft" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2Punkte Wurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_2p" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3Punkte Wurf</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_3p" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Foul</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_personalfoul" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Foul Drawn</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_fouldrawn" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Coach Foul</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rebound</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_rebound" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Rebound</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_teamrebound" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Turnover</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_turnover" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Turnover</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_teamturnover" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Steal</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_steal" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Block</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_block" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Timeout</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_timeout" checked>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Spielerwechsel</td>
+                                    <td align="right">
+                                        <input type="checkbox" class="toggle" id="sound_substitution" checked>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-4 filter">
+                        <div class="page-header">
+                            <i class="fa fa-filter"></i> anzuzeigende Events
+                        </div>
+                        <table style="width: 100%">
+                            <tr>
+                                <td>Ballbesitz</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="jumpball"
+                                        id="filter_jumpball" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sprungball</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="jumpballs"
+                                        id="filter_jumpballs" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Freiwurf</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="ft" id="filter_ft"
+                                        checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2Punkte Wurf</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="2p" id="filter_2p"
+                                        checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3Punkte Wurf</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="3p" id="filter_3p"
+                                        checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Foul</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="personalfoul"
+                                        id="filter_personalfoul" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Foul Drawn</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="fouldrawn"
+                                        id="filter_fouldrawn" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Coach Foul</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="coachfoul"
+                                        id="filter_coachfoul" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Rebound</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="rebound"
+                                        id="filter_rebound" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Team Rebound</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="teamrebound"
+                                        id="filter_teamrebound" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Turnover</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="turnover"
+                                        id="filter_turnover" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Team Turnover</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="teamturnover"
+                                        id="filter_teamturnover" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Steal</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="steal" id="filter_steal"
+                                        checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Block</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="block" id="filter_block"
+                                        checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Timeout</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="timeout"
+                                        id="filter_timeout" checked>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Spielerwechsel</td>
+                                <td align="right">
+                                    <input type="checkbox" class="toggle filter" data-filter="substitution"
+                                        id="filter_substitution" checked>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <table class="info-header" style="width: 100%">
+                <tr align="center">
+                    <td width="33%">
+                        <a href="#" target="_blank"><img src="" class="logo-table team-1-img" /></a>
+                    </td>
+                    <td width="34%" rowspan="2">
+                        <div>
+                            <h1 id="quarter" class="quarter">--</h1>
+                        </div>
+                        <div>
+                            <h1><span class="s1">0</span> - <span class="s2">0</span></h1>
+                        </div>
+                    </td>
+                    <td width="33%">
+                        <a href="#" target="_blank"><img src="" class="logo-table team-2-img" /></a>
+                    </td>
+                </tr>
+                <tr align="center">
+                    <td><span class="team-1-caption"></span>
+                    </td>
+                    <td><span class="team-2-caption"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="spielinfo">SpielInfo</div>
+        <div class="livestream" style="display:none">
+            <hr>
+            <a href="#" target="_blank"><img src="/images/livestream.jpg" style="width: 100%" /></a>
+            <hr>
+        </div>
+        <div class="slider-nav-temp text-center">
+            <div><span class="menu-entry slide-0 slider-active" data-slide="0">Play-by-Play</span>
+            </div>
+            <div><span class="menu-entry slide-1" data-slide="1">Team-Stats</span>
+            </div>
+            <div><span class="menu-entry slide-2" data-slide="2">Boxscore</span>
+            </div>
+            <div><span class="menu-entry slide-3" data-slide="3">Spiel-Infos</span></div>
+        </div>
+
+        <div class="clear"></div>
+
+        <div class="slider">
+            <!-- Slider -->
+
+            <!-- Spiel-Infos -->
+            <div id="slide-game-infos">
+                <!-- 2 columns -->
+                <div style="width: 50; float: left;">
+                    <div class="page-header">
+                        <i class="fa fa-info-circle"></i> Sporthalle
+                    </div>
+                    <div class="stadium-content">
+                        <div class="stadium-name">Name</div>
+                        <div class="stadium-adress">Adresse</div>
+                        <div class="stadium-city-zip">Postleitzahl Stadt</div>
+                        <div class="stadium-capacity">Kapazität</div>
+                        <div class="stadium-capacity-seated">davon Sitzplätze</div>
+                        <div class="stadium-image"></div>
+                    </div>
+                </div>
+                <div style="width: 50; float: right;">
+                    <div class="page-header">
+                        <i class="fa fa-info>circle"></i> Schiedsrichter
+                    </div>
+<div
+                        style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;" class="ref1">
+                        <img></img>
+                        <p style="margin:0;color:#333;line-height:1.4;font-size:2rem;align-self: center;"></p>
+                    </div>
+
+                    <div
+                        style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;" class="ref2">
+                        <img></img>
+                        <p style="margin:0;color:#333;line-height:1.4;font-size:2rem;align-self: center;"></p>
+                    </div>
+
+                    <div
+                        style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;" class="ref3">
+                        <img> </img>
+                        <p style="margin:0;color:#333;line-height:1.4;font-size:2rem;align-self: center;"></p>
+                    </div>
+
+                </div>
+
+
+                <!-- Slider -->
+            </div>
+
+            <div id="slide-live">
+                <!-- Live -->
+                <ul class="timeline"></ul>
+            </div>
+            <!-- Live -->
+
+            <div id="slide-stats">
+
+                <!-- Stats -->
+                <div id="scoreChart" style="height: 250px;"></div>
+                <table id="scoreQ" class="ligatable">
+                    <thead>
+                        <tr>
+                            <th style="text-align: center">Q1</th>
+                            <th style="text-align: center">Q2</th>
+                            <th style="text-align: center">Q3</th>
+                            <th style="text-align: center">Q4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="text-align: center">
+                            <td id="score-Q1">-- : --</td>
+                            <td id="score-Q2">-- : --</td>
+                            <td id="score-Q3">-- : --</td>
+                            <td id="score-Q4">-- : --</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="teamChart" style="height: 500px;"></div>
+                <div id="teamRatesChart" style="height: 500px;"></div>
+
+                <table id="team-table" class="ligatable nomobiletable">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th style="text-align: center">
+                                <p class="nomobile">2P-A-R</p>
+                                <p class="mobile">2P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">3P-A-R</p>
+                                <p class="mobile">3P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FG-A-R</p>
+                                <p class="mobile">FG-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FT-A-R</p>
+                                <p class="mobile">FT-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">P</th>
+                            <th style="text-align: center">As</th>
+                            <th style="text-align: center">
+                                <p class="nomobile">RO-RD-RT</p>
+                                <p class="mobile">RO-RD
+                                    <br>RT
+                                </p>
+                            </th>
+                            <th style="text-align: center">F</th>
+                            <th style="text-align: center">BL</th>
+                            <th style="text-align: center">ST</th>
+                            <th style="text-align: center">TO</th>
+                            <th style="text-align: center">EFF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="team-1-stats">
+                            <td class="teamname"></td>
+                            <td style="text-align: center" class="td-2p">0</td>
+                            <td style="text-align: center" class="td-3p">0</td>
+                            <td style="text-align: center" class="td-fg">0</td>
+                            <td style="text-align: center" class="td-ft">0</td>
+                            <td style="text-align: center" class="td-pts">0</td>
+                            <td style="text-align: center" class="td-ass">0</td>
+                            <td style="text-align: center" class="td-reb">0</td>
+                            <td style="text-align: center" class="td-fls">0</td>
+                            <td style="text-align: center" class="td-bl">0</td>
+                            <td style="text-align: center" class="td-st">0</td>
+                            <td style="text-align: center" class="td-to">0</td>
+                            <td style="text-align: center" class="td-eff">0</td>
+                        </tr>
+                        <tr id="team-2-stats">
+                            <td class="teamname"></td>
+                            <td style="text-align: center" class="td-2p">0</td>
+                            <td style="text-align: center" class="td-3p">0</td>
+                            <td style="text-align: center" class="td-fg">0</td>
+                            <td style="text-align: center" class="td-ft">0</td>
+                            <td style="text-align: center" class="td-pts">0</td>
+                            <td style="text-align: center" class="td-ass">0</td>
+                            <td style="text-align: center" class="td-reb">0</td>
+                            <td style="text-align: center" class="td-fls">0</td>
+                            <td style="text-align: center" class="td-bl">0</td>
+                            <td style="text-align: center" class="td-st">0</td>
+                            <td style="text-align: center" class="td-to">0</td>
+                            <td style="text-align: center" class="td-eff">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mobile-table-text text-center"><i class="fa fa-exclamation-triangle"></i> <b>Bitte das Device
+                        quer drehen um ausführliche Statistiken zu erhalten</b>
+                </p>
+            </div>
+            <!-- Stats -->
+
+            <div id="slide-team">
+                <!-- Team -->
+                <i id="print-icon" class="pointer fa fa-print pull-right"></i>
+                <div class="row text-center">
+                    <h1 id="team-1-h1"></h1>
+                </div>
+                <div id="team-1">
+                </div>
+
+                <div class="legend">
+                    <div class="legend-starting5"></div>
+                    <p>Starting 5, <b>P: </b>Points, <b>F: </b>Fouls<span class="legend-table">, <b>Min: </b>Spielzeit,
+                            <b>FT: </b>Free Throw, <b>AS: </b>Assists, <b>RB: </b>Rebounds, <b>BL: </b> Blocks, <b>ST:
+                            </b>Steals, <b>TO: </b>Turnover, <b>EF: </b>Effektivität, <b>*-A-R: </b>Punkteart - Attempts
+                            - Rate,</span> <span style="color:#84bd00">Topscorer</span>
+                    </p>
+                </div>
+                <table id="team-1-table" class="ligatable teamtable nomobiletable">
+                    <thead>
+                        <tr>
+                            <th>Spieler</th>
+                            <th style="text-align: center">Min</th>
+                            <th style="text-align: center">
+                                <p class="nomobile">2P-A-R</p>
+                                <p class="mobile">2P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">3P-A-R</p>
+                                <p class="mobile">3P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FG-A-R</p>
+                                <p class="mobile">FG-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FT-A-R</p>
+                                <p class="mobile">FT-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">P</th>
+                            <th style="text-align: center">AS</th>
+                            <th style="text-align: center" class="td-reb">RB</th>
+                            <th style="text-align: center">F</th>
+                            <th style="text-align: center">BL</th>
+                            <th style="text-align: center">ST</th>
+                            <th style="text-align: center">TO</th>
+                            <th style="text-align: center">EF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                        <tr class="tr-team">
+                            <td>Teamaktionen</td>
+                            <td style="text-align: center" class="td-team-min"></td>
+                            <td style="text-align: center" class="td-team-2p"></td>
+                            <td style="text-align: center" class="td-team-3p"></td>
+                            <td style="text-align: center" class="td-team-fg"></td>
+                            <td style="text-align: center" class="td-team-ft"></td>
+                            <td style="text-align: center" class="td-team-pts"></td>
+                            <td style="text-align: center" class="td-team-ass"></td>
+                            <td style="text-align: center" class="td-team-reb">0</td>
+                            <td style="text-align: center" class="td-team-fls">0</td>
+                            <td style="text-align: center" class="td-team-bl"></td>
+                            <td style="text-align: center" class="td-team-st"></td>
+                            <td style="text-align: center" class="td-team-to">0</td>
+                            <td style="text-align: center" class="td-team-eff"></td>
+                        </tr>
+                        <tr class="tr-sum">
+                            <td>Gesamt</td>
+                            <td style="text-align: center" class="td-sum-min">0</td>
+                            <td style="text-align: center" class="td-sum-2p">0</td>
+                            <td style="text-align: center" class="td-sum-3p">0</td>
+                            <td style="text-align: center" class="td-sum-fg">0</td>
+                            <td style="text-align: center" class="td-sum-ft">0</td>
+                            <td style="text-align: center" class="td-sum-pts">0</td>
+                            <td style="text-align: center" class="td-sum-ass">0</td>
+                            <td style="text-align: center" class="td-sum-reb">0</td>
+                            <td style="text-align: center" class="td-sum-fls">0</td>
+                            <td style="text-align: center" class="td-sum-bl">0</td>
+                            <td style="text-align: center" class="td-sum-st">0</td>
+                            <td style="text-align: center" class="td-sum-to">0</td>
+                            <td style="text-align: center" class="td-sum-eff">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p class="mobile-table-text text-center"><i class="fa fa-exclamation-triangle"></i> <b>Bitte das Device
+                        quer drehen um ausführliche Statistiken zu erhalten</b>
+                </p>
+                <div class="row text-center">
+                    <h1 id="team-2-h1"></h1>
+                </div>
+                <div id="team-2">
+                </div>
+                <div class="legend">
+                    <div class="legend-starting5"></div>
+                    <p>Starting 5, <b>P: </b>Points, <b>F: </b>Fouls<span class="legend-table">, <b>Min: </b>Spielzeit,
+                            <b>FT: </b>Free Throw, <b>AS: </b>Assists, <b>RB: </b>Rebounds, <b>BL: </b> Blocks, <b>ST:
+                            </b>Steals, <b>TO: </b>Turnover, <b>EF: </b>Effektivität, <b>*-A-R: </b>Punkteart - Attempts
+                            - Rate,</span> <span style="color:#84bd00">Topscorer</span>
+                    </p>
+                </div>
+                <table id="team-2-table" class="ligatable teamtable nomobiletable">
+                    <thead>
+                        <tr>
+                            <th>Spieler</th>
+                            <th style="text-align: center">Min</th>
+                            <th style="text-align: center">
+                                <p class="nomobile">2P-A-R</p>
+                                <p class="mobile">2P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">3P-A-R</p>
+                                <p class="mobile">3P-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FG-A-R</p>
+                                <p class="mobile">FG-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">
+                                <p class="nomobile">FT-A-R</p>
+                                <p class="mobile">FT-A
+                                    <br>R
+                                </p>
+                            </th>
+                            <th style="text-align: center">P</th>
+                            <th style="text-align: center">AS</th>
+                            <th style="text-align: center" class="td-reb">RB</th>
+                            <th style="text-align: center">F</th>
+                            <th style="text-align: center">BL</th>
+                            <th style="text-align: center">ST</th>
+                            <th style="text-align: center">TO</th>
+                            <th style="text-align: center">EF</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                        <tr class="tr-team">
+                            <td>Teamaktionen</td>
+                            <td style="text-align: center" class="td-team-min"></td>
+                            <td style="text-align: center" class="td-team-2p"></td>
+                            <td style="text-align: center" class="td-team-3p"></td>
+                            <td style="text-align: center" class="td-team-fg"></td>
+                            <td style="text-align: center" class="td-team-ft"></td>
+                            <td style="text-align: center" class="td-team-pts"></td>
+                            <td style="text-align: center" class="td-team-ass"></td>
+                            <td style="text-align: center" class="td-team-reb">0</td>
+                            <td style="text-align: center" class="td-team-fls">0</td>
+                            <td style="text-align: center" class="td-team-bl"></td>
+                            <td style="text-align: center" class="td-team-st"></td>
+                            <td style="text-align: center" class="td-team-to">0</td>
+                            <td style="text-align: center" class="td-team-eff"></td>
+                        </tr>
+                        <tr class="tr-sum">
+                            <td>Gesamt</td>
+                            <td style="text-align: center" class="td-sum-min">0</td>
+                            <td style="text-align: center" class="td-sum-2p">0</td>
+                            <td style="text-align: center" class="td-sum-3p">0</td>
+                            <td style="text-align: center" class="td-sum-fg">0</td>
+                            <td style="text-align: center" class="td-sum-ft">0</td>
+                            <td style="text-align: center" class="td-sum-pts">0</td>
+                            <td style="text-align: center" class="td-sum-ass">0</td>
+                            <td style="text-align: center" class="td-sum-reb">0</td>
+                            <td style="text-align: center" class="td-sum-fls">0</td>
+                            <td style="text-align: center" class="td-sum-bl">0</td>
+                            <td style="text-align: center" class="td-sum-st">0</td>
+                            <td style="text-align: center" class="td-sum-to">0</td>
+                            <td style="text-align: center" class="td-sum-eff">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p class="mobile-table-text text-center"><i class="fa fa-exclamation-triangle"></i> <b>Bitte das Device
+                        quer drehen um ausführliche Statistiken zu erhalten</b>
+                </p>
+            </div>
+            <!-- Team -->
+             
+
+            <div class="page-footer">
+                <div class="footer-container text-center">
+                    <!--            <a href="https://lionkeen.net" target="_blank" style="position: absolute; left: 10px;"><img src="https://www.lionkeen.net/logo_short.png">-->
+                    </a>
+                    <div id="commercial-container"></div>
+                </div>
+            </div>
+
+            <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+            <script src="/js/jquery.min.js"></script>
+            <script src="/js/bootstrap.min.js"></script>
+            <script src="/js/bootstrap-switch.min.js"></script>
+
+            <script src="/js/slick.min.js"></script>
+            <script src="/js/jquery.scrollUp.js"></script>
+
+            <script src="/js/socket.io.min.js"></script>
+            <!-- Add mousewheel plugin (this is optional) -->
+            <script src="/js/jquery.mousewheel-3.0.6.pack.js"></script>
+            <!-- Add fancyBox main JS and CSS files -->
+            <script src="/js/jquery.fancybox.pack.js"></script>
+            <!-- Add Button helper (this is optional) -->
+            <script src="/js/helpers/jquery.fancybox-buttons.js?v=1.0.5"></script>
+            <!-- Add Media helper (this is optional) -->
+            <script src="/js/helpers/jquery.fancybox-media.js?v=1.0.6"></script>
+
+            <script src="/js/highcharts.js"></script>
+            <script src="/js/notify.min.js"></script>
+
+            <script src="/js/jquery.tablesorter.min.js"></script>
+            <script src="/js/wow.min.js"></script>
+            <script src="/js/animation.js"></script>
+            <script src="/js/lk.js"></script>
+
+            <script>
+                var gaProperty = 'UA-51769959-3';
+                var disableStr = 'ga-disable-' + gaProperty;
+                if (document.cookie.indexOf(disableStr + '=true') > -1) {
+                    window[disableStr] = true;
+                }
+                function gaOptout() {
+                    document.cookie = disableStr + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+                    window[disableStr] = true;
+                    alert('Das Tracking durch Google Analytics wurde in Ihrem Browser für diese Website deaktiviert.');
+                }
+            </script>
+            <script async src="https://www.googletagmanager.com/gtag/js?id=UA-51769959-3"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'UA-51769959-3', { 'anonymize_ip': true });
+            </script>
+</body>
+
+</html>
