@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var TEAM_LABELS = {
     'U8mix und jünger': 'U8 mixed',
+    'U8mix': 'U8 mixed',
     'U9mix': 'U9 mixed',
     'U10mix': 'U10 mixed',
     'U10mix und jünger': 'U10 mixed',
@@ -31,6 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
      Unterschied zur ausgeschriebenen Form in den Kacheln (TEAM_LABELS). */
   var TEAM_KEY = {
     'U8mix und jünger': 'U8mix',
+    'U8mix': 'U8mix',
     'U9mix': 'U9mix',
     'U10mix': 'U10mix',
     'U10mix und jünger': 'U10mix',
@@ -122,6 +124,9 @@ document.addEventListener('DOMContentLoaded', function () {
     'Bukarester Straße': 'Regelschule An der Geraue, Bukarester Straße 3, 99091 Erfurt',
     'Südparkhalle': 'Südparkhalle, Johann-Sebastian-Bach-Straße 7, 99096 Erfurt',
     'Riethsporthalle (Feld 1)': 'Riethsporthalle, Essener Straße 20, 99089 Erfurt',
+    'Riethsporthalle (Feld 2)': 'Riethsporthalle, Essener Straße 20, 99089 Erfurt',
+    'Bukarester Straße (Feld 1)': 'Regelschule An der Geraue, Bukarester Straße 3, 99091 Erfurt',
+    'Südparkhalle (Feld 1+2)': 'Südparkhalle, Johann-Sebastian-Bach-Straße 7, 99096 Erfurt',
     'Ullrich-von-Hutten-Schule': 'Turnhalle Ullrich-von-Hutten-Schule, Grünstraße 9, 99084 Erfurt',
     'Domsporthalle': 'Domsporthalle, Domstraße 1C, 99084 Erfurt',
     /* Seit 01.09.2026 durch USV dazugekommen (Ausweichhallen waehrend der Sanierung
