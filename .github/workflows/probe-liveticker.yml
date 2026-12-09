@@ -1,4 +1,4 @@
-# Temporär (Idee 10, 09.12.2026): Rohdaten eines Spiels aus dem Liga-Liveticker holen, um das Format der Spielerwerte zu sehen. Wird wieder gelöscht.
+# Temporär (Idee 10, 09.12.2026): echter Abruf der Spielerstatistik. Wird wieder gelöscht.
 name: Probe Liveticker
 on:
   push:
@@ -11,22 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p probe
-          python3 - <<'PY'
-          import json, urllib.request
-          B = "https://live.2basketballbundesliga.de"
-          def h(u, d=None):
-              r = urllib.request.Request(u, data=d, headers={"User-Agent": "loewen-website/1.0", "Content-Type": "text/plain;charset=UTF-8"})
-              return urllib.request.urlopen(r, timeout=35).read().decode("utf-8")
-          sp = "2006196"
-          open("probe/init.json", "w").write(h(f"{B}/init/{sp}"))
-          url = f"{B}/socket.io/?game={sp}&EIO=4&transport=polling"
-          sid = json.loads(h(url)[1:])["sid"]; us = f"{url}&sid={sid}"
-          h(us, b"40"); h(us); h(us, f'42["history","{sp}"]'.encode())
-          open("probe/history.txt", "w").write(h(us))
-          for p in ["/games.jsn", f"/g/{sp}"]:
-              try: open("probe/" + p.strip("/").replace("/", "_") + ".txt", "w").write(h(B + p)[:200000])
-              except Exception as e: open("probe/fehler.txt", "a").write(p + " " + str(e) + "\n")
-          PY
+          python3 tools/build-spielerstatistik.py
+          python3 tools/build-spielerseiten.py
           git config user.name "probe"; git config user.email "probe@users.noreply.github.com"
-          git add probe && git commit -m "Probe Liveticker Rohdaten" && git push
+          git add -A data saison && git commit -m "Probe: echter Abruf" && git push

@@ -47,6 +47,8 @@ REPO = Path(__file__).resolve().parent.parent
 DATEN = REPO / "data" / "kader-profis.json"
 VORLAGE = REPO / "saison" / "profis.html"
 ZIELORDNER = REPO / "saison" / "profis" / "spieler"
+# Seit 09.12.2026 (Idee 10, André): Saisonwerte aus dem Liga-Liveticker, erzeugt von tools/build-spielerstatistik.py
+STATISTIK = REPO / "data" / "spielerstatistik.json"
 START = "<!--KADER:auto-->"
 END = "<!--/KADER:auto-->"
 
@@ -116,7 +118,58 @@ def beschreibung(s):
     return text
 
 
-def inhalt(s):
+def statistik_laden():
+    try:
+        return json.loads(STATISTIK.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def de(x, stellen=1):
+    return f"{x:.{stellen}f}".replace(".", ",")
+
+
+def datum_de(iso):
+    j, m, t = iso.split("-")
+    return f"{t}.{m}.{j}"
+
+
+def statistik(s, st):
+    """Kasten „Saison 2026/27“: Schnitt je Spiel, Wurfquoten und die letzten fünf Spiele."""
+    spiele = (st.get("spieler") or {}).get(s["slug"]) or []
+    if not spiele:
+        return ""
+    n = len(spiele)
+    summe = {k: sum(g[k] for g in spiele) for k in ("sek", "pkt", "reb", "ast", "stl", "blk", "ftm", "fta", "zm", "za", "dm", "da")}
+
+    def quote(t, v):
+        return f'{round(100 * summe[t] / summe[v])} %<span class="stat-klein">{summe[t]}/{summe[v]}</span>' if summe[v] else "–"
+    werte = [("Spiele", str(n)), ("Minuten", de(summe["sek"] / 60 / n)), ("Punkte", de(summe["pkt"] / n)),
+             ("Rebounds", de(summe["reb"] / n)), ("Assists", de(summe["ast"] / n)), ("Steals", de(summe["stl"] / n)),
+             ("Zweier", quote("zm", "za")), ("Dreier", quote("dm", "da")), ("Freiwürfe", quote("ftm", "fta"))]
+    kacheln = "".join(f'<div><dt>{t}</dt><dd>{w}</dd></div>' for t, w in werte)
+    zeilen = ""
+    for g in reversed(spiele[-5:]):
+        e = g.get("endstand")
+        erg = (f'{"S" if e[0] > e[1] else "N"} {e[0]}:{e[1]}' if e else "–")
+        zeilen += (f'<tr><td>{datum_de(g["datum"])}</td><td>{"" if g["heim"] else "@ "}{esc(g["gegner"])}</td>'
+                   f'<td><a href="{esc(g["quelle"])}" target="_blank" rel="noopener">{erg}</a></td>'
+                   f'<td class="zahl">{round(g["sek"] / 60)}</td><td class="zahl">{g["pkt"]}</td>'
+                   f'<td class="zahl">{g["reb"]}</td><td class="zahl">{g["ast"]}</td></tr>')
+    return f'''
+        <section class="spieler-statistik" aria-labelledby="stat-h">
+          <h2 class="t-h3" id="stat-h">Saison {esc(st.get("saison", ""))}</h2>
+          <p class="t-body-sm" style="color:var(--text-secondary)">Durchschnitt je Spiel in der ProB, Wurfquoten über die ganze Saison.</p>
+          <dl class="spieler-kennzahlen">{kacheln}</dl>
+          <h3 class="t-h4">Letzte Spiele</h3>
+          <div class="tabelle-scroll"><table class="spieler-spiele"><caption class="sr-only">Die letzten Spiele von {esc(s["name"])}</caption>
+            <thead><tr><th scope="col">Datum</th><th scope="col">Gegner</th><th scope="col">Ergebnis</th><th scope="col" class="zahl">Min</th><th scope="col" class="zahl">Pkt</th><th scope="col" class="zahl">Reb</th><th scope="col" class="zahl">Ast</th></tr></thead>
+            <tbody>{zeilen}</tbody></table></div>
+          <p class="t-body-sm stat-quelle">Quelle: Boxscores im Liveticker der 2. Basketball Bundesliga, {n} Spiel{"" if n == 1 else "e"} mit Einsatz, Stand {datum_de(st["stand"]) if st.get("stand") else "–"}.</p>
+        </section>'''
+
+
+def inhalt(s, st=None):
     fotos = (f'<img src="{esc(s["foto"])}" width="{s["fotoBreite"]}" height="{s["fotoHoehe"]}" '
              f'alt="{esc(s["name"])}" class="spieler-portraet" />')
     if s.get("aktionsfoto"):
@@ -133,12 +186,12 @@ def inhalt(s):
         <h1 class="t-h1">{esc(s["name"])}</h1>
         <p class="t-body" style="color:var(--text-secondary)">{esc(s["position"])} · {esc(s["groesse"])} · Nummer {s["nr"]} der Basketball Löwen Erfurt in der BARMER 2. Basketball Bundesliga ProB.</p>
         <div class="spieler-fotos">{fotos}</div>
-        <ul class="panini-steckbrief spieler-daten">{daten}</ul>
+        <ul class="panini-steckbrief spieler-daten">{daten}</ul>{statistik(s, st or {})}
         <p class="t-body"><a href="/saison/profis.html">Zurück zum Kader</a> · <a href="/saison/spielplan.html">Spielplan und Heimspiele</a> · <a href="/saison/profis/gameday/">Game Day</a></p>
       </div>'''
 
 
-def seite(s, vorlage):
+def seite(s, vorlage, st=None):
     t = vorlage
     t = re.sub(r"<title>.*?</title>", f"<title>{esc(titel(s))}</title>", t, count=1, flags=re.S)
     t = re.sub(r'(<meta name="description" content=")(.*?)(")',
@@ -148,7 +201,7 @@ def seite(s, vorlage):
     # Canonicals der Profiseite auf der Spielerseite stehen bleiben.
     t = re.sub(r"<!-- SEO:auto START.*?<!-- SEO:auto END -->\n", "", t, flags=re.S)
     neu, n = re.subn(r"<main id=\"main\">.*?</main>",
-                     lambda m: f'<main id="main">\n  <section class="section">\n      {inhalt(s)}\n  </section>\n  </main>',
+                     lambda m: f'<main id="main">\n  <section class="section">\n      {inhalt(s, st)}\n  </section>\n  </main>',
                      t, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("saison/profis.html: <main> nicht gefunden — Vorlage umgebaut?")
@@ -185,6 +238,7 @@ def main():
         vorlage = profis_neu
 
     # 2. Einzelseiten
+    st = statistik_laden()
     ZIELORDNER.mkdir(parents=True, exist_ok=True)
     geschrieben = unveraendert = uebersprungen = geloescht = 0
     for s in spieler:
@@ -199,7 +253,7 @@ def main():
                     weg.unlink()
             continue
         ziel = ZIELORDNER / f'{s["slug"]}.html'
-        neu = seite(s, vorlage)
+        neu = seite(s, vorlage, st)
         alt = ziel.read_text(encoding="utf-8") if ziel.exists() else None
         if alt == neu:
             unveraendert += 1
