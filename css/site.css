@@ -3417,3 +3417,21 @@ a.training-group-header:hover { color: var(--color-brand-orange); }
 /* Liveticker- und Livestream-Zeile im Game-Day-Hero (tools/build-gameday-hub.py). */
 .hero-live-links { margin: 10px 0 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 15px; }
 .hero-live-links a { display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: underline; }
+
+/* Saisonstatistik auf den Spielerseiten (tools/build-spielerseiten.py, Daten aus tools/build-spielerstatistik.py, Idee 10 vom 04.12.2026). */
+.spieler-statistik { margin: 8px 0 28px; }
+.spieler-kennzahlen { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 16px 0 24px; }
+.spieler-kennzahlen > div { background: var(--color-blue-50); border-radius: 12px; padding: 12px 14px; }
+.spieler-kennzahlen dt { font-size: 13px; color: var(--text-secondary); }
+.spieler-kennzahlen dd { margin: 2px 0 0; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spieler-kennzahlen .stat-klein { display: block; font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+.spieler-statistik .tabelle-scroll { overflow-x: auto; }
+.spieler-spiele { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+.spieler-spiele th, .spieler-spiele td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle, #e5e7eb); white-space: nowrap; }
+.spieler-spiele .zahl { text-align: right; font-variant-numeric: tabular-nums; }
+.stat-quelle { color: var(--text-secondary); margin-top: 10px; }
+@media (max-width: 599px) {
+  .spieler-kennzahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .spieler-kennzahlen > div { padding: 10px; }
+  .spieler-kennzahlen dd { font-size: 20px; }
+}
