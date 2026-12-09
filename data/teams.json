@@ -33,7 +33,6 @@
       { "name": "Silvio Fulsche", "rolle": "Co-Trainer" }
     ],
     "kader": [
-      { "nr": 0, "name": "Nora Kirschstein", "position": "SF", "groesse": "173 cm" },
       { "nr": 2, "name": "Jennifer Petry", "position": "PG", "groesse": "167 cm" },
       { "nr": 3, "name": "Lilly Feistkorn", "position": "SF", "groesse": "179 cm" },
       { "nr": 5, "name": "Josefine Kurz", "position": "PG", "groesse": "170 cm" },

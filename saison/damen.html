@@ -44,6 +44,16 @@
 <!-- SEO:auto END -->
 <style>
 /* Kader und Trainerteam als schlichte Liste (19.10.2026): nur Nummer, Name, Position, keine Foto-/Steckbrief-Platzhalter. */
+/* Seit 09.12.2026 (Idee 7, André: „noch keine Bilder“): Spielerinnen als Karten mit Porträt (Fotos vom Januar 2026), ohne Foto das Löwen-Logo. Trainerteam bleibt Liste. */
+.loewinnen-karten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.loewin { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+.loewin-foto { margin: 0; aspect-ratio: 4 / 5; background: linear-gradient(180deg, #f3f5f9, #e8ecf1); }
+.loewin-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.loewin-platzhalter { display: grid; place-items: center; }
+.loewin-platzhalter img { width: 40%; height: auto; opacity: .35; }
+.loewin-info { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+@media (max-width: 899px) { .loewinnen-karten { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 599px) { .loewinnen-karten { grid-template-columns: repeat(2, 1fr); gap: 10px; } .loewin-info { padding: 10px; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 2px; align-items: baseline; } .loewin .kader-nr { font-size: 18px; grid-row: span 2; } .loewin .kader-name { font-size: 14px; line-height: 1.25; } .loewin .kader-pos { font-size: 12px; } }
 .kader-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .kader-liste-trainer { grid-template-columns: repeat(auto-fit, minmax(270px, 330px)); justify-content: center; }
 .kader-zeile { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 18px; }
@@ -324,24 +334,23 @@
           <h2 class="t-h2">Die Mannschaft der Saison 2026/2027</h2>
         </div>
       </div>
-      <ul class="kader-liste">
-        <li class="kader-zeile"><span class="kader-nr">0</span><span class="kader-name">Nora Kirschstein</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">2</span><span class="kader-name">Jennifer Petry</span><span class="kader-pos">PG</span></li>
-        <li class="kader-zeile"><span class="kader-nr">3</span><span class="kader-name">Lilly Feistkorn</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">5</span><span class="kader-name">Josefine Kurz</span><span class="kader-pos">PG</span></li>
-        <li class="kader-zeile"><span class="kader-nr">6</span><span class="kader-name">Ina Elsner</span><span class="kader-pos">PG/SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">8</span><span class="kader-name">Miriam Haselmann</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">9</span><span class="kader-name">Ronja Klein</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">10</span><span class="kader-name">Theresia Piszczan</span><span class="kader-pos">C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">11</span><span class="kader-name">Lilly Lukow</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">12</span><span class="kader-name">Antonieta Schönau</span><span class="kader-pos">PF/C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">13</span><span class="kader-name">Anna Metzdorf</span><span class="kader-pos">PF/C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">14</span><span class="kader-name">Constanze Sakriß</span><span class="kader-pos">C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">15</span><span class="kader-name">Johanna Baum</span><span class="kader-pos">PF/C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">21</span><span class="kader-name">Jill Brand</span><span class="kader-pos">SF/PF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">22</span><span class="kader-name">Victoria Baum</span><span class="kader-pos">PF/C</span></li>
-        <li class="kader-zeile"><span class="kader-nr">76</span><span class="kader-name">Amy Striehn</span><span class="kader-pos">SF</span></li>
-        <li class="kader-zeile"><span class="kader-nr">90</span><span class="kader-name">Juliane Krüger</span><span class="kader-pos">SF</span></li>
+      <ul class="loewinnen-karten">
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/jennifer-petry.webp" width="480" height="600" alt="Jennifer Petry, Nummer 2 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">2</span><span class="kader-name">Jennifer Petry</span><span class="kader-pos">PG</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/lilly-feistkorn.webp" width="480" height="600" alt="Lilly Feistkorn, Nummer 3 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">3</span><span class="kader-name">Lilly Feistkorn</span><span class="kader-pos">SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/josefine-kurz.webp" width="480" height="600" alt="Josefine Kurz, Nummer 5 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">5</span><span class="kader-name">Josefine Kurz</span><span class="kader-pos">PG</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/ina-elsner.webp" width="480" height="600" alt="Ina Elsner, Nummer 6 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">6</span><span class="kader-name">Ina Elsner</span><span class="kader-pos">PG/SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/miriam-haselmann.webp" width="480" height="600" alt="Miriam Haselmann, Nummer 8 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">8</span><span class="kader-name">Miriam Haselmann</span><span class="kader-pos">SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/ronja-klein.webp" width="480" height="600" alt="Ronja Klein, Nummer 9 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">9</span><span class="kader-name">Ronja Klein</span><span class="kader-pos">SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/theresia-piszczan.webp" width="480" height="600" alt="Theresia Piszczan, Nummer 10 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">10</span><span class="kader-name">Theresia Piszczan</span><span class="kader-pos">C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/lilly-lukow.webp" width="480" height="600" alt="Lilly Lukow, Nummer 11 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">11</span><span class="kader-name">Lilly Lukow</span><span class="kader-pos">SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/antonieta-schoenau.webp" width="480" height="600" alt="Antonieta Schönau, Nummer 12 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">12</span><span class="kader-name">Antonieta Schönau</span><span class="kader-pos">PF/C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/anna-metzdorf.webp" width="480" height="600" alt="Anna Metzdorf, Nummer 13 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">13</span><span class="kader-name">Anna Metzdorf</span><span class="kader-pos">PF/C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto loewin-platzhalter"><img src="/assets/logo/loewen-logo-4c.svg" width="96" height="96" alt="" loading="lazy" /></figure><div class="loewin-info"><span class="kader-nr">14</span><span class="kader-name">Constanze Sakriß</span><span class="kader-pos">C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/johanna-baum.webp" width="480" height="600" alt="Johanna Baum, Nummer 15 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">15</span><span class="kader-name">Johanna Baum</span><span class="kader-pos">PF/C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/jill-brand.webp" width="480" height="600" alt="Jill Brand, Nummer 21 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">21</span><span class="kader-name">Jill Brand</span><span class="kader-pos">SF/PF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/victoria-baum.webp" width="480" height="600" alt="Victoria Baum, Nummer 22 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">22</span><span class="kader-name">Victoria Baum</span><span class="kader-pos">PF/C</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/amy-striehn.webp" width="480" height="600" alt="Amy Striehn, Nummer 76 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">76</span><span class="kader-name">Amy Striehn</span><span class="kader-pos">SF</span></div></li>
+        <li class="loewin"><figure class="loewin-foto"><img src="/assets/img/damen/juliane-krueger.webp" width="480" height="600" alt="Juliane Krüger, Nummer 90 der CATL Basketball Löwinnen" loading="lazy" decoding="async" /></figure><div class="loewin-info"><span class="kader-nr">90</span><span class="kader-name">Juliane Krüger</span><span class="kader-pos">SF</span></div></li>
       </ul>
     </div>
   </section>
