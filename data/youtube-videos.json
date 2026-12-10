@@ -1,7 +1,28 @@
 {
   "channelUrl": "https://www.youtube.com/channel/UCKV_um0lxsTkidR1Gaazlvw",
-  "updatedAt": "2026-12-09T07:20:42.452+01:00",
+  "updatedAt": "2026-12-10T07:20:42.419+01:00",
   "videos": [
+    {
+      "id": "kXvDMWiVHsM",
+      "title": "Warum ich auf dem Feld so laut bin #basketballlöwen #podcast #erfurt #prob #basketball #tipoff",
+      "url": "https://www.youtube.com/watch?v=kXvDMWiVHsM",
+      "thumbnail": "https://i.ytimg.com/vi/kXvDMWiVHsM/mqdefault.jpg",
+      "publishedAt": "2026-12-09T16:46:50Z"
+    },
+    {
+      "id": "zlP0G-cdXos",
+      "title": "Woran du einen Leistungssportler erkennst #basketballlöwen #erfurt #prob #podcast",
+      "url": "https://www.youtube.com/watch?v=zlP0G-cdXos",
+      "thumbnail": "https://i.ytimg.com/vi/zlP0G-cdXos/mqdefault.jpg",
+      "publishedAt": "2026-12-09T16:43:56Z"
+    },
+    {
+      "id": "LLdRef6x5cg",
+      "title": "Mit 14 aussortiert, heute Profi",
+      "url": "https://www.youtube.com/watch?v=LLdRef6x5cg",
+      "thumbnail": "https://i.ytimg.com/vi/LLdRef6x5cg/mqdefault.jpg",
+      "publishedAt": "2026-12-09T16:33:10Z"
+    },
     {
       "id": "1ISaEGxAZjo",
       "title": "Gamecast #2: Raus aus dem Keller, und warum Samuel die 53 trägt",
@@ -10,32 +31,11 @@
       "publishedAt": "2026-12-08T15:17:50Z"
     },
     {
-      "id": "1X9RB8Xd7LI",
-      "title": "Musa & Léonar beim SWE Basketballcamp 2026",
-      "url": "https://www.youtube.com/watch?v=1X9RB8Xd7LI",
-      "thumbnail": "https://i.ytimg.com/vi/1X9RB8Xd7LI/mqdefault.jpg",
-      "publishedAt": "2026-07-06T19:03:31Z"
-    },
-    {
-      "id": "SRrVEpqkHVc",
-      "title": "SEASON REVIEW PART 5 | Saison 2025/26",
-      "url": "https://www.youtube.com/watch?v=SRrVEpqkHVc",
-      "thumbnail": "https://i.ytimg.com/vi/SRrVEpqkHVc/mqdefault.jpg",
-      "publishedAt": "2026-06-05T22:00:28Z"
-    },
-    {
-      "id": "lZa_L2_X8RE",
-      "title": "SEASON REVIEW PART 4 | Saison 2025/26",
-      "url": "https://www.youtube.com/watch?v=lZa_L2_X8RE",
-      "thumbnail": "https://i.ytimg.com/vi/lZa_L2_X8RE/mqdefault.jpg",
-      "publishedAt": "2026-06-05T13:00:31Z"
-    },
-    {
-      "id": "fEhW6OVRlb4",
-      "title": "SEASON REVIEW PART 3 | Saison 2025/26",
-      "url": "https://www.youtube.com/watch?v=fEhW6OVRlb4",
-      "thumbnail": "https://i.ytimg.com/vi/fEhW6OVRlb4/mqdefault.jpg",
-      "publishedAt": "2026-06-05T07:54:37Z"
+      "id": "Yj2l_JO5SKY",
+      "title": "Gamecast #2: Raus aus dem Keller, und warum Samuel die 53 trägt",
+      "url": "https://www.youtube.com/watch?v=Yj2l_JO5SKY",
+      "thumbnail": "https://i.ytimg.com/vi/Yj2l_JO5SKY/mqdefault.jpg",
+      "publishedAt": "2026-12-08T15:03:44Z"
     }
   ]
 }
