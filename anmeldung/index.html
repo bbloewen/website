@@ -39,8 +39,13 @@ window.goatcounter = { path: function (p) {
 <meta name="robots" content="noindex, nofollow, noai, noimageai" />
 <!-- SEO:auto END -->
 <style>
-#an-anzahl-feld[hidden], #an-team-feld[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
+#an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
 .an-infozeile { display: flex; gap: 6px; align-items: baseline; }
+  #an-gastgeber { margin-bottom: 18px; }
+  .an-begl { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 4px; margin: 0 0 12px; }
+  .an-begl legend { padding: 0 6px; font-weight: 600; }
+  .an-begl-weg { font-size: 13px; }
+  #an-begleitung { margin: 4px 0 16px; }
 </style>
 </head>
 <body>
@@ -251,6 +256,7 @@ window.goatcounter = { path: function (p) {
   <section class="hero-photo hero-firmenevent hero-static" id="an-hero" style="--hero-photo-url: url('/assets/img/hero-community-events.webp')">
     <div class="container cc-hero-grid">
       <div class="cc-hero-intro">
+        <div id="an-gastgeber" hidden></div>
         <h1 id="an-titel">Anmeldung</h1>
         <p class="lead" id="an-text"></p>
       </div>
@@ -299,15 +305,23 @@ window.goatcounter = { path: function (p) {
               <input type="text" id="cc-nachname" name="nachname" autocomplete="family-name" required />
             </div>
           </div>
-          <div class="cc-row">
-            <div class="field">
-              <label for="cc-mail">E-Mail *</label>
-              <input type="email" id="cc-mail" name="email" autocomplete="email" required />
-            </div>
-            <div class="field">
-              <label for="cc-tel">Telefon</label>
-              <input type="tel" id="cc-tel" name="telefon" autocomplete="tel" />
-            </div>
+          <!-- E-Mail und Telefon untereinander (Marko 10.12.2026) -->
+          <div class="field">
+            <label for="cc-mail">E-Mail *</label>
+            <input type="email" id="cc-mail" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="cc-tel">Telefon</label>
+            <input type="tel" id="cc-tel" name="telefon" autocomplete="tel" />
+          </div>
+          <div class="field" id="an-firma-feld" hidden>
+            <label for="cc-firma">Firma</label>
+            <input type="text" id="cc-firma" name="firma" maxlength="120" autocomplete="organization" />
+          </div>
+          <div id="an-felder"></div>
+          <div id="an-begleitung" hidden>
+            <div id="an-begl-liste"></div>
+            <button type="button" class="btn btn-outline-orange btn-sm" id="an-begl-neu">+ Begleitperson</button>
           </div>
           <div class="field" id="an-anzahl-feld" hidden>
             <label for="cc-personen">Personen im Team *</label>
@@ -322,6 +336,17 @@ window.goatcounter = { path: function (p) {
           <p class="cc-form-hint cc-form-help">Fragen? Schreib uns über die <a href="/kontakt.html">Kontaktseite</a>.</p>
         </form>
       </div>
+    </div>
+  </section>
+
+  <!-- Fragen & Antworten je Veranstaltung (Migration 911), Aufbau wie auf den Firmen-Event-Seiten -->
+  <section class="section bg-subtle" id="an-faq-bereich" hidden>
+    <div class="container cc-faq-wrap">
+      <div>
+        <span class="eyebrow">Häufige Fragen</span>
+        <h2 class="t-h2 mb-5">Alles Wichtige zur Anmeldung</h2>
+      </div>
+      <div class="cc-faq" id="an-faq"></div>
     </div>
   </section>
 </main>
@@ -495,6 +520,7 @@ window.goatcounter = { path: function (p) {
     }
     $('an-offen').textContent = d.offen_fuer || '';
     $('an-ueberblick').hidden = false;
+    landingpage(d);
     if (!d.offen) { zu('Der Anmeldeschluss war ' + tag(d.schluss) + '. Wenn du noch dabei sein möchtest, melde dich über unsere Kontaktseite.'); return; }
     var team = d.anmeldung === 'team';
     $('an-team-feld').hidden = !team; $('cc-team').required = team;
@@ -512,12 +538,81 @@ window.goatcounter = { path: function (p) {
     zeige('form');
   }).catch(function () { zu('Die Anmeldung konnte nicht geladen werden. Bitte versuche es später noch einmal.'); });
 
+  /* Landingpage je Veranstaltung (Migration 911, Marko 10.12.2026): Gastgeber, Fragen & Antworten, Firma, Zusatzfelder, Begleitpersonen. */
+  var LP = {}, BEGL_MAX = 0;
+  function el(tag, attrs, text) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
+  function ersetze(t, d) {
+    var w = { datum: tag(d.datum), beginn: d.beginn || '', ende: d.ende || '', ort: d.ort || '', schluss: tag(d.schluss), begleitung_max: String(BEGL_MAX) };
+    return String(t || '').replace(/\{(datum|beginn|ende|ort|schluss|begleitung_max)\}/g, function (m, k) { return w[k]; });
+  }
+  function landingpage(d) {
+    LP = d.landingpage || {}; BEGL_MAX = Math.max(0, Math.min(10, Number(LP.begleitung_max) || 0));
+    var g = LP.gastgeber || {}, box = $('an-gastgeber');
+    if (/^https:\/\//.test(g.bild || '') && (g.art === 'logo' || g.art === 'foto')) {
+      var bild = el('img', { src: g.bild, alt: g.name || 'Gastgeber' });
+      var label = el('span', { 'class': 'cc-sponsor-label' }, g.text || (g.art === 'logo' ? 'Eingeladen von' : 'Persönliche Einladung von'));
+      var k;
+      if (g.art === 'logo') { k = el('div', { 'class': 'cc-sponsor', style: '--cc-logo-hoehe:28px' }); k.appendChild(label); k.appendChild(bild); }
+      else { bild.width = 56; bild.height = 56; k = el('div', { 'class': 'fe-person' }); var sp = el('span'); sp.appendChild(label); if (g.name) sp.appendChild(el('strong', {}, g.name)); k.appendChild(bild); k.appendChild(sp); }
+      box.appendChild(k); box.hidden = false;
+    } else if (g.text) { box.appendChild(el('span', { 'class': 'eyebrow' }, g.text)); box.hidden = false; }
+    var faq = (LP.faq || []).filter(function (q) { return q && q.f && q.a; });
+    faq.forEach(function (q) {
+      var det = el('details'); det.appendChild(el('summary', {}, ersetze(q.f, d)));
+      String(ersetze(q.a, d)).split(/\n\s*\n/).forEach(function (abs) { det.appendChild(el('p', { 'class': 't-body' }, abs.trim())); });
+      $('an-faq').appendChild(det);
+    });
+    $('an-faq-bereich').hidden = !faq.length;
+    $('an-firma-feld').hidden = !LP.firma;
+    (LP.felder || []).forEach(function (f) {
+      var id = 'an-f-' + f.id, box = el('div', { 'class': 'field' }), lab = el('label', { 'for': id }, f.label + (f.pflicht ? ' *' : '')), eing;
+      if (f.typ === 'auswahl' || f.typ === 'janein') {
+        eing = el('select', { id: id, 'data-feld': f.id });
+        eing.appendChild(el('option', { value: '' }, 'bitte wählen'));
+        (f.typ === 'janein' ? [['ja', 'Ja'], ['nein', 'Nein']] : (f.optionen || []).map(function (o) { return [o, o]; }))
+          .forEach(function (o) { eing.appendChild(el('option', { value: o[0] }, o[1])); });
+      } else {
+        eing = el('input', { id: id, 'data-feld': f.id, type: f.typ === 'datum' ? 'date' : f.typ === 'zahl' ? 'number' : 'text', maxlength: '300' });
+        if (f.typ === 'datum') { eing.setAttribute('min', '1900-01-01'); eing.setAttribute('max', '2100-12-31'); }
+      }
+      if (f.pflicht) eing.required = true;
+      box.appendChild(lab); box.appendChild(eing); $('an-felder').appendChild(box);
+    });
+    $('an-begleitung').hidden = !BEGL_MAX || d.anmeldung === 'team';
+    beglKnopf();
+  }
+  var beglNr = 0;
+  function beglKnopf() { var n = $('an-begl-liste').children.length; $('an-begl-neu').hidden = n >= BEGL_MAX; $('an-begl-neu').textContent = '+ Begleitperson' + (BEGL_MAX > 1 ? ' (' + n + ' von ' + BEGL_MAX + ')' : ''); }
+  $('an-begl-neu').addEventListener('click', function () {
+    if ($('an-begl-liste').children.length >= BEGL_MAX) return;
+    var nr = ++beglNr, z = el('fieldset', { 'class': 'an-begl', 'data-begl': '' });
+    z.appendChild(el('legend', { 'class': 't-body-sm' }, 'Begleitperson'));
+    var reihe = el('div', { 'class': 'cc-row' });
+    [['vorname', 'Vorname *', 'given-name'], ['nachname', 'Nachname *', 'family-name']].forEach(function (x) {
+      var f = el('div', { 'class': 'field' }); f.appendChild(el('label', { 'for': 'an-b' + nr + x[0] }, x[1]));
+      var i = el('input', { type: 'text', id: 'an-b' + nr + x[0], 'data-k': x[0], maxlength: '80', autocomplete: 'off' }); i.required = true; f.appendChild(i); reihe.appendChild(f);
+    });
+    z.appendChild(reihe);
+    var fm = el('div', { 'class': 'field' }); fm.appendChild(el('label', { 'for': 'an-b' + nr + 'mail' }, 'E-Mail (freiwillig)'));
+    fm.appendChild(el('input', { type: 'email', id: 'an-b' + nr + 'mail', 'data-k': 'email', maxlength: '200', autocomplete: 'off' })); z.appendChild(fm);
+    var weg = el('button', { type: 'button', 'class': 'btn-link an-begl-weg' }, 'Begleitperson entfernen');
+    weg.addEventListener('click', function () { z.remove(); beglKnopf(); });
+    z.appendChild(weg);
+    $('an-begl-liste').appendChild(z); beglKnopf(); z.querySelector('input').focus();
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault(); fehler.textContent = '';
     if (!form.checkValidity()) { fehler.textContent = 'Bitte fülle alle Pflichtfelder aus und bestätige die Datenschutzerklärung.'; return; }
     if ($('cc-website').value) return;
     var daten = {}; new FormData(form).forEach(function (v, k) { daten[k] = typeof v === 'string' ? v.trim() : v; });
     daten.veranstaltung_id = V; daten.h = ''; daten.antwort = 'kommt';
+    daten.felder = {}; Array.prototype.forEach.call(form.querySelectorAll('[data-feld]'), function (x) { daten.felder[x.getAttribute('data-feld')] = x.value.trim(); });
+    daten.begleitpersonen = Array.prototype.map.call(form.querySelectorAll('[data-begl]'), function (z) {
+      var w = function (k) { return z.querySelector('[data-k="' + k + '"]').value.trim(); };
+      return { vorname: w('vorname'), nachname: w('nachname'), email: w('email') };
+    });
+    Object.keys(daten).forEach(function (k) { if (/^an-b\d/.test(k)) delete daten[k]; });
     knopf.disabled = true;
     fetch(API + 'einladung-anmeldung', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.meldung || 'Die Anmeldung hat nicht geklappt.'); return d; }); })
