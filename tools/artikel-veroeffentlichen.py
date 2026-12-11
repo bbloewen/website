@@ -158,11 +158,16 @@ def markdown_zu_html(md):
     """Markdown-Teilmenge -> Artikel-HTML mit den Klassen der Seite."""
     zeilen = typografie(md).replace("\r\n", "\n").split("\n")
     raus, liste = [], []
+    art = ["ul"]  # Art der offenen Liste: ul (- / *) oder ol (1. 2. ...)
 
     def liste_schliessen():
         if liste:
             punkte = "".join(f"<li>{inline(p)}</li>" for p in liste)
-            raus.append(f'<ul class="t-body mt-4">{punkte}</ul>')
+            if art[0] == "ol":
+                # Nummerierte Liste (305, Idee 342, 11.12.2026): Nummern sichtbar trotz des seitenweiten ul/ol-Resets
+                raus.append(f'<ol class="t-body mt-4" style="list-style:decimal;padding-left:22px">{punkte}</ol>')
+            else:
+                raus.append(f'<ul class="t-body mt-4">{punkte}</ul>')
             liste.clear()
 
     for roh in zeilen:
@@ -171,7 +176,17 @@ def markdown_zu_html(md):
             liste_schliessen()
             continue
         if z.startswith("- ") or z.startswith("* "):
+            if liste and art[0] != "ul":
+                liste_schliessen()
+            art[0] = "ul"
             liste.append(z[2:].strip())
+            continue
+        m = re.match(r"^\d+\.\s+(.*)$", z)
+        if m:
+            if liste and art[0] != "ol":
+                liste_schliessen()
+            art[0] = "ol"
+            liste.append(m.group(1).strip())
             continue
         liste_schliessen()
         if z.startswith("#### ") or z.startswith("### "):
