@@ -1,6 +1,6 @@
 /* Gemeinsame Dankesseite der Spenden (spenden-danke.html), Marko 01.12.2026.
    Kommt nach PayPal (Rücksprung) oder direkt aus dem Spendenbaustein (Überweisung, js/spenden-formular.js).
-   Adresse: ?q=spenden|loewenpark &w=paypal|ueberweisung &nr=SP-…  (keine persönlichen Angaben)
+   Adresse: ?q=spenden|loewenpark &w=paypal|ueberweisung &nr=SPENDE-…  (keine persönlichen Angaben)
    sessionStorage „spende“: Nummer, Betrag, Verwendungszweck, Wahl der Bescheinigung.
 
    Weitersagen: Text mit Link zur Spendenseite, von der die Person kam (nicht zur Dankesseite), plus ?ref=weitersagen
@@ -31,7 +31,7 @@
   if (weg === 'ueberweisung') {
     $('ueberweisen').hidden = false;
     if (spende.betrag) $('sd-betrag').textContent = euro(spende.betrag);
-    $('sd-zweck').textContent = spende.verwendungszweck || ((lp ? 'LÖWENPARK ' : 'Spende ') + nr).trim();
+    $('sd-zweck').textContent = spende.verwendungszweck || ((lp ? 'LÖWENPARK ' : '') + nr).trim() || 'Spende';
   }
   // GiroCode (EPC-QR) für die Banking-App: Empfänger, IBAN, Betrag und Verwendungszweck mit Spendennummer, genau wie
   // angezeigt (Marko 01.12.2026). Ohne Löwen in der Mitte (GiroCodes bleiben schlicht, s. js/qr-loewe.js).

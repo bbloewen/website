@@ -3,14 +3,16 @@
    eine gemeinsame Dankesseite (spenden-danke.html).
 
    Ablauf beim Absenden:
-   1. Spendennummer bilden (SP- und fünf Zeichen, ohne verwechselbare Zeichen).
+   1. Spendennummer bilden: fünf Zeichen ohne verwechselbare Zeichen. Der Spender sieht sie als „SPENDE-XXXXX“
+      (Marko 12.12.2026: so ist auch ohne Zweck klar, dass es eine Spende ist), 305 speichert sie als „SP-XXXXX“
+      und erkennt beide Schreibweisen (spendennummer_aus, Migration 995).
    2. Angaben als JSON an 305 schicken (n8n-Webhook spende-angaben, baut die 305-Sitzung).
    3. PayPal: weiter zu PayPal im selben Tab, Betrag vorbelegt, die Nummer reist im Feld custom mit;
       PayPal leitet danach auf die Dankesseite zurück. Überweisung: direkt zur Dankesseite mit den Bankdaten.
    Was die Dankesseite anzeigen soll (Nummer, Betrag, Verwendungszweck, Wahl), liegt im sessionStorage;
    in der Adresse steht nur Quelle, Zahlweg und Nummer, nie persönliche Angaben.
 
-   custom bzw. Verwendungszweck: „<Zweck> <Nummer>[ Name: <Anzeigename>]“. Für Löwenpark-Spenden beginnt er mit
+   custom bzw. Verwendungszweck: „[<Zweck> ]SPENDE-XXXXX[ Name: <Anzeigename>]“, bei allgemeinen Spenden ohne Zweckwort. Für Löwenpark-Spenden beginnt er mit
    „LÖWENPARK“ und „Name: …“ steht am Ende: daran erkennt n8n die Spende für den Spendenstand und den Namen
    für die Danke-Liste (crm-db/n8n/loewenpark-spendenstand.js). Der item_name „Spende Einrichtung CATL Löwenpark“
    bleibt für Löwenpark-Spenden unverändert.
@@ -54,7 +56,7 @@
     var zeichen = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', z = new Uint8Array(5), s = '';
     (window.crypto || window.msCrypto).getRandomValues(z);
     for (var i = 0; i < z.length; i++) s += zeichen[z[i] % zeichen.length];
-    return 'SP-' + s;
+    return s;
   }
   function anzeigename() {
     return zweck() === 'loewenpark' && wert('wand') === 'ja' ? $('sf-anzeigename').value.replace(/\s+/g, ' ').trim().slice(0, 60) : '';
@@ -121,11 +123,11 @@
   function weiter(d) {
     try {
       sessionStorage.setItem('spende', JSON.stringify({
-        nummer: d.nummer, betrag: d.betrag, verwendungszweck: d.verwendungszweck, zahlweg: d.zahlweg,
+        nummer: d.code, betrag: d.betrag, verwendungszweck: d.verwendungszweck, zahlweg: d.zahlweg,
         bescheinigung: d.bescheinigung, quelle: quelle, zweck: d.zweck
       }));
     } catch (e) { /* ohne Speicher zeigt die Dankesseite die Grundfassung */ }
-    var zurueck = DANKE + '?q=' + encodeURIComponent(quelle) + '&w=' + d.zahlweg + '&nr=' + encodeURIComponent(d.nummer);
+    var zurueck = DANKE + '?q=' + encodeURIComponent(quelle) + '&w=' + d.zahlweg + '&nr=' + encodeURIComponent(d.code);
     if (d.zahlweg === 'ueberweisung') { location.href = zurueck; return; }
     location.href = 'https://www.paypal.com/donate?business=' + encodeURIComponent(PAYPAL_BUSINESS_ID) +
       '&amount=' + d.betrag.toFixed(2) + '&currency_code=EUR' +
@@ -146,10 +148,10 @@
     }
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var mit = wert('bescheinigung') !== 'nein';
-    var z = zweck(), nr = nummer(), name = anzeigename();
+    var z = zweck(), s = nummer(), code = 'SPENDE-' + s, name = anzeigename();
     var d = {
-      nummer: nr, betrag: b, zweck: z,
-      verwendungszweck: ZWECK[z].text + ' ' + nr + (name ? ' Name: ' + name : ''),
+      nummer: 'SP-' + s, code: code, betrag: b, zweck: z,
+      verwendungszweck: (z === 'allgemein' ? '' : ZWECK[z].text + ' ') + code + (name ? ' Name: ' + name : ''),
       zahlweg: wert('zahlweg') === 'ueberweisung' ? 'ueberweisung' : 'paypal',
       bescheinigung: mit,
       vorname: $('sf-vorname').value.trim(), nachname: $('sf-nachname').value.trim(),
