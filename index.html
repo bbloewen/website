@@ -43,6 +43,19 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsOrganization","@id":"https://basketball-loewen.com/#organization","name":"Basketball Löwen Erfurt","alternateName":["Basketball Löwen e.V.","Basketball Löwen","CATL Basketball Löwinnen"],"sport":"Basketball","foundingDate":"2018","url":"https://basketball-loewen.com/","logo":"https://basketball-loewen.com/assets/logo/android-chrome-512x512.png","image":"https://basketball-loewen.com/assets/img/share/og-default.jpg","email":"info@basketball-loewen.com","telephone":"+49 175 6100411","address":{"@type":"PostalAddress","streetAddress":"Friedrich-Ebert-Straße 58","postalCode":"99096","addressLocality":"Erfurt","addressRegion":"Thüringen","addressCountry":"DE"},"sameAs":["https://www.instagram.com/basketball.loewen/","https://www.facebook.com/basketball.loewen.erfurt/","https://www.youtube.com/channel/UCKV_um0lxsTkidR1Gaazlvw"]},{"@type":"WebSite","@id":"https://basketball-loewen.com/#website","url":"https://basketball-loewen.com/","name":"Basketball Löwen Erfurt","inLanguage":"de-DE","publisher":{"@id":"https://basketball-loewen.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://basketball-loewen.com/suche.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <!-- SEO:auto END -->
 <style>
+  /* Ergebnis-Teaser Löwinnen (Marko 12.12.2026): Endstand groß auf dem Foto und als Tafel neben dem Text */
+  .erg-foto { position: relative; display: block; }
+  .erg-marke { position: absolute; left: 16px; bottom: 16px; background: rgba(0,18,45,.86); color: #fff; border-radius: 14px; padding: 12px 18px; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+  .erg-sieg { font-size: 12px; font-weight: var(--weight-semibold); letter-spacing: .12em; text-transform: uppercase; color: var(--color-brand-orange); }
+  .erg-stand { font-size: clamp(40px, 6vw, 64px); font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .erg-stand span { opacity: .6; margin: 0 2px; }
+  .erg-ort { font-size: 13px; opacity: .85; }
+  .erg-tafel { margin: 14px 0 4px; border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; max-width: 420px; }
+  .erg-team { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 0; font-size: 15px; }
+  .erg-team b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .erg-gewinner { font-weight: var(--weight-semibold); }
+  .erg-gewinner b { color: var(--color-brand-orange); }
+  .erg-viertel { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); }
   /* MDR-Teaser: Foto mit Play-Knopf (Marko 05.12.2026) */
   .mdr-foto { position: relative; display: block; }
   .mdr-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: rgba(0,18,45,.78); color: #fff; display: flex; align-items: center; justify-content: center; transition: transform var(--dur-fast) var(--ease-out); }
@@ -288,22 +301,27 @@
   </section>
 
   <!-- NEWS -->
-  <!-- TEASER MDR Thüringen Journal 04.12.2026 „Löwenpark vor Fertigstellung“ + Spendenaktion (Marko 05.12.2026).
-       Foto: Standbild aus unserem Parkett-Video (Halle Ende November 2026). Beitrag in der ARD Mediathek bis 02.06.2027. -->
+  <!-- TEASER Ergebnis CATL Basketball Löwinnen: Auswärtssieg in Würzburg, 12.12.2026 (Marko 12.12.2026, im Platz des MDR-Teasers).
+       Quelle: Spielberichtsbogen 12.12.2026, Spiel-Nr. 20988, TG 48 Würzburg 2 – CATL Basketball Löwinnen Erfurt 50:60 (19:15, 12:18, 5:10, 14:17).
+       Foto: vorhandenes Spielfoto von der Löwinnen-Seite. -->
   <section class="section">
     <div class="container">
       <div class="cc-feature">
-        <a class="cc-feature-photo mdr-foto" href="https://www.ardmediathek.de/video/mdr-thueringen-journal/loewenpark-fuer-erfurter-basketballer-vor-fertigstellung/mdr/Y3JpZDovL21kci5kZS9iZWl0cmFnL2Ntcy9hMWQ4NGFkNi1kMTUyLTQ5YTEtYjA1My00MjQ2MzgzNTFmMWU" target="_blank" rel="noopener" aria-label="Beitrag im MDR Thüringen Journal ansehen (ARD Mediathek, 2:37 Minuten)">
-          <img src="/assets/img/loewenpark-halle-dezember-2026.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Die neue Halle im CATL LÖWENPARK mit fertigem Parkett und Holzdach, Ende November 2026" />
-          <span class="mdr-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></span>
-          <span class="mdr-marke">MDR Thüringen Journal · 2:37 Min.</span>
+        <a class="cc-feature-photo erg-foto" href="/saison/damen.html" aria-label="Zur Seite der CATL Basketball Löwinnen">
+          <img src="/assets/img/team-damen-spiel-2.webp" width="1000" height="1500" loading="lazy" decoding="async" style="object-position:50% 52%" alt="Die CATL Basketball Löwinnen im Teamkreis mit ihrem Trainerteam" />
+          <span class="erg-marke" aria-hidden="true"><span class="erg-sieg">Sieg</span><span class="erg-stand">60<span>:</span>50</span><span class="erg-ort">in Würzburg</span></span>
         </a>
         <div class="cc-feature-text">
-          <span class="eyebrow">CATL LÖWENPARK im MDR</span>
-          <h2 class="t-h2">Kurz vor der Eröffnung: Der MDR war im LÖWENPARK</h2>
-          <p class="t-body">Aus der maroden Sporthalle im Erfurter Südpark wird der CATL LÖWENPARK, im Februar ist Eröffnung. Das MDR Thüringen Journal durfte vorher hinein. Jetzt fehlt noch die Einrichtung, damit hier jeden Tag viele Kinder spielen, lernen und eine gute Zeit haben können. Ab 100 € bekommst du dein Parkettstück an der Wand.</p>
-          <a class="btn btn-primary ls-gruen" href="/trainieren/loewenpark-spenden.html"><i data-lucide="heart" class="icon-18"></i>Zur Spendenaktion</a>
-          <p class="t-body-sm" style="margin-top:12px"><a href="https://www.ardmediathek.de/video/mdr-thueringen-journal/loewenpark-fuer-erfurter-basketballer-vor-fertigstellung/mdr/Y3JpZDovL21kci5kZS9iZWl0cmFnL2Ntcy9hMWQ4NGFkNi1kMTUyLTQ5YTEtYjA1My00MjQ2MzgzNTFmMWU" target="_blank" rel="noopener">Beitrag in der ARD Mediathek ansehen</a></p>
+          <span class="eyebrow">CATL Basketball Löwinnen · Regionalliga</span>
+          <h2 class="t-h2">60:50 in Würzburg: Die Löwinnen siegen auswärts</h2>
+          <div class="erg-tafel" role="group" aria-label="Endstand TG 48 Würzburg 2 gegen CATL Basketball Löwinnen 50 zu 60">
+            <div class="erg-team"><span>TG 48 Würzburg 2</span><b>50</b></div>
+            <div class="erg-team erg-gewinner"><span>CATL Basketball Löwinnen</span><b>60</b></div>
+            <p class="erg-viertel">Viertel aus Sicht der Löwinnen: 15:19 · 18:12 · 10:5 · 17:14</p>
+          </div>
+          <p class="t-body">Die CATL Basketball Löwinnen der Basketball Löwen Erfurt gewinnen am Samstag bei TG 48 Würzburg 2 mit 60:50. Nach einem 15:19 im ersten Viertel drehen sie das Spiel bis zur Pause auf 33:31, lassen in der zweiten Hälfte nur 19 Punkte zu und bringen den Vorsprung souverän nach Hause. Glückwunsch, Löwinnen!</p>
+          <a class="btn btn-primary" href="/saison/damen.html"><i data-lucide="trophy" class="icon-18"></i>Zu den Löwinnen</a>
+          <p class="t-body-sm" style="margin-top:12px"><a href="/saison/spielplan.html?team=damen">Spielplan der Löwinnen</a></p>
         </div>
       </div>
     </div>
