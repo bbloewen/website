@@ -125,6 +125,71 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 .ag-fehler h1 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); color: #00122D; margin: 0 0 12px; }
 .ag-fehler .ag-btn { width: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* Angebot mit Varianten (Migration 980, Marko 12.12.2026): Karten zum Durchwischen, Unterschied zur vorigen Variante, Optionen */
+.agv-kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 16px; flex-wrap: wrap; margin: 0 0 14px; }
+.agv-kopf h2 { font-weight: 800; font-size: 22px; margin: 0 0 2px; }
+.agv-hilfe { font-size: 14px; color: #5b6475; margin: 0; }
+.agv-nav { display: flex; align-items: center; gap: 8px; color: #5b6475; font-size: 14px; flex-wrap: wrap; }
+.agv-tabs { display: flex; background: #f3f5f9; border: 1px solid #e3e6ec; border-radius: 999px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+.agv-tabs button { border: 0; background: none; border-radius: 999px; padding: 8px 14px; min-height: 40px; font: 600 14px 'Lexend', sans-serif; color: #5b6475; cursor: pointer; }
+.agv-tabs button[aria-selected=true] { background: #00122D; color: #fff; }
+.agv-tabs small { font-weight: 400; font-size: 12px; margin-left: 6px; color: #B55709; }
+.agv-tabs button[aria-selected=true] small { color: #ffb36b; }
+.agv-rund { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e3e6ec; background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: #00122D; }
+.agv-rund:disabled { opacity: .35; cursor: default; }
+.agv-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; scrollbar-width: none; }
+.agv-slider::-webkit-scrollbar { display: none; }
+.agv-slider:focus-visible, .agv-tabs button:focus-visible, .agv-rund:focus-visible, .agv-auf:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
+.agv-karte { flex: 0 0 min(640px, 90%); scroll-snap-align: center; background: #fff; border: 1px solid #e3e6ec; border-radius: 18px; padding: 22px; display: grid; gap: 18px; align-content: start; opacity: .6; transition: opacity .25s, box-shadow .25s; }
+.agv-karte.akt { opacity: 1; box-shadow: 0 10px 36px -14px rgba(0,18,45,.35); }
+.agv-karte.gew { border: 2px solid #E5710B; }
+.agv-k1 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.agv-k1 h3 { font-weight: 800; font-size: 24px; margin: 0; }
+.agv-stufe { font-size: 13px; color: #5b6475; }
+.agv-band { display: inline-block; font-size: 12px; font-weight: 600; background: #fde7d3; color: #8a4207; border-radius: 999px; padding: 3px 10px; }
+.agv-preis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; background: #f3f5f9; border-radius: 12px; padding: 16px; }
+.agv-preis .l { font-size: 13px; color: #5b6475; }
+.agv-preis .z { font-weight: 900; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.agv-preis .f { font-weight: 800; font-size: 22px; line-height: 1.2; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.agv-preis .s { font-size: 12px; color: #5b6475; }
+.agv-diff h4 { font-weight: 600; font-size: 15px; margin: 0 0 10px; }
+.agv-diff ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.agv-diff li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 15px; }
+.agv-tag { font-size: 11px; font-weight: 600; border-radius: 6px; padding: 2px 0; text-align: center; }
+.agv-t-plus { background: #e1f3e8; color: #11763c; }
+.agv-t-statt { background: #e3e9ff; color: #0028AA; }
+.agv-t-ohne { background: #fde7e7; color: #a02020; }
+.agv-t-basis { background: #f3f5f9; color: #5b6475; }
+.agv-alt { color: #5b6475; text-decoration: line-through; font-size: 14px; margin-left: 6px; }
+.agv-auf { background: none; border: 0; border-top: 1px solid #e3e6ec; padding: 14px 0 0; display: flex; justify-content: space-between; width: 100%; font: 600 15px 'Lexend', sans-serif; color: #00122D; min-height: 44px; text-align: left; cursor: pointer; }
+.agv-auf span:last-child { transition: transform .2s; }
+.agv-auf[aria-expanded=true] span:last-child { transform: rotate(180deg); }
+.agv-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.agv-tab th { font-weight: 600; text-align: left; color: #5b6475; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid #e3e6ec; }
+.agv-tab td { padding: 9px 8px; border-bottom: 1px solid #e3e6ec; vertical-align: top; }
+.agv-tab .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.agv-tab tr.neu td:first-child { box-shadow: inset 3px 0 0 #11763c; }
+.agv-tab tr.anders td:first-child { box-shadow: inset 3px 0 0 #0028AA; }
+.agv-tab tfoot td { font-weight: 600; border: 0; }
+.agv-vgl td, .agv-vgl th { text-align: center; }
+.agv-vgl td:first-child, .agv-vgl th:first-child { text-align: left; }
+.agv-ja { color: #11763c; font-weight: 600; }
+.agv-nein { color: #b8c0cc; }
+.agv-scroll { overflow-x: auto; }
+.agv-wahl { justify-self: start; width: auto; }
+.agv-karte.gew .agv-wahl { background: #E5710B; border-color: #E5710B; color: #fff; }
+.agv-optionen { margin: 26px 0 0; }
+.agv-optionen h2 { font-weight: 800; font-size: 19px; margin: 0 0 4px; }
+.agv-auswahl { margin: 0 0 10px; font-size: 14px; color: #c9cfdb; }
+.agv-auswahl b { color: #fff; }
+.agv-dauer { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.agv-dauer button, .agv-zeiten button { border: 1px solid #c5ccd8; background: #fff; border-radius: 999px; padding: 8px 14px; min-height: 40px; font: 600 14px 'Lexend', sans-serif; color: #00122D; cursor: pointer; }
+.agv-dauer button[aria-pressed=true], .agv-zeiten button[aria-pressed=true] { background: #00122D; color: #fff; border-color: #00122D; }
+.agv-tag-zeile { margin: 0 0 10px; }
+.agv-tag-zeile b { display: block; font-size: 14px; margin: 0 0 6px; }
+.agv-zeiten { display: flex; gap: 6px; flex-wrap: wrap; }
+.ag-form input[type=email] { width: 100%; box-sizing: border-box; min-height: 46px; border: 1px solid #c5ccd8; border-radius: 10px; padding: 10px 12px; font: 400 16px 'Lexend', sans-serif; color: #00122D; margin: 0 0 12px; }
+@media (prefers-reduced-motion: reduce) { .agv-karte, .agv-auf span:last-child { transition: none; } }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -724,7 +789,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     s.hidden = false;
   }
   function eingabenSperren() {
-    Array.prototype.forEach.call($('ag-auswahl').querySelectorAll('input'), function (i) { i.disabled = true; });
+    Array.prototype.forEach.call($('ag-auswahl').querySelectorAll('input, .agv-wahl'), function (i) { i.disabled = true; });
   }
   function entscheidenSperren(hinweis) {
     $('ag-annehmen').disabled = true; $('ag-ablehnen').disabled = true;
@@ -749,13 +814,30 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     if (d.nr) m.appendChild(neu('span', null, 'Angebot Nr. ' + d.nr));
     if (d.datum) m.appendChild(neu('span', null, 'vom ' + datum(d.datum)));
     if (d.gueltig_bis) m.appendChild(neu('span', null, 'gültig bis ' + datum(d.gueltig_bis)));
-    if (d.saison) m.appendChild(neu('span', null, 'Saison ' + d.saison));
+    VAR = Array.isArray(d.varianten) && d.varianten.length ? d.varianten : null; LAUF = d.laufzeit || null;
+    if (VAR && LAUF) m.appendChild(neu('span', null, 'Laufzeit ' + datum(LAUF.von) + ' – ' + datum(LAUF.bis)));
+    else if (d.saison) m.appendChild(neu('span', null, 'Saison ' + d.saison));
     var ein = String(d.einleitung || '').trim(); txt($('ag-einleitung'), ein); $('ag-einleitung').hidden = !ein;
     if (d.leistungen && String(d.leistungen).trim()) { txt($('ag-leist-text'), String(d.leistungen).trim()); $('ag-leistungen').hidden = false; }
-    positionenBauen(); rechnen();
-    var hin = 'Alle Preise zzgl. USt.';
-    if (d.zahlungsziel_tage) hin += ' Zahlungsziel: ' + d.zahlungsziel_tage + ' Tage netto.';
-    txt($('ag-summe-hinweis'), hin);
+    if (VAR) {
+      GEW = Math.max(0, VAR.map(function (v) { return !!v.empfohlen; }).indexOf(true)); AKT = -1;
+      var aw = neu('p', 'agv-auswahl'); aw.id = 'agv-auswahl'; $('ag-summe').parentNode.insertBefore(aw, $('ag-summe'));
+      variantenBauen(); rechnenVar();
+      txt($('ag-bestaetigt').nextElementSibling, T('Ich nehme das Angebot mit der gewählten Variante und den gewählten Optionen verbindlich an.', 'Ich nehme das Angebot mit der gewählten Variante und den gewählten Optionen verbindlich an.'));
+      requestAnimationFrame(function () { geh(GEW, false); });
+      if (!VORSCHAU) {
+        setInterval(function () { if (!document.hidden && !erledigt && AKT >= 0) VERWEIL[AKT + 1] = (VERWEIL[AKT + 1] || 0) + 1; }, 1000);
+        setInterval(messSenden, 30000);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) messSenden(); });
+        window.addEventListener('pagehide', messSenden);
+      }
+    } else {
+      positionenBauen(); rechnen();
+      var hin = 'Alle Preise zzgl. USt.';
+      if (d.zahlungsziel_tage) hin += ' Zahlungsziel: ' + d.zahlungsziel_tage + ' Tage netto.';
+      txt($('ag-summe-hinweis'), hin);
+    }
+    if (d.termin || d.praesentation) extrasBauen();
     $('ag-pdf').href = API + 'vertrag-angebot-pdf?c=' + encodeURIComponent(CODE);
 
     var st = String(d.status || 'angebot');
@@ -772,6 +854,239 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       entscheidenSperren('In der Vorschau sind Annehmen und Ablehnen gesperrt.');
     }
     $('ag-laden').hidden = true; $('ag-inhalt').hidden = false;
+  }
+
+
+  // ---------- Angebot mit Varianten (Migration 980, Marko 12.12.2026) ----------
+  // Eine Karte je Variante zum Durchwischen, mit dem Unterschied zur vorigen Variante; Optionen passen zu jeder Variante.
+  // Preise: Rest der laufenden Saison (anteilig, ggf. mit Einstiegsnachlass) und Folgesaisons zum Listenpreis.
+  // Gemessen wird je Variante die Verweildauer (Karte zu mindestens 60 % sichtbar, Seite im Vordergrund), Öffnen, Wahl, Vergleich und Optionen; nie in der Vorschau.
+  var VAR = null, LAUF = null, AKT = 0, GEW = 0, MESS = [], VERWEIL = {}, KARTEN = [];
+  function T(du, sie) { return D && D.du ? du : sie; }
+  function eur0(n) { n = Number(n) || 0; return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); }
+  function messen(art, variante) { if (VORSCHAU || !VAR || erledigt) return; MESS.push({ art: art, variante: variante }); }
+  function messSenden() {
+    if (VORSCHAU || !VAR) return;
+    var e = MESS.splice(0, 50);
+    Object.keys(VERWEIL).forEach(function (k) { if (VERWEIL[k] > 0) e.push({ art: 'verweil', variante: Number(k), wert: VERWEIL[k] }); VERWEIL[k] = 0; });
+    if (!e.length) return;
+    try { fetch(API + 'vertrag-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: 'messen', ereignisse: e }) }).catch(function () {}); } catch (x) {}
+  }
+  function schluessel(p) { return p.gruppe ? 'g:' + p.gruppe : 'p:' + (p.produkt_id || p.bezeichnung); }
+  function posName(p) { var m = Number(p.menge) || 1; return (m !== 1 ? zahl(m) + ' × ' : '') + (p.bezeichnung || 'Leistung') + (p.zusatz ? ' (' + p.zusatz + ')' : ''); }
+  function unterschied(i) {
+    var b = VAR[i].positionen || [];
+    if (!i) return b.map(function (p) { return { c: 'basis', x: posName(p) }; });
+    var a = VAR[i - 1].positionen || [], out = [];
+    b.forEach(function (p) {
+      var o = a.filter(function (q) { return schluessel(q) === schluessel(p); })[0];
+      if (!o) out.push({ c: 'plus', x: posName(p) });
+      else if (String(o.produkt_id) !== String(p.produkt_id) || Number(o.menge) !== Number(p.menge)) out.push({ c: 'statt', x: posName(p), alt: posName(o) });
+    });
+    a.forEach(function (o) { if (!b.some(function (p) { return schluessel(p) === schluessel(o); })) out.push({ c: 'ohne', x: posName(o) }); });
+    return out;
+  }
+  var TAG = { plus: 'neu', statt: 'statt', ohne: 'entfällt', basis: 'enthalten' };
+  function restLabel() { return (LAUF && !LAUF.voll ? 'Rest der Saison ' + LAUF.erste + ' · ab ' + datum(LAUF.einstieg) : 'Saison ' + ((LAUF && LAUF.erste) || '')); }
+  function folgeLabel() { var l = (LAUF && LAUF.saisons) || []; return l.length > 1 ? 'Saison ' + l.slice(1).join(', ') + ' · Listenpreis' : ''; }
+  function karteBauen(v, i) {
+    var k = neu('article', 'agv-karte'); k.setAttribute('data-i', String(i)); k.setAttribute('aria-label', 'Variante ' + (i + 1) + ' von ' + VAR.length + ': ' + v.name);
+    var k1 = neu('div', 'agv-k1'), kt = neu('div');
+    kt.appendChild(neu('div', 'agv-stufe', 'Variante ' + (i + 1) + ' von ' + VAR.length)); kt.appendChild(neu('h3', null, v.name));
+    if (v.untertitel) kt.appendChild(neu('div', 'agv-hilfe', v.untertitel));
+    k1.appendChild(kt); if (v.empfohlen) k1.appendChild(neu('span', 'agv-band', 'Unsere Empfehlung')); k.appendChild(k1);
+    var pr = neu('div', 'agv-preis'), p1 = neu('div');
+    p1.appendChild(neu('div', 'l', restLabel())); p1.appendChild(neu('div', 'z', eur0(v.rest_netto)));
+    var nach = Number(v.rest_berechnet) - Number(v.rest_netto);
+    if (nach > 0.004) p1.appendChild(neu('div', 's', 'anteilig ' + eur0(v.rest_berechnet) + ', Einstiegsnachlass ' + eur0(nach)));
+    else if (LAUF && !LAUF.voll) p1.appendChild(neu('div', 's', 'anteilig für ' + LAUF.monate + ' von 12 Monaten'));
+    pr.appendChild(p1);
+    if (folgeLabel()) { var p2 = neu('div'); p2.appendChild(neu('div', 'l', folgeLabel())); p2.appendChild(neu('div', 'f', eur0(v.saison_netto))); p2.appendChild(neu('div', 's', 'je Saison, Laufzeit bis ' + datum(LAUF.bis))); pr.appendChild(p2); }
+    k.appendChild(pr);
+    var df = neu('div', 'agv-diff'), d = unterschied(i), ul = neu('ul');
+    df.appendChild(neu('h4', null, i ? 'Alles aus ' + VAR[i - 1].name + ', dabei anders:' : 'Das ist drin:'));
+    d.forEach(function (z) { var li = neu('li'); li.appendChild(neu('span', 'agv-tag agv-t-' + z.c, TAG[z.c])); var t = neu('span', null, z.x); if (z.alt) t.appendChild(neu('span', 'agv-alt', z.alt)); li.appendChild(t); ul.appendChild(li); });
+    if (!d.length) ul.appendChild(neu('li', null, 'Dieselben Leistungen wie ' + VAR[i - 1].name + '.'));
+    df.appendChild(ul); k.appendChild(df);
+    var pos = v.positionen || [], prev = i ? VAR[i - 1].positionen || [] : [];
+    var auf = neu('button', 'agv-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
+    auf.appendChild(neu('span', null, 'Alle ' + pos.length + ' Leistungen mit Preisen')); auf.appendChild(neu('span', null, '⌄'));
+    var box = neu('div', 'agv-scroll'); box.hidden = true; box.id = 'agv-l' + i; auf.setAttribute('aria-controls', box.id);
+    var tb = neu('table', 'agv-tab'); tb.innerHTML = '<thead><tr><th scope="col">Leistung</th><th scope="col" class="r">Menge</th><th scope="col" class="r">je Saison</th></tr></thead>';
+    var bd = neu('tbody');
+    pos.forEach(function (p) {
+      var o = prev.filter(function (q) { return schluessel(q) === schluessel(p); })[0];
+      var tr = neu('tr', !i ? '' : !o ? 'neu' : (String(o.produkt_id) !== String(p.produkt_id) || Number(o.menge) !== Number(p.menge)) ? 'anders' : '');
+      var c1 = neu('td', null, p.bezeichnung || 'Leistung'); if (p.zusatz) c1.appendChild(neu('span', 'ag-zusatz', ' ' + p.zusatz));
+      if (p.beschreibung) { var bs = neu('div', 'agv-hilfe', p.beschreibung); bs.style.fontSize = '13px'; c1.appendChild(bs); }
+      tr.appendChild(c1); tr.appendChild(neu('td', 'r', zahl(p.menge == null ? 1 : p.menge) + (p.einheit && p.einheit !== 'pauschal' ? ' ' + p.einheit : '')));
+      tr.appendChild(neu('td', 'r', p.typ === 'Barter' ? eur0(p.betrag) + ' (Barter)' : eur0(p.betrag))); bd.appendChild(tr);
+    });
+    tb.appendChild(bd);
+    var tf = neu('tfoot'), fr = neu('tr'), fc = neu('td', null, 'Summe je Saison (Listenpreis)'); fc.colSpan = 2; fr.appendChild(fc); fr.appendChild(neu('td', 'r', eur0(v.saison_netto))); tf.appendChild(fr); tb.appendChild(tf);
+    box.appendChild(tb);
+    auf.addEventListener('click', function () { var x = auf.getAttribute('aria-expanded') === 'true'; auf.setAttribute('aria-expanded', String(!x)); box.hidden = x; });
+    var w1 = neu('div'); w1.appendChild(auf); w1.appendChild(box); k.appendChild(w1);
+    var wb = neu('button', 'ag-btn agv-wahl', 'Diese Variante wählen'); wb.type = 'button'; wb.setAttribute('data-wahl', String(i));
+    wb.addEventListener('click', function () { if (erledigt) return; GEW = i; messen('variante_wahl', i + 1); rechnenVar(); });
+    k.appendChild(wb);
+    return k;
+  }
+  function geh(i, sanft) { i = Math.max(0, Math.min(VAR.length - 1, i)); var k = KARTEN[i], sl = $('agv-slider'); if (!k || !sl) return; sl.scrollTo({ left: k.offsetLeft - (sl.clientWidth - k.clientWidth) / 2, behavior: sanft === false ? 'auto' : 'smooth' }); setAkt(i); }
+  function setAkt(i) {
+    if (i === AKT && KARTEN[i] && KARTEN[i].classList.contains('akt')) return;
+    var war = AKT; AKT = i;
+    KARTEN.forEach(function (k, j) { k.classList.toggle('akt', j === i); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-agv-tab]'), function (b, j) { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    txt($('agv-pos'), (i + 1) + ' von ' + VAR.length); $('agv-zur').disabled = !i; $('agv-vor').disabled = i === VAR.length - 1;
+    if (war !== i || !MESS.length) messen('variante_auf', i + 1);
+  }
+  function variantenBauen() {
+    var f = $('ag-auswahl'); f.textContent = '';
+    var kopf = neu('div', 'agv-kopf'), kl = neu('div');
+    kl.appendChild(neu('h2', null, T('Deine Varianten', 'Ihre Varianten'))); kl.appendChild(neu('p', 'agv-hilfe', T('Wisch durch oder tipp oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.', 'Wischen Sie durch oder tippen Sie oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.')));
+    kopf.appendChild(kl);
+    var nav = neu('div', 'agv-nav'), tabs = neu('div', 'agv-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Varianten');
+    VAR.forEach(function (v, i) { var b = neu('button', null, v.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-agv-tab', String(i)); b.setAttribute('aria-controls', 'agv-slider'); if (v.empfohlen) b.appendChild(neu('small', null, 'Empfehlung')); b.addEventListener('click', function () { geh(i); }); tabs.appendChild(b); });
+    tabs.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = AKT + (e.key === 'ArrowRight' ? 1 : -1); geh(n); var t = document.querySelector('[data-agv-tab="' + Math.max(0, Math.min(VAR.length - 1, n)) + '"]'); if (t) t.focus(); } });
+    var zur = neu('button', 'agv-rund', '‹'); zur.type = 'button'; zur.id = 'agv-zur'; zur.setAttribute('aria-label', 'Vorige Variante'); zur.addEventListener('click', function () { geh(AKT - 1); });
+    var vor = neu('button', 'agv-rund', '›'); vor.type = 'button'; vor.id = 'agv-vor'; vor.setAttribute('aria-label', 'Nächste Variante'); vor.addEventListener('click', function () { geh(AKT + 1); });
+    var ps = neu('span'); ps.id = 'agv-pos'; ps.setAttribute('aria-live', 'polite');
+    nav.appendChild(tabs); nav.appendChild(zur); nav.appendChild(ps); nav.appendChild(vor); kopf.appendChild(nav); f.appendChild(kopf);
+    var sl = neu('div', 'agv-slider'); sl.id = 'agv-slider'; sl.tabIndex = 0; sl.setAttribute('aria-label', 'Varianten, mit den Pfeiltasten wechseln');
+    KARTEN = VAR.map(karteBauen); KARTEN.forEach(function (k) { sl.appendChild(k); });
+    sl.addEventListener('keydown', function (e) { if (e.target !== sl) return; if (e.key === 'ArrowRight') { e.preventDefault(); geh(AKT + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); geh(AKT - 1); } });
+    f.appendChild(sl);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= 0.6) setAkt(Number(e.target.getAttribute('data-i'))); }); }, { root: sl, threshold: [0.6] });
+      KARTEN.forEach(function (k) { io.observe(k); });
+    }
+    // Vergleich aller Varianten
+    var vg = neu('div'), vb = neu('button', 'agv-auf'); vb.type = 'button'; vb.setAttribute('aria-expanded', 'false'); vb.setAttribute('aria-controls', 'agv-vgl');
+    vb.appendChild(neu('span', null, 'Alle Varianten nebeneinander vergleichen')); vb.appendChild(neu('span', null, '⌄'));
+    var vt = neu('div', 'agv-scroll'); vt.id = 'agv-vgl'; vt.hidden = true;
+    var keys = [], namen = {};
+    VAR.forEach(function (v) { (v.positionen || []).forEach(function (p) { var s2 = schluessel(p); if (keys.indexOf(s2) < 0) keys.push(s2); namen[s2] = p.bezeichnung || 'Leistung'; }); });
+    var t2 = neu('table', 'agv-tab agv-vgl'), th = neu('thead'), hr = neu('tr'); hr.appendChild(neu('th', null, 'Leistung'));
+    VAR.forEach(function (v) { var c = neu('th', null, v.name); c.scope = 'col'; hr.appendChild(c); }); th.appendChild(hr); t2.appendChild(th);
+    var b2 = neu('tbody');
+    keys.forEach(function (s2) {
+      var tr = neu('tr'); tr.appendChild(neu('td', null, namen[s2]));
+      VAR.forEach(function (v) { var x = (v.positionen || []).filter(function (p) { return schluessel(p) === s2; })[0]; var c = neu('td'); c.appendChild(!x ? neu('span', 'agv-nein', '–') : neu('span', 'agv-ja', Number(x.menge) !== 1 ? zahl(x.menge) + ' ×' : '✓')); if (!x) c.setAttribute('aria-label', 'nicht enthalten'); tr.appendChild(c); });
+      b2.appendChild(tr);
+    });
+    var rr = neu('tr'), rc = neu('td'); rc.appendChild(neu('b', null, restLabel().replace(' · ', ', '))); rr.appendChild(rc);
+    VAR.forEach(function (v) { var c = neu('td'); c.appendChild(neu('b', null, eur0(v.rest_netto))); rr.appendChild(c); }); b2.appendChild(rr);
+    if (folgeLabel()) { var fr2 = neu('tr'); fr2.appendChild(neu('td', null, 'Je Saison danach')); VAR.forEach(function (v) { fr2.appendChild(neu('td', null, eur0(v.saison_netto))); }); b2.appendChild(fr2); }
+    t2.appendChild(b2); vt.appendChild(t2);
+    vb.addEventListener('click', function () { var x = vb.getAttribute('aria-expanded') === 'true'; vb.setAttribute('aria-expanded', String(!x)); vt.hidden = x; if (!x) messen('vergleich'); });
+    vg.appendChild(vb); vg.appendChild(vt); f.appendChild(vg);
+    // Optionen
+    var opt = D.optionen || [];
+    if (opt.length) {
+      var os = neu('fieldset', 'ag-gruppe agv-optionen'); os.appendChild(neu('legend', null, 'Zusatzoptionen'));
+      os.appendChild(neu('p', 'ag-gruppe-hilfe', 'Zu jeder Variante buchbar.' + (LAUF && !LAUF.voll ? ' Preis für den Rest dieser Saison, danach zum Listenpreis.' : '')));
+      opt.forEach(function (o) {
+        var l = neu('label', 'ag-pos'), inp = document.createElement('input'); inp.type = 'checkbox'; inp.value = String(o.id); inp.setAttribute('data-opt', String(o.id));
+        inp.addEventListener('change', function () { messen(inp.checked ? 'option_an' : 'option_ab'); rechnenVar(); });
+        l.appendChild(inp); var bi = bild(o); if (bi) l.appendChild(bi); l.appendChild(textBox(o));
+        var pb = neu('span', 'ag-p', eur0(o.rest_netto));
+        if (LAUF && !LAUF.voll) pb.appendChild(neu('small', 'ag-wert', 'Rest der Saison'));
+        if (folgeLabel()) pb.appendChild(neu('small', 'ag-wert', eur0(o.saison_netto) + ' je Saison danach'));
+        l.appendChild(pb); os.appendChild(l);
+      });
+      f.appendChild(os);
+    }
+  }
+  function optGewaehlt() { return Array.prototype.map.call($('ag-auswahl').querySelectorAll('input[data-opt]:checked'), function (i) { return i.value; }); }
+  function rechnenVar() {
+    var v = VAR[GEW], ids = optGewaehlt(), rest = Number(v.rest_netto) || 0, saison = Number(v.saison_netto) || 0, ust = 0, n = 0;
+    var anteil = Number(v.saison_netto) ? rest / Number(v.saison_netto) : 0;
+    (v.positionen || []).forEach(function (p) { ust += (Number(p.betrag) || 0) * anteil * (p.ust != null && p.ust !== '' ? Number(p.ust) : Number(D.ust || 0)) / 100; });
+    (D.optionen || []).forEach(function (o) { if (ids.indexOf(String(o.id)) < 0) return; n++; rest += Number(o.rest_netto) || 0; saison += Number(o.saison_netto) || 0; ust += (Number(o.rest_netto) || 0) * (o.ust != null && o.ust !== '' ? Number(o.ust) : Number(D.ust || 0)) / 100; });
+    rest = cent(rest); ust = cent(ust);
+    KARTEN.forEach(function (k, j) { k.classList.toggle('gew', j === GEW); var b = k.querySelector('.agv-wahl'); txt(b, j === GEW ? '✓ Gewählt' : 'Diese Variante wählen'); b.setAttribute('aria-pressed', String(j === GEW)); });
+    var a = $('agv-auswahl'); a.textContent = ''; a.appendChild(document.createTextNode(T('Deine Auswahl: ', 'Ihre Auswahl: '))); a.appendChild(neu('b', null, v.name)); if (n) a.appendChild(document.createTextNode(' + ' + n + ' Option' + (n > 1 ? 'en' : '')));
+    txt($('ag-netto').previousElementSibling, (LAUF && !LAUF.voll ? 'Rest der Saison ' + LAUF.erste : 'Saison ' + ((LAUF && LAUF.erste) || '')) + ' netto');
+    txt($('ag-netto'), eur0(rest)); txt($('ag-ust-label'), 'USt'); txt($('ag-ust'), euro(ust)); txt($('ag-brutto'), euro(cent(rest + ust)));
+    $('ag-zeile-cash').hidden = true; $('ag-zeile-barter').hidden = true;
+    var hin = folgeLabel() ? 'Danach ' + eur0(saison) + ' netto je Saison (Listenpreis, Laufzeit bis ' + datum(LAUF.bis) + '). ' : '';
+    hin += 'Alle Preise zzgl. USt.'; if (D.zahlungsziel_tage) hin += ' Zahlungsziel: ' + D.zahlungsziel_tage + ' Tage netto.';
+    txt($('ag-summe-hinweis'), hin);
+  }
+
+  // Präsentation, Termin und Frage (bei Angeboten mit Varianten und allen anderen aus 305 mit Termin-Person)
+  function extrasBauen() {
+    var ak = $('ag-aktionen'), vorPdf = $('ag-pdf'), wer = ((D.termin && D.termin.name) || '').split(' ')[0] || 'uns';
+    if (D.praesentation) {
+      var pa = neu('a', 'ag-btn', T('Präsentation ansehen', 'Präsentation ansehen')); pa.id = 'agv-praes'; pa.target = '_blank'; pa.rel = 'noopener noreferrer';
+      pa.href = API + 'vertrag-angebot-praesentation?c=' + encodeURIComponent(CODE) + (VORSCHAU ? '&vorschau=1' : ''); ak.insertBefore(pa, vorPdf);
+    }
+    if (D.termin && D.termin.mit) {
+      var tk = neu('button', 'ag-btn', 'Termin mit ' + wer + ' wählen'); tk.type = 'button'; tk.id = 'agv-termin-knopf'; tk.setAttribute('aria-expanded', 'false'); tk.setAttribute('aria-controls', 'agv-termin');
+      ak.insertBefore(tk, vorPdf);
+      var tf = neu('div', 'ag-form'); tf.id = 'agv-termin'; tf.hidden = true; ak.parentNode.insertBefore(tf, $('ag-teilen'));
+      tk.addEventListener('click', function () { var auf = tf.hidden; extrasZu(); tf.hidden = !auf; tk.setAttribute('aria-expanded', String(auf)); if (auf && !tf.firstChild) terminBauen(tf, wer); });
+    }
+    var fk = neu('button', 'ag-btn', 'Frage stellen'); fk.type = 'button'; fk.id = 'agv-frage-knopf'; fk.setAttribute('aria-expanded', 'false'); fk.setAttribute('aria-controls', 'agv-frage'); ak.insertBefore(fk, vorPdf);
+    var ff = neu('form', 'ag-form'); ff.id = 'agv-frage'; ff.hidden = true; ff.noValidate = true; ak.parentNode.insertBefore(ff, $('ag-teilen'));
+    ff.innerHTML = '<h3>' + T('Deine Frage', 'Ihre Frage') + '</h3><label for="agv-frage-text">' + T('Was möchtest du wissen?', 'Was möchten Sie wissen?') + '</label><textarea id="agv-frage-text" maxlength="2000"></textarea>' +
+      '<label for="agv-frage-mail">' + T('Deine E-Mail für die Antwort', 'Ihre E-Mail für die Antwort') + ' <span class="ag-opt">(optional)</span></label><input type="email" id="agv-frage-mail" maxlength="200" autocomplete="email">' +
+      '<div class="ag-fehlerbox" id="agv-frage-fehler" role="alert" hidden></div><div class="ag-zeile"><button type="submit" class="ag-btn haupt" id="agv-frage-senden">Frage senden</button></div>';
+    fk.addEventListener('click', function () { var auf = ff.hidden; extrasZu(); ff.hidden = !auf; fk.setAttribute('aria-expanded', String(auf)); if (auf) $('agv-frage-text').focus(); });
+    ff.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = $('agv-frage-text').value.trim(); if (!t) { boxFehler('agv-frage-fehler', T('Bitte schreib deine Frage.', 'Bitte schreiben Sie Ihre Frage.')); return; }
+      if (VORSCHAU) { boxFehler('agv-frage-fehler', 'Vorschau: Die Frage ginge jetzt an ' + wer + '.'); return; }
+      var k = $('agv-frage-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
+      post({ code: CODE, aktion: 'frage', text: t, email: $('agv-frage-mail').value.trim() }).then(function (r) {
+        if (r && r.ok) { ff.textContent = ''; ff.appendChild(neu('p', 'ag-text', T('Danke! ' + wer + ' meldet sich bei dir.', 'Vielen Dank! ' + wer + ' meldet sich bei Ihnen.'))); }
+        else { boxFehler('agv-frage-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt.'); k.disabled = false; txt(k, 'Frage senden'); }
+      }).catch(function () { boxFehler('agv-frage-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Frage senden'); });
+    });
+  }
+  function extrasZu() {
+    [['agv-termin', 'agv-termin-knopf'], ['agv-frage', 'agv-frage-knopf']].forEach(function (x) { if ($(x[0])) { $(x[0]).hidden = true; $(x[1]).setAttribute('aria-expanded', 'false'); } });
+    ['ag-annehmen-form', 'ag-ablehnen-form', 'ag-teilen'].forEach(function (id) { if (!$(id).hidden) panel(id); });
+  }
+  function terminSenden(daten, fertig) {
+    fetch(API + 'partner-termin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code: CODE, mit: D.termin.mit }, daten)) })
+      .then(function (r) { return r.json(); }).then(fertig).catch(function () { fertig({ ok: false }); });
+  }
+  function terminBauen(box, wer) {
+    box.appendChild(neu('h3', null, 'Termin mit ' + wer));
+    box.appendChild(neu('p', 'ag-text', T('Online per Google Meet, in den nächsten fünf Werktagen. Wie lange möchtest du sprechen?', 'Online per Google Meet, in den nächsten fünf Werktagen. Wie lange möchten Sie sprechen?')));
+    var dz = neu('div', 'agv-dauer'), ziel = neu('div'), gewaehlt = null, dauer = 0;
+    [15, 30].forEach(function (m) { var b = neu('button', null, m + ' Minuten'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () {
+      Array.prototype.forEach.call(dz.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); dauer = m; gewaehlt = null; laden(); }); dz.appendChild(b); });
+    box.appendChild(dz); box.appendChild(ziel);
+    function laden() {
+      ziel.textContent = 'Freie Termine werden geladen …';
+      terminSenden({ aktion: 'slots', dauer: dauer }, function (r) {
+        ziel.textContent = '';
+        if (!r || !r.ok || !(r.slots || []).length) { ziel.appendChild(neu('p', 'ag-text', T('Gerade ist kein freier Termin zu finden. Stell gern eine Frage, ' + wer + ' meldet sich.', 'Gerade ist kein freier Termin zu finden. Stellen Sie gern eine Frage, ' + wer + ' meldet sich.'))); return; }
+        var tage = {}, reihe = []; r.slots.forEach(function (s) { if (!tage[s.tag]) { tage[s.tag] = []; reihe.push(s.tag); } tage[s.tag].push(s); });
+        reihe.forEach(function (tg) {
+          var t = neu('div', 'agv-tag-zeile'); t.appendChild(neu('b', null, tg)); var z = neu('div', 'agv-zeiten');
+          tage[tg].forEach(function (s) { var bt = neu('button', null, s.zeit); bt.type = 'button'; bt.setAttribute('aria-pressed', 'false'); bt.setAttribute('aria-label', tg + ' ' + s.zeit + ' Uhr');
+            bt.addEventListener('click', function () { gewaehlt = s; Array.prototype.forEach.call(ziel.querySelectorAll('.agv-zeiten button'), function (x) { x.setAttribute('aria-pressed', String(x === bt)); }); form.hidden = false; }); z.appendChild(bt); });
+          t.appendChild(z); ziel.appendChild(t);
+        });
+        var form = neu('div'); form.hidden = true;
+        form.innerHTML = '<label for="agv-t-name">' + T('Dein Name', 'Ihr Name') + '</label><input type="text" id="agv-t-name" autocomplete="name" maxlength="120"><label for="agv-t-mail">E-Mail für die Einladung</label><input type="email" id="agv-t-mail" autocomplete="email" maxlength="200"><div class="ag-fehlerbox" id="agv-t-fehler" role="alert" hidden></div>';
+        var bk = neu('button', 'ag-btn haupt', 'Termin buchen'); bk.type = 'button'; form.appendChild(bk); ziel.appendChild(form);
+        $('agv-t-name').value = r.name || ''; $('agv-t-mail').value = r.email || '';
+        bk.addEventListener('click', function () {
+          if (!gewaehlt) return;
+          if (VORSCHAU) { boxFehler('agv-t-fehler', 'Vorschau: Hier würde jetzt der Termin mit ' + wer + ' am ' + gewaehlt.tag + ' um ' + gewaehlt.zeit + ' Uhr gebucht.'); return; }
+          bk.disabled = true; txt(bk, 'Einen Moment …');
+          terminSenden({ aktion: 'buchen', dauer: dauer, start: gewaehlt.start, name: $('agv-t-name').value.trim(), email: $('agv-t-mail').value.trim() }, function (x) {
+            if (x && x.ok) { box.textContent = ''; box.appendChild(neu('p', 'ag-text', 'Der Termin mit ' + wer + ' steht: ' + x.beginn_text + '. ' + T('Die Einladung mit dem Link zu Google Meet ist an dich unterwegs.', 'Die Einladung mit dem Link zu Google Meet ist an Sie unterwegs.'))); return; }
+            bk.disabled = false; txt(bk, 'Termin buchen'); boxFehler('agv-t-fehler', (x && x.meldung) || 'Das hat nicht geklappt. Bitte später noch einmal versuchen.');
+          });
+        });
+      });
+    }
   }
 
   // ---------- Aktionen ----------
@@ -815,6 +1130,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
   $('ag-annehmen').addEventListener('click', function () {
     if (VORSCHAU || erledigt) return;
+    if ($('agv-termin')) $('agv-termin').hidden = true; if ($('agv-frage')) $('agv-frage').hidden = true;
     if (panel('ag-annehmen-form')) $('ag-name').focus();
   });
   $('ag-annehmen-abbruch').addEventListener('click', function () { panel('ag-annehmen-form'); $('ag-annehmen').focus(); });
@@ -836,10 +1152,10 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     if (!$('ag-bestaetigt').checked) { boxFehler('ag-annehmen-fehler', 'Bitte bestätigen Sie die verbindliche Annahme.'); $('ag-bestaetigt').focus(); return; }
     boxFehler('ag-annehmen-fehler', '');
     var k = $('ag-annehmen-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
-    var body = { code: CODE, aktion: 'annehmen', auswahl: gewaehlteIds(), name: name };
+    var body = VAR ? { code: CODE, aktion: 'annehmen', variante: GEW + 1, optionen: optGewaehlt(), name: name } : { code: CODE, aktion: 'annehmen', auswahl: gewaehlteIds(), name: name };
     var fn = $('ag-funktion').value.trim(); if (fn) body.funktion = fn;
     post(body).then(function (r) {
-      if (r && r.ok) abschluss('Vielen Dank!', ' Wir melden uns mit dem Vertrag.');
+      if (r && r.ok) { messSenden(); abschluss('Vielen Dank!', VAR ? T(' Du hast ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommst du von uns zur Unterschrift.', ' Sie haben ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommen Sie von uns zur Unterschrift.') : ' Wir melden uns mit dem Vertrag.'); }
       else { boxFehler('ag-annehmen-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); }
     }).catch(function () { boxFehler('ag-annehmen-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); });
   });
