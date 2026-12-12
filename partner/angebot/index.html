@@ -1039,6 +1039,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     ff.innerHTML = '<h3>' + T('Deine Frage', 'Ihre Frage') + '</h3><label for="agv-frage-text">' + T('Was möchtest du wissen?', 'Was möchten Sie wissen?') + '</label><textarea id="agv-frage-text" maxlength="2000"></textarea>' +
       '<label for="agv-frage-mail">' + T('Deine E-Mail für die Antwort', 'Ihre E-Mail für die Antwort') + ' <span class="ag-opt">(optional)</span></label><input type="email" id="agv-frage-mail" maxlength="200" autocomplete="email">' +
       '<div class="ag-fehlerbox" id="agv-frage-fehler" role="alert" hidden></div><div class="ag-zeile"><button type="submit" class="ag-btn haupt" id="agv-frage-senden">Frage senden</button></div>';
+    if (D.kontakt && D.kontakt.email) $('agv-frage-mail').value = D.kontakt.email;   // E-Mail des Kontakts vorbelegt (Abnahme 12.12.2026)
     fk.addEventListener('click', function () { var auf = ff.hidden; extrasZu(); ff.hidden = !auf; fk.setAttribute('aria-expanded', String(auf)); if (auf) $('agv-frage-text').focus(); });
     ff.addEventListener('submit', function (e) {
       e.preventDefault();
