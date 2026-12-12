@@ -4,8 +4,8 @@
 
    Ablauf beim Absenden:
    1. Spendennummer bilden: fünf Zeichen ohne verwechselbare Zeichen. Der Spender sieht sie als „SPENDE-XXXXX“
-      (Marko 12.12.2026: so ist auch ohne Zweck klar, dass es eine Spende ist), 305 speichert sie als „SP-XXXXX“
-      und erkennt beide Schreibweisen (spendennummer_aus, Migration 995).
+      (Marko 12.12.2026: so ist auch ohne Zweck klar, dass es eine Spende ist); 305 speichert und zeigt sie genauso
+      und erkennt auch alte Nummern „SP-XXXXX“ (Migration 995/996).
    2. Angaben als JSON an 305 schicken (n8n-Webhook spende-angaben, baut die 305-Sitzung).
    3. PayPal: weiter zu PayPal im selben Tab, Betrag vorbelegt, die Nummer reist im Feld custom mit;
       PayPal leitet danach auf die Dankesseite zurück. Überweisung: direkt zur Dankesseite mit den Bankdaten.
@@ -150,7 +150,7 @@
     var mit = wert('bescheinigung') !== 'nein';
     var z = zweck(), s = nummer(), code = 'SPENDE-' + s, name = anzeigename();
     var d = {
-      nummer: 'SP-' + s, code: code, betrag: b, zweck: z,
+      nummer: code, code: code, betrag: b, zweck: z,
       verwendungszweck: (z === 'allgemein' ? '' : ZWECK[z].text + ' ') + code + (name ? ' Name: ' + name : ''),
       zahlweg: wert('zahlweg') === 'ueberweisung' ? 'ueberweisung' : 'paypal',
       bescheinigung: mit,
