@@ -824,6 +824,10 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       var aw = neu('p', 'agv-auswahl'); aw.id = 'agv-auswahl'; $('ag-summe').parentNode.insertBefore(aw, $('ag-summe'));
       variantenBauen(); rechnenVar();
       txt($('ag-bestaetigt').nextElementSibling, T('Ich nehme das Angebot mit der gewählten Variante und den gewählten Optionen verbindlich an.', 'Ich nehme das Angebot mit der gewählten Variante und den gewählten Optionen verbindlich an.'));
+      // Annahme-Formular in der Ansprache des Kontakts, Name vorbelegt (Abnahme 12.12.2026)
+      txt(document.querySelector('label[for="ag-name"]'), T('Dein Name', 'Ihr Name'));
+      document.querySelector('label[for="ag-funktion"]').firstChild.textContent = T('Deine Funktion ', 'Ihre Funktion ');
+      if (D.kontakt && D.kontakt.name && !$('ag-name').value) $('ag-name').value = D.kontakt.name;
       requestAnimationFrame(function () { geh(GEW, false); });
       if (!VORSCHAU) {
         setInterval(function () { if (!document.hidden && !erledigt && AKT >= 0) VERWEIL[AKT + 1] = (VERWEIL[AKT + 1] || 0) + 1; }, 1000);
@@ -1146,7 +1150,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     e.preventDefault();
     if (VORSCHAU || erledigt || (D && D.abgelaufen)) return;
     var name = $('ag-name').value.trim();
-    if (!name) { boxFehler('ag-annehmen-fehler', 'Bitte tragen Sie Ihren Namen ein.'); $('ag-name').focus(); return; }
+    if (!name) { boxFehler('ag-annehmen-fehler', T('Bitte trag deinen Namen ein.', 'Bitte tragen Sie Ihren Namen ein.')); $('ag-name').focus(); return; }
     var offeneGruppe = Array.prototype.filter.call($('ag-auswahl').querySelectorAll('fieldset[data-gruppe]'), function (fs) { return !fs.querySelector('input:checked'); })[0];
     if (offeneGruppe) { boxFehler('ag-annehmen-fehler', 'Bitte wählen Sie noch: ' + offeneGruppe.getAttribute('data-gruppe') + '.'); return; }
     if (!$('ag-bestaetigt').checked) { boxFehler('ag-annehmen-fehler', 'Bitte bestätigen Sie die verbindliche Annahme.'); $('ag-bestaetigt').focus(); return; }
