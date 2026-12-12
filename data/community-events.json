@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:00:44.794+01:00",
+  "generatedAt": "2026-12-12T16:00:43.504+01:00",
   "publishFrom": "2026-08-22",
   "events": [
     {
@@ -222,6 +222,20 @@
       "isDatetime": true,
       "description": "Einen Tag lang gehört die Vereinshütte auf dem Erfurter Weihnachtsmarkt unserem Förderverein Basketball. Komm vorbei, triff die Basketball Löwen bei weihnachtlicher Stimmung und erfahre, was der Förderverein für den Basketball in Erfurt bewegt. Die Vereinshütte stellt die BürgerStiftung Erfurt gemeinnützigen Vereinen zur Verfügung.",
       "location": "Erfurter Weihnachtsmarkt, Erfurt",
+      "heroImage": "https://basketball-loewen.com/assets/img/vereinshuette-2026-foto-kachel.webp",
+      "url": "https://buergerstiftung-erfurt.de/vereinshuette/"
+    },
+    {
+      "quelle": "305",
+      "veranstaltungId": 55,
+      "name": "Vereinshütte auf dem Erfurter Weihnachtsmarkt",
+      "category": "Straßenfest",
+      "status": "Genehmigt",
+      "start": "2026-12-17T10:00:00.000+01:00",
+      "end": "2026-12-17T21:00:00.000+01:00",
+      "isDatetime": true,
+      "description": "Am Donnerstag, 17. Dezember 2026, betreibt der Förderverein Basketball die Vereinshütte auf dem Erfurter Weihnachtsmarkt (Vereinshütte der BürgerStiftung Erfurt). Geöffnet 10:00 bis 21:00 Uhr.",
+      "location": "Domplatz, 99084 Erfurt",
       "heroImage": "https://basketball-loewen.com/assets/img/vereinshuette-2026-foto-kachel.webp",
       "url": "https://buergerstiftung-erfurt.de/vereinshuette/"
     }
