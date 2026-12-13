@@ -754,8 +754,8 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var b = neu('b', null, p.bezeichnung || 'Position');
     if (p.zusatz) { b.appendChild(document.createTextNode(' ')); b.appendChild(neu('span', 'ag-zusatz', p.zusatz)); }
     t.appendChild(b);
-    if (p.beschreibung) t.appendChild(neu('span', 'ag-beschr', p.beschreibung));
-    if (p.hinweis) t.appendChild(zugabe(p.hinweis));
+    if (p.beschreibung) t.appendChild(neu('span', 'ag-beschr', ANR(p.beschreibung)));
+    if (p.hinweis) t.appendChild(zugabe(ANR(p.hinweis)));
     var menge = zahl(p.menge == null ? 1 : p.menge) + (p.einheit ? ' ' + p.einheit : '');
     if (p.einzelpreis_netto != null && Number(p.menge) !== 1) menge += ' à ' + euro(p.einzelpreis_netto);
     if (Number(p.rabatt_prozent) > 0) menge += ' · ' + zahl(p.rabatt_prozent) + ' % Rabatt';
@@ -937,6 +937,15 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   // Gemessen wird je Variante die Verweildauer (Karte zu mindestens 60 % sichtbar, Seite im Vordergrund), Öffnen, Wahl, Vergleich und Optionen; nie in der Vorschau.
   var VAR = null, LAUF = null, AKT = 0, GEW = 0, MESS = [], VERWEIL = {}, KARTEN = [];
   function T(du, sie, ihr) { if (!D || !D.du) return sie; return D.mehrzahl && ihr != null ? ihr : du; }   // ihr: Du an mehrere Personen (vertrag.angebot_mehrzahl, 1005)
+  // Katalogtexte stehen in Sie; bei Du (eine oder mehrere Personen) die Anrede umstellen (Marko 13.12.2026)
+  function ANR(x) {
+    x = String(x || ''); if (!D || !D.du) return x;
+    var ihr = !!D.mehrzahl;
+    x = x.replace(/\bSie stellen\b/g, ihr ? 'Ihr stellt' : 'Du stellst').replace(/\bkönnen Sie\b/g, ihr ? 'könnt ihr' : 'kannst du').replace(/\bSie erhalten\b/g, ihr ? 'Ihr erhaltet' : 'Du erhältst').replace(/\bSie bekommen\b/g, ihr ? 'Ihr bekommt' : 'Du bekommst');
+    var w = ihr ? { Ihnen: 'euch', Ihrem: 'eurem', Ihren: 'euren', Ihrer: 'eurer', Ihres: 'eures', Ihre: 'eure', Ihr: 'euer' } : { Ihnen: 'dir', Ihrem: 'deinem', Ihren: 'deinen', Ihrer: 'deiner', Ihres: 'deines', Ihre: 'deine', Ihr: 'dein' };
+    x = x.replace(/\b(Ihnen|Ihrem|Ihren|Ihrer|Ihres|Ihre|Ihr)\b(?! (stellt|erhaltet|bekommt))/g, function (m, wort, _v, pos, all) { var r = w[wort], vor = all.slice(0, pos); return /(^|[.!?:„"]\s*)$/.test(vor) ? r.charAt(0).toUpperCase() + r.slice(1) : r; });
+    return x;
+  }
   function eur0(n) { n = Number(n) || 0; return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); }
   function messen(art, variante) { if (VORSCHAU || !VAR || erledigt) return; MESS.push({ art: art, variante: variante }); }
   function messSenden() {
@@ -983,7 +992,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     if (!d.length) ul.appendChild(neu('li', null, 'Dieselben Leistungen wie ' + VAR[i - 1].name + '.'));
     df.appendChild(ul); k.appendChild(df);
     var zg = (v.positionen || []).filter(function (p) { return p.hinweis; });
-    if (zg.length) { var zb = neu('div', 'agv-zugaben'); zb.appendChild(neu('b', null, 'Inklusive, ohne Aufpreis')); zg.forEach(function (p) { zb.appendChild(neu('p', null, (p.bezeichnung ? p.bezeichnung + ': ' : '') + p.hinweis)); }); k.appendChild(zb); }
+    if (zg.length) { var zb = neu('div', 'agv-zugaben'); zb.appendChild(neu('b', null, 'Inklusive, ohne Aufpreis')); zg.forEach(function (p) { zb.appendChild(neu('p', null, (p.bezeichnung ? p.bezeichnung + ': ' : '') + ANR(p.hinweis))); }); k.appendChild(zb); }
     var pos = v.positionen || [], prev = i ? VAR[i - 1].positionen || [] : [];
     var auf = neu('button', 'agv-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
     auf.appendChild(neu('span', null, 'Alle ' + pos.length + ' Leistungen mit Preisen')); auf.appendChild(neu('span', null, '⌄'));
@@ -994,8 +1003,8 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       var o = prev.filter(function (q) { return schluessel(q) === schluessel(p); })[0];
       var tr = neu('tr', !i ? '' : !o ? 'neu' : (String(o.produkt_id) !== String(p.produkt_id) || Number(o.menge) !== Number(p.menge)) ? 'anders' : '');
       var c1 = neu('td', null, p.bezeichnung || 'Leistung'); if (p.zusatz) c1.appendChild(neu('span', 'ag-zusatz', ' ' + p.zusatz));
-      if (p.beschreibung) { var bs = neu('div', 'agv-hilfe', p.beschreibung); bs.style.fontSize = '13px'; c1.appendChild(bs); }
-      if (p.hinweis) c1.appendChild(zugabe(p.hinweis));
+      if (p.beschreibung) { var bs = neu('div', 'agv-hilfe', ANR(p.beschreibung)); bs.style.fontSize = '13px'; c1.appendChild(bs); }
+      if (p.hinweis) c1.appendChild(zugabe(ANR(p.hinweis)));
       tr.appendChild(c1); tr.appendChild(neu('td', 'r', zahl(p.menge == null ? 1 : p.menge) + (p.einheit && p.einheit !== 'pauschal' ? ' ' + p.einheit : '')));
       tr.appendChild(neu('td', 'r', !Number(p.betrag) ? 'inklusive' : p.typ === 'Barter' ? eur0(p.betrag) + ' (Barter)' : eur0(p.betrag))); bd.appendChild(tr);
     });
@@ -1168,7 +1177,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var g = neu('div', 'ag-mgl-liste');
     liste.forEach(function (m) {
       var k = neu('div', 'ag-mgl-k'); k.appendChild(neu('h3', null, m.titel));
-      if (m.beispiele) k.appendChild(neu('p', null, m.beispiele));
+      if (m.beispiele) k.appendChild(neu('p', null, ANR(m.beispiele)));
       if (m.preis) k.appendChild(neu('span', 'ag-mgl-preis', m.preis));
       var b = neu('button', null, 'Interessiert mich'); b.type = 'button'; b.setAttribute('aria-label', 'Interessiert mich: ' + m.titel);
       b.addEventListener('click', function () {
