@@ -1309,6 +1309,8 @@ a.impact-stat:hover { border-color: var(--color-brand-orange); box-shadow: var(-
    Ausschnitt nach unten verschieben (Marko, 01.08.2026). Eigene Klasse statt an
    .contact-person-photo zu drehen, weil die Basisklasse auf 12 weiteren Seiten läuft. */
 .contact-person-photo-andre img { object-position: center 30%; }
+/* Marko-Foto (Hochformat, Kopf im oberen Drittel): Ausschnitt auf Kopf und Schultern, sonst ist der Kopf im Kreis angeschnitten (Marko, 13.12.2026). */
+.contact-person-photo-marko img { object-position: center 0; transform: scale(1.5); transform-origin: 50% 35%; }
 
 /* Rückblick-Sektion Camps-Seite: Artikel + 4er-Foto-Grid in einer gemeinsamen
    Card, Fotos exakt so hoch wie der Artikeltext (align-items:stretch) statt

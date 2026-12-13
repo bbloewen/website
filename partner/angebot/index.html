@@ -1120,7 +1120,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var p = PERSONEN[String((tm && tm.mit) || 'andre').toLowerCase()] || PERSONEN.andre;
     txt($('ag-ap-name'), p.name); txt($('ag-ap-rolle'), p.rolle);
     $('ag-ap-foto').src = p.foto; $('ag-ap-foto').alt = p.name.split(' ')[0];
-    $('ag-ap-foto-box').classList.toggle('contact-person-photo-andre', p === PERSONEN.andre);
+    $('ag-ap-foto-box').classList.toggle('contact-person-photo-andre', p === PERSONEN.andre); $('ag-ap-foto-box').classList.toggle('contact-person-photo-marko', p === PERSONEN.marko);
     var a = $('ag-ap-mail'); a.href = 'mailto:' + p.mail; txt(a, p.mail);
   }
   function videoEinbauen(url, firma) {
