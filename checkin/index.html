@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Gäste-Check-in per QR-Code (Marko 13.12.2026, Migration 1001 in loewen-os): Aushang am VIP-Eingang und bei Veranstaltungen,
+     ?k=<Aushang-Code> (derselbe Code wie beim Helfer-Aushang, modus gast). 305 sucht in allen Gästelisten von heute.
+     Erkannt über den persönlichen Link (?h=), den gemerkten Gerätecode (gleicher Speicher wie beim Helfer-Check-in) oder Name
+     (Pflicht) und E-Mail (freiwillig). Unbekannte werden spontane Gäste, Telefon freiwillig. Datenschutzerklärung Abschnitt 12. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="format-detection" content="telephone=no" />
+<title>Check-in — Basketball Löwen Erfurt</title>
+<link rel="icon" href="/assets/logo/loewen-logo-4c.svg" />
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+<link rel="stylesheet" href="/css/colors_and_type.css?v=1785398309" />
+<meta name="theme-color" content="#00122D" />
+<script>window.goatcounter = { path: function () { return location.pathname; } };</script>
+<script data-goatcounter="https://goatcounter-production-5d8c.up.railway.app/count"
+        async src="//goatcounter-production-5d8c.up.railway.app/count.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f6;color:#00122D;font-weight:300;line-height:1.5}
+  .kopf{background:radial-gradient(110% 100% at 100% 0%,#0028AA 0%,#00122D 100%);padding:22px 20px 34px;text-align:center}
+  .kopf img{height:52px;background:#fff;border-radius:10px;padding:6px 10px}
+  main{max-width:480px;margin:-18px auto 40px;padding:0 14px}
+  .karte{background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 6px 24px rgba(0,18,45,.08)}
+  h1{font-weight:900;font-size:28px;line-height:1.15;margin:0 0 6px}h1 em{font-style:normal;color:#B55709}
+  .unter{color:#4b5563;margin:0 0 18px;font-size:15px}
+  .termin{border-left:4px solid #E5710B;background:#f6f7f9;border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:15px}.termin b{font-weight:600}
+  .feld{margin:0 0 12px}.feld label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+  .feld input{width:100%;font:400 18px Lexend,system-ui,sans-serif;padding:13px 12px;border:1px solid #cbd2dc;border-radius:8px}
+  .feld input:focus{outline:2px solid #B55709;outline-offset:1px;border-color:#B55709}
+  .knopf{display:block;width:100%;border:0;border-radius:10px;padding:16px 18px;font:700 18px Lexend,system-ui,sans-serif;background:#B55709;color:#fff;cursor:pointer;margin-top:6px}
+  .knopf:disabled{opacity:.6;cursor:wait}
+  .knopf.zweit{background:#fff;color:#00122D;border:2px solid #cbd2dc;font-weight:600;font-size:16px;padding:13px 16px}
+  .wahl{display:grid;gap:10px}
+  .link{background:none;border:0;padding:0;font:inherit;color:#0028AA;text-decoration:underline;cursor:pointer;font-size:14px}
+  .ok{width:72px;height:72px;border-radius:50%;background:#e6f4ea;color:#15803d;display:grid;place-items:center;margin:0 auto 10px;font-size:40px;font-weight:700}
+  .mitte{text-align:center}
+  .aufg{list-style:none;padding:0;margin:0 0 16px;font-size:15px}.aufg li{padding:8px 0;border-bottom:1px solid #eef1f6}.aufg li:last-child{border-bottom:0}
+  .hinweis{font-size:14px;color:#4b5563;margin:14px 0 0}
+  .fehler{background:#fef2f2;color:#991b1b;border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+  .gemerkt{font-size:14px;color:#15803d;margin:12px 0 0}
+  .frei{font-weight:300;color:#6b7280}
+  .versteckt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="kopf"><img src="/assets/logo/loewen-logo-4c.svg" alt="Basketball Löwen" /></div>
+<main><div class="karte" id="inhalt" aria-live="polite"><p class="unter">Einen Moment …</p></div></main>
+<script>
+(function () {
+  var API = 'https://ticketing.basketball-loewen.com/webhook/helfen-checkin';
+  var SPEICHER = 'loewen_helfer_checkin';   // derselbe Gerätecode wie beim Helfer-Check-in
+  var q = new URLSearchParams(location.search);
+  var K = (q.get('k') || '').replace(/[^0-9a-f]/g, ''), H = (q.get('h') || '').replace(/[^0-9a-f]/g, '');
+  var el = document.getElementById('inhalt'), INFO = null, LETZT = {};
+  function e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function gemerkt() { try { return localStorage.getItem(SPEICHER) || ''; } catch (x) { return ''; } }
+  function merken(t) { try { localStorage.setItem(SPEICHER, t); return true; } catch (x) { return false; } }
+  function vergessen() { try { localStorage.removeItem(SPEICHER); } catch (x) {} }
+  function post(b) {
+    b.modus = 'gast'; b.k = K; if (H) b.h = H; var t = gemerkt(); if (t && !b.vorname) b.t = t;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, meldung: 'Keine Verbindung. Bitte versuche es gleich noch einmal.' }; });
+  }
+  var KOPF = '<h1>Kurz <em>einchecken</em>.</h1><p class="unter">Scannen, Namen eingeben, fertig – damit wir wissen, wer heute da ist.</p>';
+  function listen(l) { return l && l.length ? '<ul class="aufg">' + l.map(function (x) { return '<li><b>' + e(x.titel) + '</b><br>' + e(x.liste) + (x.eingecheckt_um ? ' · eingecheckt ' + e(x.eingecheckt_um) + ' Uhr' : '') + '</li>'; }).join('') + '</ul>' : ''; }
+  function meldung(m) { el.innerHTML = KOPF + '<p class="fehler">' + e(m) + '</p>'; }
+
+  function start() {
+    if (!K) { meldung('Bitte scanne den QR-Code am Eingang.'); return; }
+    post({ fn: 'info' }).then(function (r) {
+      INFO = r;
+      if (!r.ok) { meldung(r.meldung || 'Das hat gerade nicht geklappt.'); return; }
+      if (!r.termine || !r.termine.length) { meldung(r.meldung); return; }
+      if (r.ich) erkannt(r.ich); else formular('', '');
+    });
+  }
+  function erkannt(ich) {
+    var l = ich.listen || [], schon = l.length && l.every(function (x) { return x.eingecheckt_um; });
+    el.innerHTML = KOPF + '<p>Hallo <b>' + e(ich.vorname) + '</b>!' + (l.length ? ' Du stehst heute auf der Gästeliste:' : '') + '</p>' + listen(l)
+      + (schon ? '<p class="gemerkt">Du bist schon eingecheckt.</p>' : '<button class="knopf" type="button" id="los">Einchecken</button>')
+      + '<p class="hinweis">Nicht ' + e(ich.vorname) + '? <button class="link" type="button" id="anders">Anderen Namen eingeben</button></p>';
+    var los = document.getElementById('los'); if (los) los.addEventListener('click', function () { los.disabled = true; einchecken({}); });
+    document.getElementById('anders').addEventListener('click', function () { vergessen(); H = ''; formular('', ''); });
+  }
+  function feld(id, name, label, typ, ac, frei) {
+    return '<div class="feld"><label for="' + id + '">' + label + (frei ? ' <span class="frei">(freiwillig)</span>' : '') + '</label><input id="' + id + '" name="' + name + '" type="' + typ + '" autocomplete="' + ac + '"'
+      + (frei ? '' : ' required') + ' maxlength="' + (typ === 'email' ? 120 : typ === 'tel' ? 30 : 80) + '"' + (typ === 'email' ? ' inputmode="email"' : '') + '></div>';
+  }
+  function formular(fehler, fokus) {
+    el.innerHTML = KOPF + (fehler ? '<p class="fehler">' + e(fehler) + '</p>' : '')
+      + '<form id="f" novalidate>' + feld('vn', 'vorname', 'Vorname', 'text', 'given-name') + feld('nn', 'nachname', 'Nachname', 'text', 'family-name')
+      + feld('em', 'email', 'E-Mail', 'email', 'email', true) + feld('te', 'telefon', 'Telefon', 'tel', 'tel', true)
+      + '<div class="versteckt" aria-hidden="true"><label for="ws">Website</label><input id="ws" name="website" tabindex="-1" autocomplete="off"></div>'
+      + '<button class="knopf" type="submit" id="los">Einchecken</button></form>';
+    ['vn', 'nn', 'em', 'te'].forEach(function (k) { if (LETZT[k]) document.getElementById(k).value = LETZT[k]; });
+    document.getElementById(fokus || 'vn').focus();
+    document.getElementById('f').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      ['vn', 'nn', 'em', 'te'].forEach(function (k) { LETZT[k] = document.getElementById(k).value.trim(); });
+      if (!LETZT.vn || !LETZT.nn) { formular('Bitte Vor- und Nachnamen eingeben.', LETZT.vn ? 'nn' : 'vn'); return; }
+      document.getElementById('los').disabled = true;
+      einchecken({ vorname: LETZT.vn, nachname: LETZT.nn, email: LETZT.em, telefon: LETZT.te, website: document.getElementById('ws').value });
+    });
+  }
+  function waehlen(b, l) {
+    el.innerHTML = KOPF + '<p><b>Zu welcher Veranstaltung kommst du?</b></p><div class="wahl">' + l.map(function (x) {
+      return '<button class="knopf zweit" type="button" data-v="' + e(x.v) + '">' + e(x.titel) + (x.beginn ? ' · ab ' + e(x.beginn) + ' Uhr' : '') + '</button>'; }).join('') + '</div>';
+    el.querySelectorAll('[data-v]').forEach(function (k) { k.addEventListener('click', function () { b.v = k.getAttribute('data-v'); el.innerHTML = '<p class="unter">Einen Moment …</p>'; einchecken(b); }); });
+  }
+  function einchecken(b) {
+    b.fn = 'einchecken';
+    post(Object.assign({}, b)).then(function (r) {
+      if (!r.ok) {
+        if (r.waehlen && r.termine && r.termine.length) { waehlen(b, r.termine); return; }
+        if (b.vorname || r.name_fehlt) formular(r.meldung, r.feld === 'email' ? 'em' : r.feld === 'telefon' ? 'te' : 'vn'); else meldung(r.meldung);
+        return;
+      }
+      el.innerHTML = '<div class="mitte"><div class="ok" aria-hidden="true">✓</div><h1>Willkommen, <em>' + e(r.vorname) + '</em>!</h1>'
+        + '<p class="unter">Du bist eingecheckt.</p></div>'
+        + (r.spontan ? listen(r.listen) + '<p>Du stehst heute nicht auf der Gästeliste. Wir haben dich eingetragen – bitte zeig diese Seite kurz am Eingang.</p>' : listen(r.listen))
+        + (r.auch_helfer && r.auch_helfer.length ? '<p class="hinweis">Auch als Helfer eingecheckt: ' + e(r.auch_helfer.join(', ')) + '.</p>' : '')
+        + (r.t ? '<button class="knopf zweit" type="button" id="merk">Auf diesem Handy merken</button><p class="hinweis">Dann reicht beim nächsten Mal ein Tipp. '
+          + 'Die Seite legt dafür einen zufälligen Code im Browser ab (<a href="/datenschutz.html#helfer-checkin">Datenschutz</a>).</p>' : '');
+      var m = document.getElementById('merk');
+      if (m) m.addEventListener('click', function () { var ok = merken(r.t); m.outerHTML = '<p class="gemerkt">' + (ok ? 'Gemerkt. Beim nächsten Mal reicht ein Tipp.' : 'Dein Browser erlaubt das leider nicht.') + '</p>'; });
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

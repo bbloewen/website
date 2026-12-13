@@ -121,6 +121,7 @@
         + '<p class="unter">Du bist eingecheckt' + (um ? ' (' + e(um) + ' Uhr)' : '') + '.</p></div>' + termin(aktTermin())
         + (r.angemeldet ? liste((r.aufgaben || []).filter(function (a) { return !a.spontan; }))
           : '<p>Du stehst heute nicht im Plan. Wir haben dich als spontane Hilfe eingetragen – sag bitte kurz der Schichtleitung Bescheid.</p>')
+        + (r.auch_gast && r.auch_gast.length ? '<p class="hinweis">Auch auf der Gästeliste eingecheckt: ' + e(r.auch_gast.join(', ')) + '.</p>' : '')
         + (r.t ? '<button class="knopf zweit" type="button" id="merk">Auf diesem Handy merken</button><p class="hinweis">Dann reicht beim nächsten Mal ein Tipp. '
           + 'Die Seite legt dafür einen zufälligen Code im Browser ab (<a href="/datenschutz.html#helfer-checkin">Datenschutz</a>).</p>' : '');
       var m = document.getElementById('merk');
