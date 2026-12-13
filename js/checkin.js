@@ -11,8 +11,8 @@
   var K = (q.get('k') || '').replace(/[^0-9a-f]/g, ''), H = (q.get('h') || '').replace(/[^0-9a-f]/g, '');
   var el = document.getElementById('inhalt'), V = '', INFO = null, LETZT = {};
   var T = GAST
-    ? { unter: 'Scannen, Namen eingeben, fertig – damit wir wissen, wer heute da ist.', ohneK: 'Bitte scanne den QR-Code am Eingang.', wahl: 'Zu welcher Veranstaltung kommst du?', danke: 'Willkommen', liste: ' Du stehst heute auf der Gästeliste:' }
-    : { unter: 'Scannen, tippen, fertig – damit wir wissen, wer heute mithilft.', ohneK: 'Bitte scanne den QR-Code am Aushang.', wahl: 'Wo hilfst du heute?', danke: 'Danke', liste: ' Du bist heute eingetragen für:' };
+    ? { ohneK: 'Bitte scanne den QR-Code am Eingang.', wahl: 'Zu welcher Veranstaltung kommst du?', danke: 'Willkommen', liste: ' Du stehst heute auf der Gästeliste:' }
+    : { ohneK: 'Bitte scanne den QR-Code am Aushang.', wahl: 'Wo hilfst du heute?', danke: 'Danke', liste: ' Du bist heute eingetragen für:' };
   function e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function gemerkt() { try { return localStorage.getItem(SPEICHER) || ''; } catch (x) { return ''; } }
   function merken(t) { try { localStorage.setItem(SPEICHER, t); return true; } catch (x) { return false; } }
@@ -23,7 +23,7 @@
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, meldung: 'Keine Verbindung. Bitte versuche es gleich noch einmal.' }; });
   }
-  var KOPF = '<h1>Kurz <em>einchecken</em>.</h1><p class="unter">' + T.unter + '</p>';
+  var KOPF = '<h1 class="mitte">Kurz <em>einchecken</em>.</h1>';   // nur die Überschrift, mittig (Marko 13.12.2026)
   function laden() { el.innerHTML = '<p class="unter">Einen Moment …</p>'; }
   function meldung(m) { el.innerHTML = KOPF + '<p class="fehler">' + e(m) + '</p>'; }
   function termin(x) { return x && !GAST ? '<div class="termin"><b>' + e(x.titel) + '</b>' + (x.beginn ? '<br>ab ' + e(x.beginn) + ' Uhr' : '') + (x.ort ? '<br>' + e(x.ort) : '') + '</div>' : ''; }

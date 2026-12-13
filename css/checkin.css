@@ -5,7 +5,7 @@
   .kopf img{height:52px;background:#fff;border-radius:10px;padding:6px 10px}
   main{max-width:480px;margin:-18px auto 40px;padding:0 14px}
   .karte{background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 6px 24px rgba(0,18,45,.08)}
-  h1{font-weight:900;font-size:28px;line-height:1.15;margin:0 0 6px}h1 em{font-style:normal;color:#B55709}
+  h1{font-weight:900;font-size:28px;line-height:1.15;margin:0 0 18px}h1 em{font-style:normal;color:#B55709}
   .unter{color:#4b5563;margin:0 0 18px;font-size:15px}
   .termin{border-left:4px solid #E5710B;background:#f6f7f9;border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:15px}.termin b{font-weight:600}
   .feld{margin:0 0 12px}.feld label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
