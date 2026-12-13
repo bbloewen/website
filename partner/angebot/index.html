@@ -204,7 +204,6 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 .ag-folie:focus-visible { outline: 3px solid #F09E4C; outline-offset: -3px; }
 .ag-video-platz { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #c9cfdb; font-size: 15px; padding: 16px; border: 2px dashed #3a4a6b; border-radius: 14px; }
 .ag-zugabe { display: block; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #11763c; font-weight: 400; }
-.ag-zugabe b { font-weight: 600; }
 .agv-zugaben { background: #eef8f1; border: 1px solid #cfe9d8; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #0d5c2f; }
 .agv-zugaben b { display: block; font-weight: 600; margin: 0 0 4px; }
 .agv-zugaben p { margin: 0; }
@@ -721,7 +720,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     return box;
   }
   // 983: Hinweis an der Leistung, etwa eine Zugabe ohne Aufpreis
-  function zugabe(h) { var z = neu('span', 'ag-zugabe'); z.appendChild(neu('b', null, '＋ ')); z.appendChild(document.createTextNode(h)); return z; }
+  function zugabe(h) { return neu('span', 'ag-zugabe', '+ ' + h); }
   function textBox(p) {
     var t = neu('span', 'ag-t');
     var b = neu('b', null, p.bezeichnung || 'Position');
