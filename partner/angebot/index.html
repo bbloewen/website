@@ -439,7 +439,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
 <main id="main">
   <div class="ag-vorschau" id="ag-vorschau" role="note" hidden>Vorschau (wird nicht gezählt)</div>
-  <div class="ag-wrap ag-laden" id="ag-laden" role="status">Ihr Angebot wird geladen …</div>
+  <div class="ag-wrap ag-laden" id="ag-laden" role="status">Angebot wird geladen …</div>
 
   <div class="ag-wrap ag-schmal ag-fehler" id="ag-fehler" hidden>
     <h1>Dieses Angebot können wir gerade nicht anzeigen.</h1>
@@ -476,7 +476,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
         <aside class="ag-seite" id="ag-seite" aria-label="Zusammenfassung und nächste Schritte">
           <div class="ag-summe" id="ag-summe-box">
-            <h2>Ihre Zusammenstellung</h2>
+            <h2 id="ag-zus-h">Ihre Zusammenstellung</h2>
             <table aria-live="polite" aria-atomic="true" id="ag-summe">
               <tbody>
                 <tr><td>Summe netto</td><td class="num" id="ag-netto"></td></tr>
@@ -526,7 +526,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
           <form class="ag-form" id="ag-ablehnen-form" novalidate hidden>
             <h3>Angebot ablehnen</h3>
-            <label for="ag-grund">Möchten Sie uns einen Grund nennen? <span class="ag-opt">(optional)</span></label>
+            <label for="ag-grund"><span id="ag-grund-t">Möchten Sie uns einen Grund nennen?</span> <span class="ag-opt">(optional)</span></label>
             <textarea id="ag-grund" maxlength="1000"></textarea>
             <div class="ag-fehlerbox" id="ag-ablehnen-fehler" role="alert" hidden></div>
             <div class="ag-zeile">
@@ -802,7 +802,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var gruppen = [];
     wahl.forEach(function (p) { var g = p.wahlgruppe || 'Variante'; if (gruppen.indexOf(g) < 0) gruppen.push(g); });
     gruppen.forEach(function (g, gi) {
-      var fs = neu('fieldset', 'ag-gruppe'); var lg = neu('legend', null, 'Bitte wählen Sie: '); lg.appendChild(neu('span', null, g));
+      var fs = neu('fieldset', 'ag-gruppe'); var lg = neu('legend', null, T('Bitte wähle: ', 'Bitte wählen Sie: ', 'Bitte wählt: ')); lg.appendChild(neu('span', null, g));
       fs.appendChild(lg); fs.setAttribute('data-gruppe', g);
       var opts = wahl.filter(function (p) { return (p.wahlgruppe || 'Variante') === g; });
       var vor = false;
@@ -811,7 +811,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     });
     if (zusatz.length) {
       var fz = neu('fieldset', 'ag-gruppe'); fz.appendChild(neu('legend', null, 'Optional dazu'));
-      fz.appendChild(neu('p', 'ag-gruppe-hilfe', 'Wählen Sie aus, was Sie zusätzlich möchten.'));
+      fz.appendChild(neu('p', 'ag-gruppe-hilfe', T('Wähl aus, was du zusätzlich möchtest.', 'Wählen Sie aus, was Sie zusätzlich möchten.', 'Wählt aus, was ihr zusätzlich möchtet.')));
       zusatz.forEach(function (p) { fz.appendChild(zeileWahl(p, 'checkbox', null)); });
       f.appendChild(fz);
     }
@@ -873,7 +873,9 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var firma = d.firma || 'Ihr Unternehmen';
     document.title = 'Angebot für ' + firma + ' — Basketball Löwen';
     var h = $('ag-h1'); h.textContent = 'Angebot für '; h.appendChild(neu('span', 'ag-or', firma));
-    txt($('ag-eyebrow'), T('Dein Angebot', 'Ihr Angebot'));
+    txt($('ag-eyebrow'), T('Dein Angebot', 'Ihr Angebot', 'Euer Angebot'));
+    txt($('ag-zus-h'), T('Deine Zusammenstellung', 'Ihre Zusammenstellung', 'Eure Zusammenstellung'));
+    txt($('ag-grund-t'), T('Möchtest du uns einen Grund nennen?', 'Möchten Sie uns einen Grund nennen?', 'Möchtet ihr uns einen Grund nennen?'));
     logosBauen(d.logo, firma);
     ansprechBauen(d.termin);
     var m = $('ag-meta'); m.textContent = '';
@@ -914,13 +916,13 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
     var st = String(d.status || 'angebot');
     if (st === 'entwurf' || st === 'unterschrieben') {
-      statusZeigen('gut', 'Dieses Angebot ist angenommen. Danke!', ' Den Vertrag bekommen Sie von uns. Das Angebot können Sie weiterhin als PDF herunterladen.');
+      statusZeigen('gut', 'Dieses Angebot ist angenommen. Danke!', T(' Den Vertrag bekommst du von uns. Das Angebot kannst du weiterhin als PDF herunterladen.', ' Den Vertrag bekommen Sie von uns. Das Angebot können Sie weiterhin als PDF herunterladen.', ' Den Vertrag bekommt ihr von uns. Das Angebot könnt ihr weiterhin als PDF herunterladen.'));
       eingabenSperren(); $('ag-annehmen').hidden = true; $('ag-ablehnen').hidden = true; erledigt = true;
     } else if (st === 'abgelehnt') {
-      statusZeigen('neutral', 'Zu diesem Angebot haben wir Ihre Rückmeldung erhalten.', ' Möchten Sie doch noch einmal sprechen? Schreiben Sie uns an', true);
+      statusZeigen('neutral', T('Zu diesem Angebot haben wir deine Rückmeldung erhalten.', 'Zu diesem Angebot haben wir Ihre Rückmeldung erhalten.', 'Zu diesem Angebot haben wir eure Rückmeldung erhalten.'), T(' Möchtest du doch noch einmal sprechen? Schreib uns an', ' Möchten Sie doch noch einmal sprechen? Schreiben Sie uns an', ' Möchtet ihr doch noch einmal sprechen? Schreibt uns an'), true);
       eingabenSperren(); $('ag-annehmen').hidden = true; $('ag-ablehnen').hidden = true; erledigt = true;
     } else if (d.abgelaufen) {
-      statusZeigen('', 'Dieses Angebot ist abgelaufen.', ' Die Gültigkeit endete am ' + datum(d.gueltig_bis) + '. Melden Sie sich gern, wir schicken Ihnen ein aktuelles Angebot:', true);
+      statusZeigen('', 'Dieses Angebot ist abgelaufen.', ' Die Gültigkeit endete am ' + datum(d.gueltig_bis) + T('. Melde dich gern, wir schicken dir ein aktuelles Angebot:', '. Melden Sie sich gern, wir schicken Ihnen ein aktuelles Angebot:', '. Meldet euch gern, wir schicken euch ein aktuelles Angebot:'), true);
       entscheidenSperren('Ein abgelaufenes Angebot kann nicht mehr angenommen werden.');
     } else if (VORSCHAU) {
       entscheidenSperren('In der Vorschau sind Annehmen und Ablehnen gesperrt.');
@@ -934,7 +936,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   // Preise: Rest der laufenden Saison (anteilig, ggf. mit Einstiegsnachlass) und Folgesaisons zum Listenpreis.
   // Gemessen wird je Variante die Verweildauer (Karte zu mindestens 60 % sichtbar, Seite im Vordergrund), Öffnen, Wahl, Vergleich und Optionen; nie in der Vorschau.
   var VAR = null, LAUF = null, AKT = 0, GEW = 0, MESS = [], VERWEIL = {}, KARTEN = [];
-  function T(du, sie) { return D && D.du ? du : sie; }
+  function T(du, sie, ihr) { if (!D || !D.du) return sie; return D.mehrzahl && ihr != null ? ihr : du; }   // ihr: Du an mehrere Personen (vertrag.angebot_mehrzahl, 1005)
   function eur0(n) { n = Number(n) || 0; return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); }
   function messen(art, variante) { if (VORSCHAU || !VAR || erledigt) return; MESS.push({ art: art, variante: variante }); }
   function messSenden() {
@@ -1019,7 +1021,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   function variantenBauen() {
     var f = $('ag-auswahl'); f.textContent = '';
     var kopf = neu('div', 'agv-kopf'), kl = neu('div');
-    kl.appendChild(neu('h2', null, T('Deine Varianten', 'Ihre Varianten'))); kl.appendChild(neu('p', 'agv-hilfe', T('Wisch durch oder tipp oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.', 'Wischen Sie durch oder tippen Sie oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.')));
+    kl.appendChild(neu('h2', null, T('Deine Varianten', 'Ihre Varianten', 'Eure Varianten'))); kl.appendChild(neu('p', 'agv-hilfe', T('Wisch durch oder tipp oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.', 'Wischen Sie durch oder tippen Sie oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.', 'Wischt durch oder tippt oben auf eine Variante. Jede zeigt, was sich zur vorigen ändert.')));
     kopf.appendChild(kl);
     var nav = neu('div', 'agv-nav'), tabs = neu('div', 'agv-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Varianten');
     VAR.forEach(function (v, i) { var b = neu('button', null, v.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-agv-tab', String(i)); b.setAttribute('aria-controls', 'agv-slider'); if (v.empfohlen) b.appendChild(neu('small', null, 'Empfehlung')); b.addEventListener('click', function () { geh(i); }); tabs.appendChild(b); });
@@ -1093,7 +1095,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     (D.optionen || []).forEach(function (o) { if (ids.indexOf(String(o.id)) < 0) return; n++; rest += Number(o.rest_netto) || 0; saison += Number(o.saison_netto) || 0; ust += (Number(o.rest_netto) || 0) * (o.ust != null && o.ust !== '' ? Number(o.ust) : Number(D.ust || 0)) / 100; });
     rest = cent(rest); ust = cent(ust);
     KARTEN.forEach(function (k, j) { k.classList.toggle('gew', j === GEW); var b = k.querySelector('.agv-wahl'); txt(b, j === GEW ? '✓ Gewählt' : 'Diese Variante wählen'); b.setAttribute('aria-pressed', String(j === GEW)); });
-    var a = $('agv-auswahl'); a.textContent = ''; a.appendChild(document.createTextNode(T('Deine Auswahl: ', 'Ihre Auswahl: '))); a.appendChild(neu('b', null, v.name)); if (n) a.appendChild(document.createTextNode(' + ' + n + ' Option' + (n > 1 ? 'en' : '')));
+    var a = $('agv-auswahl'); a.textContent = ''; a.appendChild(document.createTextNode(T('Deine Auswahl: ', 'Ihre Auswahl: ', 'Eure Auswahl: '))); a.appendChild(neu('b', null, v.name)); if (n) a.appendChild(document.createTextNode(' + ' + n + ' Option' + (n > 1 ? 'en' : '')));
     txt($('ag-netto').previousElementSibling, (LAUF && !LAUF.voll ? 'Rest der Saison ' + LAUF.erste : 'Saison ' + ((LAUF && LAUF.erste) || '')) + ' netto');
     txt($('ag-netto'), eur0(rest)); txt($('ag-ust-label'), 'USt'); txt($('ag-ust'), euro(ust)); txt($('ag-brutto'), euro(cent(rest + ust)));
     $('ag-zeile-cash').hidden = true; $('ag-zeile-barter').hidden = true;
@@ -1140,7 +1142,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     };
     if (/\.(mp4|webm|mov)(\?|#|$)/i.test(url)) {
       var v = document.createElement('video'), gestartet = false, halb = false;
-      v.src = url; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.style.visibility = 'hidden'; v.setAttribute('aria-label', T('Video für dich', 'Video für Sie'));
+      v.src = url; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.style.visibility = 'hidden'; v.setAttribute('aria-label', T('Video für dich', 'Video für Sie', 'Video für euch'));
       v.addEventListener('play', function () { if (!gestartet) { gestartet = true; videoMelden('video_start'); } });
       v.addEventListener('timeupdate', function () { if (!halb && v.duration && v.currentTime / v.duration >= 0.5) { halb = true; videoMelden('video_halb'); } });
       v.addEventListener('ended', function () { videoMelden('video_ende'); });
@@ -1154,7 +1156,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       folie(function () {
         var f = document.createElement('iframe');
         f.src = src + (/heygen\.com\/embeds\//.test(src) ? (src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1' : (yt || vm ? '&autoplay=1' : ''));
-        f.title = T('Video für dich', 'Video für Sie'); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen', '');
+        f.title = T('Video für dich', 'Video für Sie', 'Video für euch'); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen', '');
         box.appendChild(f); videoMelden('video_start');
       });
     }
@@ -1162,7 +1164,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   function moeglichkeitenBauen(liste) {
     var sec = neu('section', 'ag-mgl'); sec.setAttribute('aria-labelledby', 'ag-mgl-h2');
     var h = neu('h2', null, 'Weitere Möglichkeiten'); h.id = 'ag-mgl-h2'; sec.appendChild(h);
-    sec.appendChild(neu('p', 'ag-gruppe-hilfe', T('Nicht im Paketpreis. Wenn dich etwas interessiert, drück einfach den Knopf, wir melden uns mit einem Vorschlag.', 'Nicht im Paketpreis. Wenn Sie etwas interessiert, drücken Sie einfach den Knopf, wir melden uns mit einem Vorschlag.')));
+    sec.appendChild(neu('p', 'ag-gruppe-hilfe', T('Nicht im Paketpreis. Wenn dich etwas interessiert, drück einfach den Knopf, wir melden uns mit einem Vorschlag.', 'Nicht im Paketpreis. Wenn Sie etwas interessiert, drücken Sie einfach den Knopf, wir melden uns mit einem Vorschlag.', 'Nicht im Paketpreis. Wenn euch etwas interessiert, drückt einfach den Knopf, wir melden uns mit einem Vorschlag.')));
     var g = neu('div', 'ag-mgl-liste');
     liste.forEach(function (m) {
       var k = neu('div', 'ag-mgl-k'); k.appendChild(neu('h3', null, m.titel));
@@ -1197,20 +1199,20 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     }
     var fk = neu('button', 'ag-btn', 'Frage stellen'); fk.type = 'button'; fk.id = 'agv-frage-knopf'; fk.setAttribute('aria-expanded', 'false'); fk.setAttribute('aria-controls', 'agv-frage'); ak.insertBefore(fk, vorPdf);
     var ff = neu('form', 'ag-form'); ff.id = 'agv-frage'; ff.hidden = true; ff.noValidate = true; ak.parentNode.insertBefore(ff, $('ag-teilen'));
-    ff.innerHTML = '<h3>' + T('Deine Frage', 'Ihre Frage') + '</h3><label for="agv-frage-text">' + T('Was möchtest du wissen?', 'Was möchten Sie wissen?') + '</label><textarea id="agv-frage-text" maxlength="2000"></textarea>' +
+    ff.innerHTML = '<h3>' + T('Deine Frage', 'Ihre Frage', 'Eure Frage') + '</h3><label for="agv-frage-text">' + T('Was möchtest du wissen?', 'Was möchten Sie wissen?', 'Was möchtet ihr wissen?') + '</label><textarea id="agv-frage-text" maxlength="2000"></textarea>' +
       '<label for="agv-frage-mail">' + T('Deine E-Mail für die Antwort', 'Ihre E-Mail für die Antwort') + ' <span class="ag-opt">(optional)</span></label><input type="email" id="agv-frage-mail" maxlength="200" autocomplete="email">' +
       '<div class="ag-fehlerbox" id="agv-frage-fehler" role="alert" hidden></div><div class="ag-zeile"><button type="submit" class="ag-btn haupt" id="agv-frage-senden">Frage senden</button></div>';
     if (D.kontakt && D.kontakt.email) $('agv-frage-mail').value = D.kontakt.email;   // E-Mail des Kontakts vorbelegt (Abnahme 12.12.2026)
     fk.addEventListener('click', function () { var auf = ff.hidden; extrasZu(); ff.hidden = !auf; fk.setAttribute('aria-expanded', String(auf)); if (auf) $('agv-frage-text').focus(); });
     ff.addEventListener('submit', function (e) {
       e.preventDefault();
-      var t = $('agv-frage-text').value.trim(); if (!t) { boxFehler('agv-frage-fehler', T('Bitte schreib deine Frage.', 'Bitte schreiben Sie Ihre Frage.')); return; }
+      var t = $('agv-frage-text').value.trim(); if (!t) { boxFehler('agv-frage-fehler', T('Bitte schreib deine Frage.', 'Bitte schreiben Sie Ihre Frage.', 'Bitte schreibt eure Frage.')); return; }
       if (VORSCHAU) { boxFehler('agv-frage-fehler', 'Vorschau: Die Frage ginge jetzt an ' + wer + '.'); return; }
       var k = $('agv-frage-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
       post({ code: CODE, aktion: 'frage', text: t, email: $('agv-frage-mail').value.trim() }).then(function (r) {
-        if (r && r.ok) { ff.textContent = ''; ff.appendChild(neu('p', 'ag-text', T('Danke! ' + wer + ' meldet sich bei dir.', 'Vielen Dank! ' + wer + ' meldet sich bei Ihnen.'))); }
+        if (r && r.ok) { ff.textContent = ''; ff.appendChild(neu('p', 'ag-text', T('Danke! ' + wer + ' meldet sich bei dir.', 'Vielen Dank! ' + wer + ' meldet sich bei Ihnen.', 'Danke! ' + wer + ' meldet sich bei euch.'))); }
         else { boxFehler('agv-frage-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt.'); k.disabled = false; txt(k, 'Frage senden'); }
-      }).catch(function () { boxFehler('agv-frage-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Frage senden'); });
+      }).catch(function () { boxFehler('agv-frage-fehler', T('Keine Verbindung. Bitte versuch es noch einmal.', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.', 'Keine Verbindung. Bitte versucht es noch einmal.')); k.disabled = false; txt(k, 'Frage senden'); });
     });
   }
   function extrasZu() {
@@ -1224,14 +1226,14 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   function terminBauen(box, wer) {
     box.appendChild(neu('h3', null, 'Termin mit ' + wer));
     // Termin immer 30 Minuten (Marko 13.12.2026: nicht nach schnellem Abfertigen aussehen), keine Auswahl der Dauer mehr.
-    box.appendChild(neu('p', 'ag-text', T('30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wähl einfach eine freie Zeit.', '30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wählen Sie einfach eine freie Zeit.')));
+    box.appendChild(neu('p', 'ag-text', T('30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wähl einfach eine freie Zeit.', '30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wählen Sie einfach eine freie Zeit.', '30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wählt einfach eine freie Zeit.')));
     var ziel = neu('div'), gewaehlt = null, dauer = 30;
     box.appendChild(ziel);
     function laden() {
       ziel.textContent = 'Freie Termine werden geladen …';
       terminSenden({ aktion: 'slots', dauer: dauer }, function (r) {
         ziel.textContent = '';
-        if (!r || !r.ok || !(r.slots || []).length) { ziel.appendChild(neu('p', 'ag-text', T('Gerade ist kein freier Termin zu finden. Stell gern eine Frage, ' + wer + ' meldet sich.', 'Gerade ist kein freier Termin zu finden. Stellen Sie gern eine Frage, ' + wer + ' meldet sich.'))); return; }
+        if (!r || !r.ok || !(r.slots || []).length) { ziel.appendChild(neu('p', 'ag-text', T('Gerade ist kein freier Termin zu finden. Stell gern eine Frage, ' + wer + ' meldet sich.', 'Gerade ist kein freier Termin zu finden. Stellen Sie gern eine Frage, ' + wer + ' meldet sich.', 'Gerade ist kein freier Termin zu finden. Stellt gern eine Frage, ' + wer + ' meldet sich.'))); return; }
         var tage = {}, reihe = []; r.slots.forEach(function (s) { if (!tage[s.tag]) { tage[s.tag] = []; reihe.push(s.tag); } tage[s.tag].push(s); });
         reihe.forEach(function (tg) {
           var t = neu('div', 'agv-tag-zeile'); t.appendChild(neu('b', null, tg)); var z = neu('div', 'agv-zeiten');
@@ -1248,7 +1250,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
           if (VORSCHAU) { boxFehler('agv-t-fehler', 'Vorschau: Hier würde jetzt der Termin mit ' + wer + ' am ' + gewaehlt.tag + ' um ' + gewaehlt.zeit + ' Uhr gebucht.'); return; }
           bk.disabled = true; txt(bk, 'Einen Moment …');
           terminSenden({ aktion: 'buchen', dauer: dauer, start: gewaehlt.start, name: $('agv-t-name').value.trim(), email: $('agv-t-mail').value.trim() }, function (x) {
-            if (x && x.ok) { box.textContent = ''; box.appendChild(neu('p', 'ag-text', 'Der Termin mit ' + wer + ' steht: ' + x.beginn_text + '. ' + T('Die Einladung mit dem Link zu Google Meet ist an dich unterwegs.', 'Die Einladung mit dem Link zu Google Meet ist an Sie unterwegs.'))); return; }
+            if (x && x.ok) { box.textContent = ''; box.appendChild(neu('p', 'ag-text', 'Der Termin mit ' + wer + ' steht: ' + x.beginn_text + '. ' + T('Die Einladung mit dem Link zu Google Meet ist an dich unterwegs.', 'Die Einladung mit dem Link zu Google Meet ist an Sie unterwegs.', 'Die Einladung mit dem Link zu Google Meet ist an euch unterwegs.'))); return; }
             bk.disabled = false; txt(bk, 'Termin buchen'); boxFehler('agv-t-fehler', (x && x.meldung) || 'Das hat nicht geklappt. Bitte später noch einmal versuchen.');
           });
         });
@@ -1291,7 +1293,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   $('ag-kopieren').addEventListener('click', function () {
     var inp = $('ag-teilen-url');
     function gut() { txt($('ag-teilen-meldung'), 'Link kopiert.'); weiterGezaehlt(); }
-    function alt() { inp.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) gut(); else txt($('ag-teilen-meldung'), 'Bitte markieren und kopieren Sie den Link oben.'); }
+    function alt() { inp.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) gut(); else txt($('ag-teilen-meldung'), T('Bitte markiere und kopiere den Link oben.', 'Bitte markieren und kopieren Sie den Link oben.', 'Bitte markiert und kopiert den Link oben.')); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(gut, alt); else alt();
   });
   $('ag-mail').addEventListener('click', weiterGezaehlt);
@@ -1316,16 +1318,16 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var name = $('ag-name').value.trim();
     if (!name) { boxFehler('ag-annehmen-fehler', T('Bitte trag deinen Namen ein.', 'Bitte tragen Sie Ihren Namen ein.')); $('ag-name').focus(); return; }
     var offeneGruppe = Array.prototype.filter.call($('ag-auswahl').querySelectorAll('fieldset[data-gruppe]'), function (fs) { return !fs.querySelector('input:checked'); })[0];
-    if (offeneGruppe) { boxFehler('ag-annehmen-fehler', 'Bitte wählen Sie noch: ' + offeneGruppe.getAttribute('data-gruppe') + '.'); return; }
-    if (!$('ag-bestaetigt').checked) { boxFehler('ag-annehmen-fehler', 'Bitte bestätigen Sie die verbindliche Annahme.'); $('ag-bestaetigt').focus(); return; }
+    if (offeneGruppe) { boxFehler('ag-annehmen-fehler', T('Bitte wähle noch: ', 'Bitte wählen Sie noch: ', 'Bitte wählt noch: ') + offeneGruppe.getAttribute('data-gruppe') + '.'); return; }
+    if (!$('ag-bestaetigt').checked) { boxFehler('ag-annehmen-fehler', T('Bitte bestätige die verbindliche Annahme.', 'Bitte bestätigen Sie die verbindliche Annahme.', 'Bitte bestätigt die verbindliche Annahme.')); $('ag-bestaetigt').focus(); return; }
     boxFehler('ag-annehmen-fehler', '');
     var k = $('ag-annehmen-senden'); k.disabled = true; txt(k, 'Wird gesendet …');
     var body = VAR ? { code: CODE, aktion: 'annehmen', variante: GEW + 1, optionen: optGewaehlt(), name: name } : { code: CODE, aktion: 'annehmen', auswahl: gewaehlteIds(), name: name };
     var fn = $('ag-funktion').value.trim(); if (fn) body.funktion = fn;
     post(body).then(function (r) {
-      if (r && r.ok) { messSenden(); abschluss('Vielen Dank!', VAR ? T(' Du hast ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommst du von uns zur Unterschrift.', ' Sie haben ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommen Sie von uns zur Unterschrift.') : ' Wir melden uns mit dem Vertrag.'); }
-      else { boxFehler('ag-annehmen-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); }
-    }).catch(function () { boxFehler('ag-annehmen-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Verbindlich annehmen'); });
+      if (r && r.ok) { messSenden(); abschluss('Vielen Dank!', VAR ? T(' Du hast ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommst du von uns zur Unterschrift.', ' Sie haben ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommen Sie von uns zur Unterschrift.', ' Ihr habt ' + VAR[GEW].name + ' gewählt. Den Vertrag bekommt ihr von uns zur Unterschrift.') : ' Wir melden uns mit dem Vertrag.'); }
+      else { boxFehler('ag-annehmen-fehler', (r && r.meldung) || T('Das hat leider nicht geklappt. Bitte versuch es noch einmal.', 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.', 'Das hat leider nicht geklappt. Bitte versucht es noch einmal.')); k.disabled = false; txt(k, 'Verbindlich annehmen'); }
+    }).catch(function () { boxFehler('ag-annehmen-fehler', T('Keine Verbindung. Bitte versuch es noch einmal.', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.', 'Keine Verbindung. Bitte versucht es noch einmal.')); k.disabled = false; txt(k, 'Verbindlich annehmen'); });
   });
 
   $('ag-ablehnen-form').addEventListener('submit', function (e) {
@@ -1335,9 +1337,9 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var body = { code: CODE, aktion: 'ablehnen' };
     var g = $('ag-grund').value.trim(); if (g) body.grund = g;
     post(body).then(function (r) {
-      if (r && r.ok) abschluss('Danke für Ihre Rückmeldung.', ' Schade, dass es diesmal nicht passt. Vielleicht kommen wir später wieder zusammen.');
-      else { boxFehler('ag-ablehnen-fehler', (r && r.meldung) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Absage senden'); }
-    }).catch(function () { boxFehler('ag-ablehnen-fehler', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.'); k.disabled = false; txt(k, 'Absage senden'); });
+      if (r && r.ok) abschluss(T('Danke für deine Rückmeldung.', 'Danke für Ihre Rückmeldung.', 'Danke für eure Rückmeldung.'), ' Schade, dass es diesmal nicht passt. Vielleicht kommen wir später wieder zusammen.');
+      else { boxFehler('ag-ablehnen-fehler', (r && r.meldung) || T('Das hat leider nicht geklappt. Bitte versuch es noch einmal.', 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.', 'Das hat leider nicht geklappt. Bitte versucht es noch einmal.')); k.disabled = false; txt(k, 'Absage senden'); }
+    }).catch(function () { boxFehler('ag-ablehnen-fehler', T('Keine Verbindung. Bitte versuch es noch einmal.', 'Keine Verbindung. Bitte versuchen Sie es noch einmal.', 'Keine Verbindung. Bitte versucht es noch einmal.')); k.disabled = false; txt(k, 'Absage senden'); });
   });
 
   // ---------- Start ----------
