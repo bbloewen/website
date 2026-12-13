@@ -41,7 +41,21 @@ main#main { background: #fff; color: var(--color-brand-navy, #00122D); }
 .ag-meta span + span::before { content: '·'; margin-right: 14px; color: #9aa3b2; }
 @media (max-width: 479px) { .ag-meta span + span::before { content: none; } }
 .ag-text { font-size: 16px; line-height: 1.6; font-weight: 300; margin: 0 0 12px; }
-.ag-hero { padding: 28px 0 18px; }
+/* Blauer Kopf mit beiden Logos wie beim Club-100-Angebot (Marko 13.12.2026) */
+.ag-hero { background: radial-gradient(110% 100% at 100% 0%, #0028AA 0%, #00122D 100%); color: #fff; padding: 34px 0 30px; }
+.ag-hero-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.ag-hero-zeile > div:first-child { flex: 1 1 420px; min-width: 0; }
+.ag-hero .ag-eyebrow { color: #F09E4C; margin-bottom: 8px; }
+.ag-hero .ag-h1 { color: #fff; font-size: clamp(26px, 5vw, 40px); margin-bottom: 10px; }
+.ag-hero .ag-or { color: #F09E4C; }
+.ag-hero .ag-meta { color: #c9d3ea; }
+.ag-hero .ag-meta span + span::before { color: #6f7fa6; }
+.ag-logos { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 16px; }
+.ag-logos img { height: 52px; width: auto; max-width: 180px; object-fit: contain; display: block; }
+.ag-logos .k-x { font: 800 18px 'Lexend', sans-serif; color: #00122D; }
+.ag-logos b { font: 800 18px 'Lexend', sans-serif; color: #00122D; }
+.ag-start { padding-top: 4px; padding-bottom: 18px; }
+.ag-ansprech { margin-top: 24px; }
 .ag-vorschau { background: #FFF4E8; border-bottom: 1px solid #FBDDC0; color: #7a3a06; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 8px 16px; }
 .ag-hinweis { border-radius: 14px; padding: 14px 16px; margin: 16px 0 0; font-size: 15px; line-height: 1.55; border: 1px solid #f1d3b0; background: #fff8f1; }
 .ag-hinweis.gut { border-color: #b9dcc4; background: #eef8f1; }
@@ -119,8 +133,6 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 .ag-teilen input { margin: 0 !important; font-size: 14px !important; }
 .ag-danke { border: 1px solid #b9dcc4; background: #eef8f1; border-radius: 14px; padding: 16px 18px; margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #00122D; }
 .ag-danke b { display: block; font-size: 17px; font-weight: 800; margin: 0 0 4px; }
-.ag-kontakt { border-top: 1px solid #eef0f4; padding: 24px 0 44px; font-size: 15px; line-height: 1.6; color: #3d4757; }
-.ag-kontakt a { color: #0028AA; font-weight: 600; }
 .ag-laden, .ag-fehler { padding: 80px 0; text-align: center; color: #5b6475; }
 .ag-fehler h1 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); color: #00122D; margin: 0 0 12px; }
 .ag-fehler .ag-btn { width: auto; }
@@ -437,15 +449,20 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
   <div id="ag-inhalt" hidden>
     <section class="ag-hero" aria-labelledby="ag-h1">
-      <div class="ag-wrap">
-        <p class="ag-eyebrow">Ihr Angebot</p>
-        <h1 class="ag-h1" id="ag-h1"></h1>
-        <p class="ag-meta" id="ag-meta"></p>
-        <p class="ag-einleitung" id="ag-einleitung" hidden></p>
-        <div class="ag-video" id="ag-video" hidden></div>
-        <div class="ag-hinweis" id="ag-status" role="status" hidden></div>
+      <div class="ag-wrap ag-hero-zeile">
+        <div>
+          <p class="ag-eyebrow" id="ag-eyebrow">Ihr Angebot</p>
+          <h1 class="ag-h1" id="ag-h1"></h1>
+          <p class="ag-meta" id="ag-meta"></p>
+        </div>
+        <div class="ag-logos" id="ag-logos"><img src="/assets/logo/loewen-logo-4c.svg" width="600" height="565" alt="Basketball Löwen" /></div>
       </div>
     </section>
+    <div class="ag-wrap ag-start">
+      <p class="ag-einleitung" id="ag-einleitung" hidden></p>
+      <div class="ag-video" id="ag-video" hidden></div>
+      <div class="ag-hinweis" id="ag-status" role="status" hidden></div>
+    </div>
 
     <div class="ag-wrap">
       <div class="ag-raster">
@@ -524,9 +541,20 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     </div>
   </div>
 
-  <div class="ag-wrap">
-    <p class="ag-kontakt">Fragen zum Angebot? Die Basketball Löwen Erfurt sind für Sie da: <a href="mailto:info@basketball-loewen.com">info@basketball-loewen.com</a></p>
-  </div>
+  <section class="section bg-subtle ag-ansprech" id="ansprechperson" aria-labelledby="ag-ansprech-h2">
+    <div class="container container-narrow">
+      <span class="eyebrow" style="display:block;text-align:center">Ansprechperson</span>
+      <h2 class="t-h2 mb-5 text-center" id="ag-ansprech-h2">Fragen zum Angebot?</h2>
+      <div class="contact-person-card contact-person-card-centered">
+        <div class="contact-person-photo" id="ag-ap-foto-box"><img loading="lazy" id="ag-ap-foto" src="/assets/img/verantwortliche/ag-1.webp" width="600" height="894" alt="" /></div>
+        <div>
+          <h3 style="margin:4px 0 2px" id="ag-ap-name">André Grenzdörffer</h3>
+          <p class="t-body-sm" style="color:var(--text-muted);margin-bottom:6px" id="ag-ap-rolle">Head of Partnerships</p>
+          <a id="ag-ap-mail" href="mailto:andre.grenzdoerffer@basketball-loewen.com">andre.grenzdoerffer@basketball-loewen.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer-placeholder"><!--PARTIAL:footer-->
@@ -845,6 +873,9 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var firma = d.firma || 'Ihr Unternehmen';
     document.title = 'Angebot für ' + firma + ' — Basketball Löwen';
     var h = $('ag-h1'); h.textContent = 'Angebot für '; h.appendChild(neu('span', 'ag-or', firma));
+    txt($('ag-eyebrow'), T('Dein Angebot', 'Ihr Angebot'));
+    logosBauen(d.logo, firma);
+    ansprechBauen(d.termin);
     var m = $('ag-meta'); m.textContent = '';
     if (d.nr) m.appendChild(neu('span', null, 'Angebot Nr. ' + d.nr));
     if (d.datum) m.appendChild(neu('span', null, 'vom ' + datum(d.datum)));
@@ -1073,6 +1104,25 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 
   // ---------- 983: Video oben auf der Seite (wie auf der persönlichen Seite) und Weitere Möglichkeiten ----------
   function videoMelden(art) { if (VORSCHAU) return; try { fetch(API + 'vertrag-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: 'messen', ereignisse: [{ art: art }] }) }).catch(function () {}); } catch (e) {} }
+  // Kopf: Löwen-Logo × Logo des Partners (aus 305, Feld „Logo“ am Angebot); ohne Logo steht der Firmenname
+  function logosBauen(url, firma) {
+    var lg = $('ag-logos'); if (!lg) return;
+    var x = neu('span', 'k-x', '×'); x.setAttribute('aria-hidden', 'true'); lg.appendChild(x);
+    if (url && /^https:\/\//.test(url)) { var im = document.createElement('img'); im.alt = firma; im.src = url; im.onerror = function () { im.replaceWith(neu('b', null, firma)); }; lg.appendChild(im); }
+    else lg.appendChild(neu('b', null, firma));
+  }
+  // Ansprechperson wie auf den anderen Seiten (Standard-Karte), je nachdem, wer das Angebot betreut
+  var PERSONEN = {
+    marko: { name: 'Marko Fliege', rolle: 'Kaufmännischer Leiter', foto: '/assets/img/verantwortliche/mf-1.webp', mail: 'marko.fliege@basketball-loewen.com' },
+    andre: { name: 'André Grenzdörffer', rolle: 'Head of Partnerships', foto: '/assets/img/verantwortliche/ag-1.webp', mail: 'andre.grenzdoerffer@basketball-loewen.com' }
+  };
+  function ansprechBauen(tm) {
+    var p = PERSONEN[String((tm && tm.mit) || 'andre').toLowerCase()] || PERSONEN.andre;
+    txt($('ag-ap-name'), p.name); txt($('ag-ap-rolle'), p.rolle);
+    $('ag-ap-foto').src = p.foto; $('ag-ap-foto').alt = p.name.split(' ')[0];
+    $('ag-ap-foto-box').classList.toggle('contact-person-photo-andre', p === PERSONEN.andre);
+    var a = $('ag-ap-mail'); a.href = 'mailto:' + p.mail; txt(a, p.mail);
+  }
   function videoEinbauen(url, firma) {
     var box = $('ag-video'); if (!box) return;
     if (!url) {
