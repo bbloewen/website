@@ -995,7 +995,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       if (p.beschreibung) { var bs = neu('div', 'agv-hilfe', p.beschreibung); bs.style.fontSize = '13px'; c1.appendChild(bs); }
       if (p.hinweis) c1.appendChild(zugabe(p.hinweis));
       tr.appendChild(c1); tr.appendChild(neu('td', 'r', zahl(p.menge == null ? 1 : p.menge) + (p.einheit && p.einheit !== 'pauschal' ? ' ' + p.einheit : '')));
-      tr.appendChild(neu('td', 'r', p.typ === 'Barter' ? eur0(p.betrag) + ' (Barter)' : eur0(p.betrag))); bd.appendChild(tr);
+      tr.appendChild(neu('td', 'r', !Number(p.betrag) ? 'inklusive' : p.typ === 'Barter' ? eur0(p.betrag) + ' (Barter)' : eur0(p.betrag))); bd.appendChild(tr);
     });
     tb.appendChild(bd);
     var tf = neu('tfoot'), fr = neu('tr'), fc = neu('td', null, 'Summe je Saison (Listenpreis)'); fc.colSpan = 2; fr.appendChild(fc); fr.appendChild(neu('td', 'r', eur0(v.saison_netto))); tf.appendChild(fr); tb.appendChild(tf);
