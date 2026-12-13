@@ -182,14 +182,44 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 .agv-optionen h2 { font-weight: 800; font-size: 19px; margin: 0 0 4px; }
 .agv-auswahl { margin: 0 0 10px; font-size: 14px; color: #c9cfdb; }
 .agv-auswahl b { color: #fff; }
-.agv-dauer { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
-.agv-dauer button, .agv-zeiten button { border: 1px solid #c5ccd8; background: #fff; border-radius: 999px; padding: 8px 14px; min-height: 40px; font: 600 14px 'Lexend', sans-serif; color: #00122D; cursor: pointer; }
-.agv-dauer button[aria-pressed=true], .agv-zeiten button[aria-pressed=true] { background: #00122D; color: #fff; border-color: #00122D; }
+.agv-zeiten button { border: 1px solid #c5ccd8; background: #fff; border-radius: 999px; padding: 8px 14px; min-height: 40px; font: 600 14px 'Lexend', sans-serif; color: #00122D; cursor: pointer; }
+.agv-zeiten button[aria-pressed=true] { background: #00122D; color: #fff; border-color: #00122D; }
 .agv-tag-zeile { margin: 0 0 10px; }
 .agv-tag-zeile b { display: block; font-size: 14px; margin: 0 0 6px; }
 .agv-zeiten { display: flex; gap: 6px; flex-wrap: wrap; }
 .ag-form input[type=email] { width: 100%; box-sizing: border-box; min-height: 46px; border: 1px solid #c5ccd8; border-radius: 10px; padding: 10px 12px; font: 400 16px 'Lexend', sans-serif; color: #00122D; margin: 0 0 12px; }
 @media (prefers-reduced-motion: reduce) { .agv-karte, .agv-auf span:last-child { transition: none; } }
+/* 983: Video oben, Zugabe an der Leistung, Optionen nur zu Varianten, Weitere Möglichkeiten (Marko 13.12.2026) */
+.ag-video { position: relative; border-radius: 14px; overflow: hidden; background: #00122D; aspect-ratio: 16 / 9; margin: 20px 0 0; max-width: 720px; }
+.ag-video.hoch { aspect-ratio: 9 / 16; max-width: 360px; }
+.ag-video video, .ag-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.ag-folie { position: absolute; inset: 0; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; color: #fff; text-align: center;
+  background: radial-gradient(110% 100% at 100% 0%, #0028AA 0%, #00122D 100%); font-family: 'Lexend', sans-serif; }
+.ag-folie img { width: clamp(56px, 14vw, 96px); height: auto; }
+.ag-folie-titel { font-weight: 900; font-size: clamp(18px, 4.6vw, 26px); line-height: 1.2; }
+.ag-folie-play { display: block; width: 64px; height: 64px; border-radius: 50%; background: #E5710B; position: relative; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.ag-folie-play::after { content: ''; position: absolute; left: 26px; top: 19px; border-left: 20px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.ag-folie-unter { font-size: 14px; color: #c9cfdb; }
+.ag-folie:hover .ag-folie-play, .ag-folie:focus-visible .ag-folie-play { background: #c8620a; }
+.ag-folie:focus-visible { outline: 3px solid #F09E4C; outline-offset: -3px; }
+.ag-video-platz { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #c9cfdb; font-size: 15px; padding: 16px; border: 2px dashed #3a4a6b; border-radius: 14px; }
+.ag-zugabe { display: block; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #11763c; font-weight: 400; }
+.ag-zugabe b { font-weight: 600; }
+.agv-zugaben { background: #eef8f1; border: 1px solid #cfe9d8; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #0d5c2f; }
+.agv-zugaben b { display: block; font-weight: 600; margin: 0 0 4px; }
+.agv-zugaben p { margin: 0; }
+.ag-pos.nicht { opacity: .5; }
+.ag-nur { display: block; font-size: 13px; color: #5b6475; margin: 4px 0 0; }
+.ag-mgl { margin: 30px 0 0; }
+.ag-mgl h2 { font-weight: 800; font-size: 19px; margin: 0 0 4px; }
+.ag-mgl-liste { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 10px 0 0; }
+.ag-mgl-k { border: 1px solid #e3e6ec; border-radius: 14px; padding: 14px 16px; background: #fff; display: grid; gap: 6px; align-content: start; }
+.ag-mgl-k h3 { font-weight: 700; font-size: 16px; margin: 0; }
+.ag-mgl-k p { margin: 0; font-size: 14px; line-height: 1.5; color: #3d4757; font-weight: 300; }
+.ag-mgl-k .ag-mgl-preis { font-size: 13px; color: #5b6475; font-weight: 600; }
+.ag-mgl-k button { justify-self: start; margin-top: 4px; border: 1px solid #00122D; background: #fff; color: #00122D; border-radius: 999px; padding: 8px 14px; min-height: 40px; font: 600 14px 'Lexend', sans-serif; cursor: pointer; }
+.ag-mgl-k button:hover, .ag-mgl-k button:focus-visible { background: #00122D; color: #fff; }
+.ag-mgl-k button[disabled] { cursor: default; background: #eef8f1; border-color: #cfe9d8; color: #0d5c2f; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -413,6 +443,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
         <h1 class="ag-h1" id="ag-h1"></h1>
         <p class="ag-meta" id="ag-meta"></p>
         <p class="ag-einleitung" id="ag-einleitung" hidden></p>
+        <div class="ag-video" id="ag-video" hidden></div>
         <div class="ag-hinweis" id="ag-status" role="status" hidden></div>
       </div>
     </section>
@@ -689,12 +720,15 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     }
     return box;
   }
+  // 983: Hinweis an der Leistung, etwa eine Zugabe ohne Aufpreis
+  function zugabe(h) { var z = neu('span', 'ag-zugabe'); z.appendChild(neu('b', null, '＋ ')); z.appendChild(document.createTextNode(h)); return z; }
   function textBox(p) {
     var t = neu('span', 'ag-t');
     var b = neu('b', null, p.bezeichnung || 'Position');
     if (p.zusatz) { b.appendChild(document.createTextNode(' ')); b.appendChild(neu('span', 'ag-zusatz', p.zusatz)); }
     t.appendChild(b);
     if (p.beschreibung) t.appendChild(neu('span', 'ag-beschr', p.beschreibung));
+    if (p.hinweis) t.appendChild(zugabe(p.hinweis));
     var menge = zahl(p.menge == null ? 1 : p.menge) + (p.einheit ? ' ' + p.einheit : '');
     if (p.einzelpreis_netto != null && Number(p.menge) !== 1) menge += ' à ' + euro(p.einzelpreis_netto);
     if (Number(p.rabatt_prozent) > 0) menge += ' · ' + zahl(p.rabatt_prozent) + ' % Rabatt';
@@ -844,6 +878,8 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       txt($('ag-summe-hinweis'), hin);
     }
     if (d.termin || d.praesentation) extrasBauen();
+    videoEinbauen(d.video, firma);
+    if ((d.moeglichkeiten || []).length) moeglichkeitenBauen(d.moeglichkeiten);
     $('ag-pdf').href = API + 'vertrag-angebot-pdf?c=' + encodeURIComponent(CODE);
 
     var st = String(d.status || 'angebot');
@@ -914,6 +950,8 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     d.forEach(function (z) { var li = neu('li'); li.appendChild(neu('span', 'agv-tag agv-t-' + z.c, TAG[z.c])); var t = neu('span', null, z.x); if (z.alt) t.appendChild(neu('span', 'agv-alt', z.alt)); li.appendChild(t); ul.appendChild(li); });
     if (!d.length) ul.appendChild(neu('li', null, 'Dieselben Leistungen wie ' + VAR[i - 1].name + '.'));
     df.appendChild(ul); k.appendChild(df);
+    var zg = (v.positionen || []).filter(function (p) { return p.hinweis; });
+    if (zg.length) { var zb = neu('div', 'agv-zugaben'); zb.appendChild(neu('b', null, 'Inklusive, ohne Aufpreis')); zg.forEach(function (p) { zb.appendChild(neu('p', null, (p.bezeichnung ? p.bezeichnung + ': ' : '') + p.hinweis)); }); k.appendChild(zb); }
     var pos = v.positionen || [], prev = i ? VAR[i - 1].positionen || [] : [];
     var auf = neu('button', 'agv-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
     auf.appendChild(neu('span', null, 'Alle ' + pos.length + ' Leistungen mit Preisen')); auf.appendChild(neu('span', null, '⌄'));
@@ -925,6 +963,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
       var tr = neu('tr', !i ? '' : !o ? 'neu' : (String(o.produkt_id) !== String(p.produkt_id) || Number(o.menge) !== Number(p.menge)) ? 'anders' : '');
       var c1 = neu('td', null, p.bezeichnung || 'Leistung'); if (p.zusatz) c1.appendChild(neu('span', 'ag-zusatz', ' ' + p.zusatz));
       if (p.beschreibung) { var bs = neu('div', 'agv-hilfe', p.beschreibung); bs.style.fontSize = '13px'; c1.appendChild(bs); }
+      if (p.hinweis) c1.appendChild(zugabe(p.hinweis));
       tr.appendChild(c1); tr.appendChild(neu('td', 'r', zahl(p.menge == null ? 1 : p.menge) + (p.einheit && p.einheit !== 'pauschal' ? ' ' + p.einheit : '')));
       tr.appendChild(neu('td', 'r', p.typ === 'Barter' ? eur0(p.betrag) + ' (Barter)' : eur0(p.betrag))); bd.appendChild(tr);
     });
@@ -991,11 +1030,15 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var opt = D.optionen || [];
     if (opt.length) {
       var os = neu('fieldset', 'ag-gruppe agv-optionen'); os.appendChild(neu('legend', null, 'Zusatzoptionen'));
-      os.appendChild(neu('p', 'ag-gruppe-hilfe', 'Zu jeder Variante buchbar.' + (LAUF && !LAUF.voll ? ' Preis für den Rest dieser Saison, danach zum Listenpreis.' : '')));
+      var mitNur = opt.some(function (o) { return (o.nur_varianten || []).length; });
+      os.appendChild(neu('p', 'ag-gruppe-hilfe', (mitNur ? 'Zur gewählten Variante buchbar.' : 'Zu jeder Variante buchbar.') + (LAUF && !LAUF.voll ? ' Preis für den Rest dieser Saison, danach zum Listenpreis.' : '')));
       opt.forEach(function (o) {
         var l = neu('label', 'ag-pos'), inp = document.createElement('input'); inp.type = 'checkbox'; inp.value = String(o.id); inp.setAttribute('data-opt', String(o.id));
+        var nur = (o.nur_varianten || []).map(Number);
+        if (nur.length) { l.setAttribute('data-nur', nur.join(',')); }
         inp.addEventListener('change', function () { messen(inp.checked ? 'option_an' : 'option_ab'); rechnenVar(); });
-        l.appendChild(inp); var bi = bild(o); if (bi) l.appendChild(bi); l.appendChild(textBox(o));
+        l.appendChild(inp); var bi = bild(o); if (bi) l.appendChild(bi); var tbx = textBox(o); l.appendChild(tbx);
+        if (nur.length) tbx.appendChild(neu('span', 'ag-nur', 'nur zu ' + nur.map(function (n) { return (VAR[n - 1] || {}).name || ('Variante ' + n); }).join(' und ')));
         var pb = neu('span', 'ag-p', eur0(o.rest_netto));
         if (LAUF && !LAUF.voll) pb.appendChild(neu('small', 'ag-wert', 'Rest der Saison'));
         if (folgeLabel()) pb.appendChild(neu('small', 'ag-wert', eur0(o.saison_netto) + ' je Saison danach'));
@@ -1005,7 +1048,15 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     }
   }
   function optGewaehlt() { return Array.prototype.map.call($('ag-auswahl').querySelectorAll('input[data-opt]:checked'), function (i) { return i.value; }); }
+  function optionenFreigeben() {
+    Array.prototype.forEach.call($('ag-auswahl').querySelectorAll('label[data-nur]'), function (l) {
+      var ok = l.getAttribute('data-nur').split(',').indexOf(String(GEW + 1)) >= 0, inp = l.querySelector('input');
+      if (!ok && inp.checked) inp.checked = false;
+      inp.disabled = !ok || erledigt; l.classList.toggle('nicht', !ok);
+    });
+  }
   function rechnenVar() {
+    optionenFreigeben();
     var v = VAR[GEW], ids = optGewaehlt(), rest = Number(v.rest_netto) || 0, saison = Number(v.saison_netto) || 0, ust = 0, n = 0;
     var anteil = Number(v.saison_netto) ? rest / Number(v.saison_netto) : 0;
     (v.positionen || []).forEach(function (p) { ust += (Number(p.betrag) || 0) * anteil * (p.ust != null && p.ust !== '' ? Number(p.ust) : Number(D.ust || 0)) / 100; });
@@ -1019,6 +1070,67 @@ label.ag-pos:has(input:disabled) { cursor: default; }
     var hin = folgeLabel() ? 'Danach ' + eur0(saison) + ' netto je Saison (Listenpreis, Laufzeit bis ' + datum(LAUF.bis) + '). ' : '';
     hin += 'Alle Preise zzgl. USt.'; if (D.zahlungsziel_tage) hin += ' Zahlungsziel: ' + D.zahlungsziel_tage + ' Tage netto.';
     txt($('ag-summe-hinweis'), hin);
+  }
+
+  // ---------- 983: Video oben auf der Seite (wie auf der persönlichen Seite) und Weitere Möglichkeiten ----------
+  function videoMelden(art) { if (VORSCHAU) return; try { fetch(API + 'vertrag-angebot', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: CODE, aktion: 'messen', ereignisse: [{ art: art }] }) }).catch(function () {}); } catch (e) {} }
+  function videoEinbauen(url, firma) {
+    var box = $('ag-video'); if (!box) return;
+    if (!url) {
+      if (!VORSCHAU) return;
+      box.hidden = false; box.appendChild(neu('div', 'ag-video-platz', 'Hier steht das Video (15 bis 30 Sekunden). Die Adresse trägst du in 305 am Angebot im Feld „Video“ ein.'));
+      return;
+    }
+    box.hidden = false;
+    var folie = function (start) {
+      var f = document.createElement('button'); f.type = 'button'; f.className = 'ag-folie'; f.setAttribute('aria-label', 'Video abspielen');
+      var logo = document.createElement('img'); logo.src = '/assets/logo/loewen-logo-4c.svg'; logo.alt = ''; logo.width = 600; logo.height = 565;
+      f.appendChild(logo); f.appendChild(neu('span', 'ag-folie-titel', 'Ein Video für ' + firma)); var pl = neu('span', 'ag-folie-play'); pl.setAttribute('aria-hidden', 'true'); f.appendChild(pl); f.appendChild(neu('span', 'ag-folie-unter', 'Video ansehen'));
+      f.addEventListener('click', function () { f.remove(); start(); });
+      box.appendChild(f);
+    };
+    if (/\.(mp4|webm|mov)(\?|#|$)/i.test(url)) {
+      var v = document.createElement('video'), gestartet = false, halb = false;
+      v.src = url; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.style.visibility = 'hidden'; v.setAttribute('aria-label', T('Video für dich', 'Video für Sie'));
+      v.addEventListener('play', function () { if (!gestartet) { gestartet = true; videoMelden('video_start'); } });
+      v.addEventListener('timeupdate', function () { if (!halb && v.duration && v.currentTime / v.duration >= 0.5) { halb = true; videoMelden('video_halb'); } });
+      v.addEventListener('ended', function () { videoMelden('video_ende'); });
+      v.addEventListener('loadedmetadata', function () { if (v.videoHeight > v.videoWidth) box.classList.add('hoch'); });
+      box.appendChild(v);
+      folie(function () { v.style.visibility = ''; v.play().catch(function () {}); });
+    } else {
+      var src = url, yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/), vm = url.match(/vimeo\.com\/(\d+)/);
+      if (yt) src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0';
+      else if (vm) src = 'https://player.vimeo.com/video/' + vm[1] + '?dnt=1';
+      folie(function () {
+        var f = document.createElement('iframe');
+        f.src = src + (/heygen\.com\/embeds\//.test(src) ? (src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1' : (yt || vm ? '&autoplay=1' : ''));
+        f.title = T('Video für dich', 'Video für Sie'); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen', '');
+        box.appendChild(f); videoMelden('video_start');
+      });
+    }
+  }
+  function moeglichkeitenBauen(liste) {
+    var sec = neu('section', 'ag-mgl'); sec.setAttribute('aria-labelledby', 'ag-mgl-h2');
+    var h = neu('h2', null, 'Weitere Möglichkeiten'); h.id = 'ag-mgl-h2'; sec.appendChild(h);
+    sec.appendChild(neu('p', 'ag-gruppe-hilfe', T('Nicht im Paketpreis. Wenn dich etwas interessiert, drück einfach den Knopf, wir melden uns mit einem Vorschlag.', 'Nicht im Paketpreis. Wenn Sie etwas interessiert, drücken Sie einfach den Knopf, wir melden uns mit einem Vorschlag.')));
+    var g = neu('div', 'ag-mgl-liste');
+    liste.forEach(function (m) {
+      var k = neu('div', 'ag-mgl-k'); k.appendChild(neu('h3', null, m.titel));
+      if (m.beispiele) k.appendChild(neu('p', null, m.beispiele));
+      if (m.preis) k.appendChild(neu('span', 'ag-mgl-preis', m.preis));
+      var b = neu('button', null, 'Interessiert mich'); b.type = 'button'; b.setAttribute('aria-label', 'Interessiert mich: ' + m.titel);
+      b.addEventListener('click', function () {
+        b.disabled = true; txt(b, 'Wird gesendet …');
+        if (VORSCHAU) { txt(b, '✓ Vorschau: ginge jetzt raus'); return; }
+        post({ code: CODE, aktion: 'interesse', bereich: m.titel }).then(function (r) {
+          if (r && r.ok) txt(b, T('✓ Danke, wir melden uns', '✓ Danke, wir melden uns'));
+          else { b.disabled = false; txt(b, 'Nochmal versuchen'); }
+        }).catch(function () { b.disabled = false; txt(b, 'Nochmal versuchen'); });
+      });
+      k.appendChild(b); g.appendChild(k);
+    });
+    sec.appendChild(g); $('ag-spalte').appendChild(sec);
   }
 
   // Präsentation, Termin und Frage (bei Angeboten mit Varianten und allen anderen aus 305 mit Termin-Person)
@@ -1062,11 +1174,10 @@ label.ag-pos:has(input:disabled) { cursor: default; }
   }
   function terminBauen(box, wer) {
     box.appendChild(neu('h3', null, 'Termin mit ' + wer));
-    box.appendChild(neu('p', 'ag-text', T('Online per Google Meet, in den nächsten fünf Werktagen. Wie lange möchtest du sprechen?', 'Online per Google Meet, in den nächsten fünf Werktagen. Wie lange möchten Sie sprechen?')));
-    var dz = neu('div', 'agv-dauer'), ziel = neu('div'), gewaehlt = null, dauer = 0;
-    [15, 30].forEach(function (m) { var b = neu('button', null, m + ' Minuten'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () {
-      Array.prototype.forEach.call(dz.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); dauer = m; gewaehlt = null; laden(); }); dz.appendChild(b); });
-    box.appendChild(dz); box.appendChild(ziel);
+    // Termin immer 30 Minuten (Marko 13.12.2026: nicht nach schnellem Abfertigen aussehen), keine Auswahl der Dauer mehr.
+    box.appendChild(neu('p', 'ag-text', T('30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wähl einfach eine freie Zeit.', '30 Minuten online per Google Meet, in den nächsten fünf Werktagen. Wählen Sie einfach eine freie Zeit.')));
+    var ziel = neu('div'), gewaehlt = null, dauer = 30;
+    box.appendChild(ziel);
     function laden() {
       ziel.textContent = 'Freie Termine werden geladen …';
       terminSenden({ aktion: 'slots', dauer: dauer }, function (r) {
@@ -1094,6 +1205,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
         });
       });
     }
+    laden();
   }
 
   // ---------- Aktionen ----------

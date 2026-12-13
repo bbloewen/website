@@ -580,7 +580,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
           <div class="pf-wege">
             <div class="pf-weg">
               <i data-lucide="calendar-clock" class="pf-weg-icon" aria-hidden="true"></i>
-              <h3 id="pf-weg1-titel">15 Minuten mit André</h3>
+              <h3 id="pf-weg1-titel">30 Minuten mit André</h3>
               <p id="pf-cta-unter"></p>
               <button type="button" class="btn btn-primary" data-termin>Termin buchen</button>
               <div class="pf-danke" id="pf-danke" role="status" hidden></div>
@@ -870,7 +870,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
         : T(d.video ? 'Wir haben dir dazu ein kurzes Video aufgenommen.' : 'Hier siehst du, was wir uns vorstellen.',
             d.video ? 'Wir haben Ihnen dazu ein kurzes Video aufgenommen.' : 'Hier sehen Sie, was wir uns vorstellen.')));
     videoEinbauen(d.video, firma);
-    txt($('pf-weg1-titel'), '15 Minuten mit ' + mit);
+    txt($('pf-weg1-titel'), '30 Minuten mit ' + mit);
     txt($('pf-cta-unter'), T('Online-Meeting mit Google Meet. Du wählst gleich einen freien Termin.', 'Online-Meeting mit Google Meet. Sie wählen gleich einen freien Termin.'));
     txt($('pf-termin-h2'), T('Lass uns sprechen.', 'Lassen Sie uns sprechen.'));
 
@@ -906,11 +906,11 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     if (CALL && !(d.paket_art === 'club100' || (d.angebot && d.angebot.paket === 'club100'))) callStarten(d, firma);   // Club 100 ohne Präsentation (Marko 27.11.2026)
   }
 
-  // Terminbuchung: freie 15 Minuten aus dem Kalender, Buchung mit Google Meet und Einladung per Mail.
+  // Terminbuchung: freie 30 Minuten aus dem Kalender (immer 30 Minuten, Marko 13.12.2026, crm-db 982), Buchung mit Google Meet und Einladung per Mail.
   // Marko (Migration 584) und André (Migration 620, Marko 30.11.2026: André hat seinen Kalender freigegeben). Findet sich kein freier
   // Termin, bleibt bei André die Rückruf-Anfrage per Mail (aktion wunsch).
   function terminSenden(daten, fertig) {
-    fetch(API + 'partner-termin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code: CODE }, daten)) })
+    fetch(API + 'partner-termin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code: CODE, dauer: 30 }, daten)) })
       .then(function (r) { return r.json(); }).then(fertig).catch(function () { fertig({ ok: false, meldung: T('Das hat nicht geklappt. Bitte versuch es später noch einmal.', 'Das hat nicht geklappt. Bitte später noch einmal versuchen.') }); });
   }
   function terminBuchen(knopf, mit) {
@@ -1090,13 +1090,13 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var pp = document.querySelector('#termin .pf-person'); if (pp) pp.hidden = true;
     var ws = $('pf-weg-spiel'); if (ws) ws.remove();
     // zwei Termin-Wege (Marko 30.11.2026): Marko und André, beide mit echter Buchung im Kalender (Google Meet, André seit Migration 620)
-    txt($('pf-weg1-titel'), '15 Minuten mit Marko buchen');
+    txt($('pf-weg1-titel'), '30 Minuten mit Marko buchen');
     txt($('pf-cta-unter'), T('Online-Meeting mit Google Meet. Du wählst gleich einen freien Termin.', 'Online-Meeting mit Google Meet. Sie wählen gleich einen freien Termin.'));
     var tk = document.querySelector('#termin [data-termin]'); if (tk) { tk.setAttribute('data-termin-mit', 'marko'); tk.textContent = 'Termin wählen'; }
     var wege = document.querySelector('.pf-wege'); wege.classList.add('drei');
     if (!$('ang-andre-weg')) {
       var wa = neu('div', 'pf-weg'); wa.id = 'ang-andre-weg'; wa.innerHTML = '<i data-lucide="phone" class="pf-weg-icon" aria-hidden="true"></i>';
-      wa.appendChild(neu('h3', null, '15 Minuten mit André buchen')); wa.appendChild(neu('p', null, T('Online-Meeting mit Google Meet. Du wählst gleich einen freien Termin.', 'Online-Meeting mit Google Meet. Sie wählen gleich einen freien Termin.')));
+      wa.appendChild(neu('h3', null, '30 Minuten mit André buchen')); wa.appendChild(neu('p', null, T('Online-Meeting mit Google Meet. Du wählst gleich einen freien Termin.', 'Online-Meeting mit Google Meet. Sie wählen gleich einen freien Termin.')));
       var ka = neu('button', 'btn btn-ghost', 'Termin wählen'); ka.type = 'button'; ka.setAttribute('data-termin', ''); ka.setAttribute('data-termin-mit', 'andre'); wa.appendChild(ka);
       var da = neu('div', 'pf-danke'); da.id = 'ang-andre-danke'; da.setAttribute('role', 'status'); da.hidden = true; wa.appendChild(da);
       wege.insertBefore(wa, wege.children[1] || null);
@@ -1393,7 +1393,7 @@ main#main { background: #fff; color: var(--color-brand-navy); }
     var aus = neu('button', null, 'Schließen'); aus.type = 'button';
     nav.appendChild(zur); nav.appendChild(zahl); nav.appendChild(vor); nav.appendChild(aus); leiste.appendChild(nav); wrap.appendChild(leiste);
     var h = function (el, s) { var x = neu('h2'); headline(x, s); el.appendChild(x); return x; };
-    // Das Löwen-Universum (Marko 07.12.2026): zweite Folie; jeder Bereich öffnet eine Detailfolie als Exkurs (nicht Teil der 15 Minuten, keine Zählung)
+    // Das Löwen-Universum (Marko 07.12.2026): zweite Folie; jeder Bereich öffnet eine Detailfolie als Exkurs (nicht Teil des Gesprächs, keine Zählung)
     var TRIKOT = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6l-14 8 6 12 6-3v35h28V23l6 3 6-12-14-8c-2 5-6 8-12 8S22 11 20 6z" fill="#00122D"/><text x="32" y="46" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="900" font-size="17" fill="#E5710B">16</text></svg>';
     var UNI = [
       { s: 'l', bild: '/assets/img/team-prob-kachel.webp', titel: 'Basketball Löwen', unter: 'ProB · BARMER 2. Basketball Bundesliga',
