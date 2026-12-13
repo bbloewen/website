@@ -70,7 +70,7 @@
       "lastmod": "2026-11-02"
     },
     "index.html": {
-      "hash": "e06bec48b1ce2b2f9827caa2e526e4cb2087f6f8",
+      "hash": "1fe977603169c00fb36d06887f9bfa3b62618264",
       "lastmod": "2026-12-13"
     },
     "kontakt.html": {
@@ -86,12 +86,12 @@
       "lastmod": "2026-08-08"
     },
     "news/aktuelles.html": {
-      "hash": "74a1a1b87ad469970619c0c786debc921f219378",
-      "lastmod": "2026-12-07"
+      "hash": "4a3243a651dafdd2f42c1854440b678b305aa8d2",
+      "lastmod": "2026-12-13"
     },
     "news/artikel/2025-04-22_profis_playoff-heimspiel-freitag.html": {
-      "hash": "e078f963621b8b961fa0792692a4a1e1188e7223",
-      "lastmod": "2026-12-07"
+      "hash": "e2f8f76c9a753067cf3831efa97cb68a94a27292",
+      "lastmod": "2026-12-13"
     },
     "news/artikel/2025-04-29_profis_achtelfinale-aus.html": {
       "hash": "c38eb425968ac35de960a97abce9a1fde0a3192a",
@@ -282,12 +282,16 @@
       "lastmod": "2026-11-28"
     },
     "news/artikel/2026-12-06_profis_101-84-gegen-leitershofen-basketball-loewen-erfurt-feiern-de.html": {
-      "hash": "a3af4b28dce382438ace900c6e74825cadafed3b",
-      "lastmod": "2026-12-07"
+      "hash": "a21fe2e147e2f79f140a0c5d24ef5145e74792a7",
+      "lastmod": "2026-12-13"
     },
     "news/artikel/2026-12-06_profis_heimspiel-in-der-riethsporthalle-basketball-loewen-erfurt-em.html": {
       "hash": "f43d7ee78bc9aad973a87dd0382770ef38a78875",
       "lastmod": "2026-12-07"
+    },
+    "news/artikel/2026-12-13_profis_basketball-loewen-erfurt-gegen-tsv-oberhaching-tropics-nach-.html": {
+      "hash": "fa2416ab72cd80593002e2a77b0fdd13751f8b66",
+      "lastmod": "2026-12-13"
     },
     "news/newsletter/2026-12_ausgabe-1.html": {
       "hash": "79faa8aa009779faaed3fbde9c54601cd513bc8c",
@@ -338,8 +342,8 @@
       "lastmod": "2026-11-22"
     },
     "saison/profis.html": {
-      "hash": "ee1721a5a0925a5e698b866a402b0681b63ca4f0",
-      "lastmod": "2026-12-07"
+      "hash": "78d387a105f2ef1be682c39ee6c4466d841afbc6",
+      "lastmod": "2026-12-13"
     },
     "saison/profis/gameday/2026-10-11-bba-ludwigsburg.html": {
       "hash": "ec65bc74b9fa6dbebf16bb7f4a85e73244bf1dc8",
