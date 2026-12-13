@@ -1,0 +1,26 @@
+/* Check-in per QR-Code (Helfer und Gäste), Seiten /checkin/ und /fans/ehrenamt/helfen/da/ – Migration 989/1001/1002 in loewen-os */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f6;color:#00122D;font-weight:300;line-height:1.5}
+  .kopf{background:radial-gradient(110% 100% at 100% 0%,#0028AA 0%,#00122D 100%);padding:22px 20px 34px;text-align:center}
+  .kopf img{height:52px;background:#fff;border-radius:10px;padding:6px 10px}
+  main{max-width:480px;margin:-18px auto 40px;padding:0 14px}
+  .karte{background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 6px 24px rgba(0,18,45,.08)}
+  h1{font-weight:900;font-size:28px;line-height:1.15;margin:0 0 6px}h1 em{font-style:normal;color:#B55709}
+  .unter{color:#4b5563;margin:0 0 18px;font-size:15px}
+  .termin{border-left:4px solid #E5710B;background:#f6f7f9;border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:15px}.termin b{font-weight:600}
+  .feld{margin:0 0 12px}.feld label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+  .feld input{width:100%;font:400 18px Lexend,system-ui,sans-serif;padding:13px 12px;border:1px solid #cbd2dc;border-radius:8px}
+  .feld input:focus{outline:2px solid #B55709;outline-offset:1px;border-color:#B55709}
+  .knopf{display:block;width:100%;border:0;border-radius:10px;padding:16px 18px;font:700 18px Lexend,system-ui,sans-serif;background:#B55709;color:#fff;cursor:pointer;margin-top:6px}
+  .knopf:disabled{opacity:.6;cursor:wait}
+  .knopf.zweit{background:#fff;color:#00122D;border:2px solid #cbd2dc;font-weight:600;font-size:16px;padding:13px 16px}
+  .wahl{display:grid;gap:10px}
+  .link{background:none;border:0;padding:0;font:inherit;color:#0028AA;text-decoration:underline;cursor:pointer;font-size:14px}
+  .ok{width:72px;height:72px;border-radius:50%;background:#e6f4ea;color:#15803d;display:grid;place-items:center;margin:0 auto 10px;font-size:40px;font-weight:700}
+  .mitte{text-align:center}
+  .aufg{list-style:none;padding:0;margin:0 0 16px;font-size:15px}.aufg li{padding:8px 0;border-bottom:1px solid #eef1f6}.aufg li:last-child{border-bottom:0}
+  .hinweis{font-size:14px;color:#4b5563;margin:14px 0 0}
+  .fehler{background:#fef2f2;color:#991b1b;border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+  .gemerkt{font-size:14px;color:#15803d;margin:12px 0 0}
+  .frei{font-weight:300;color:#6b7280}
+  .versteckt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
