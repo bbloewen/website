@@ -2,7 +2,7 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f6;color:#00122D;font-weight:300;line-height:1.5}
   .kopf{background:radial-gradient(110% 100% at 100% 0%,#0028AA 0%,#00122D 100%);padding:22px 20px 34px;text-align:center}
-  .kopf img{height:52px;background:#fff;border-radius:10px;padding:6px 10px}
+  .kopf img{display:block;margin:0 auto;width:120px;height:auto}
   main{max-width:480px;margin:-18px auto 40px;padding:0 14px}
   .karte{background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 6px 24px rgba(0,18,45,.08)}
   h1{font-weight:900;font-size:28px;line-height:1.15;margin:0 0 18px}h1 em{font-style:normal;color:#B55709}
