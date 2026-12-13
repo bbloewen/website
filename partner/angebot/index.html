@@ -152,7 +152,7 @@ label.ag-pos:has(input:disabled) { cursor: default; }
 .agv-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; scrollbar-width: none; }
 .agv-slider::-webkit-scrollbar { display: none; }
 .agv-slider:focus-visible, .agv-tabs button:focus-visible, .agv-rund:focus-visible, .agv-auf:focus-visible { outline: 3px solid #0028AA; outline-offset: 2px; }
-.agv-karte { flex: 0 0 min(640px, 90%); scroll-snap-align: center; background: #fff; border: 1px solid #e3e6ec; border-radius: 18px; padding: 22px; display: grid; gap: 18px; align-content: start; opacity: .6; transition: opacity .25s, box-shadow .25s; }
+.agv-karte { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: center; background: #fff; border: 1px solid #e3e6ec; border-radius: 18px; padding: 22px; display: grid; gap: 18px; align-content: start; opacity: .6; transition: opacity .25s, box-shadow .25s; }
 .agv-karte.akt { opacity: 1; box-shadow: 0 10px 36px -14px rgba(0,18,45,.35); }
 .agv-karte.gew { border: 2px solid #E5710B; }
 .agv-k1 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
