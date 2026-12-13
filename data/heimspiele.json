@@ -180,7 +180,14 @@
       "vorverkaufAb": "2026-11-05",
       "spielberichtUrl": "/saison/profis/gameday/2026-12-13-tsv-oberhaching-tropics.html",
       "stehplatzBuchbar": false,
-      "livestream": "https://sporteurope.tv/basketball-loewen-erfurt/catl-basketball-loewen-vs-tsv-oberhaching-tropics"
+      "livestream": "https://sporteurope.tv/basketball-loewen-erfurt/catl-basketball-loewen-vs-tsv-oberhaching-tropics",
+      "ergebnis": "67 : 77",
+      "viertel": [
+        "14 : 22",
+        "19 : 20",
+        "18 : 15",
+        "16 : 20"
+      ]
     },
     {
       "datum": "03.01.2027",
