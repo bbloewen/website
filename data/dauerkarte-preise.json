@@ -16,21 +16,21 @@
     "vip-erm": 495
   },
   "stand": {
-    "verbleibendeHeimspiele": 8,
-    "zuBezahlendeSpiele": 7
+    "verbleibendeHeimspiele": 7,
+    "zuBezahlendeSpiele": 6
   },
   "preise": {
-    "kat1": 112,
-    "kat1-erm": 98,
-    "kat2": 84,
-    "kat2-erm": 62,
-    "kat3": 74,
-    "kat3-erm": 56,
-    "kat3-kind": 35,
-    "fanblock": 74,
-    "fanblock-erm": 56,
-    "rollstuhl": 56,
-    "vip": 695,
-    "vip-erm": 267
+    "kat1": 96,
+    "kat1-erm": 84,
+    "kat2": 72,
+    "kat2-erm": 54,
+    "kat3": 63,
+    "kat3-erm": 48,
+    "kat3-kind": 30,
+    "fanblock": 63,
+    "fanblock-erm": 48,
+    "rollstuhl": 48,
+    "vip": 596,
+    "vip-erm": 229
   }
 }
