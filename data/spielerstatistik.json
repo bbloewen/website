@@ -1,8 +1,8 @@
 {
  "hinweis": "Erzeugt von tools/build-spielerstatistik.py aus dem Liga-Liveticker, nicht von Hand ändern.",
  "saison": "2026/27",
- "stand": "2026-12-06",
- "spiele_gesamt": 12,
+ "stand": "2026-12-13",
+ "spiele_gesamt": 13,
  "spieler": {
   "anthony-watkins": [
    {
@@ -292,6 +292,30 @@
     "za": 5,
     "dm": 4,
     "da": 7
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1497,
+    "pkt": 6,
+    "reb": 3,
+    "ast": 0,
+    "stl": 4,
+    "blk": 0,
+    "to": 4,
+    "fouls": 1,
+    "ftm": 1,
+    "fta": 2,
+    "zm": 1,
+    "za": 6,
+    "dm": 1,
+    "da": 7
    }
   ],
   "tim-classen": [
@@ -534,6 +558,30 @@
     "za": 2,
     "dm": 3,
     "da": 4
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1249,
+    "pkt": 11,
+    "reb": 3,
+    "ast": 1,
+    "stl": 1,
+    "blk": 1,
+    "to": 4,
+    "fouls": 4,
+    "ftm": 0,
+    "fta": 2,
+    "zm": 1,
+    "za": 3,
+    "dm": 3,
+    "da": 6
    }
   ],
   "ilias-amin": [
@@ -824,6 +872,30 @@
     "za": 1,
     "dm": 0,
     "da": 1
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 909,
+    "pkt": 4,
+    "reb": 3,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "fouls": 5,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 2,
+    "za": 4,
+    "dm": 0,
+    "da": 2
    }
   ],
   "leonar-fliege": [
@@ -1308,6 +1380,30 @@
     "za": 9,
     "dm": 4,
     "da": 7
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1535,
+    "pkt": 13,
+    "reb": 1,
+    "ast": 1,
+    "stl": 3,
+    "blk": 0,
+    "to": 2,
+    "fouls": 1,
+    "ftm": 2,
+    "fta": 2,
+    "zm": 4,
+    "za": 8,
+    "dm": 1,
+    "da": 3
    }
   ],
   "friedrich-radefeld": [
@@ -1500,6 +1596,30 @@
     "fta": 2,
     "zm": 0,
     "za": 0,
+    "dm": 0,
+    "da": 0
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 716,
+    "pkt": 7,
+    "reb": 2,
+    "ast": 1,
+    "stl": 0,
+    "blk": 1,
+    "to": 2,
+    "fouls": 3,
+    "ftm": 3,
+    "fta": 4,
+    "zm": 2,
+    "za": 2,
     "dm": 0,
     "da": 0
    }
@@ -1792,6 +1912,30 @@
     "za": 4,
     "dm": 2,
     "da": 3
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1521,
+    "pkt": 6,
+    "reb": 8,
+    "ast": 1,
+    "stl": 2,
+    "blk": 1,
+    "to": 2,
+    "fouls": 4,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 0,
+    "za": 4,
+    "dm": 2,
+    "da": 7
    }
   ],
   "marko-bacak": [
@@ -2082,6 +2226,30 @@
     "za": 4,
     "dm": 2,
     "da": 3
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1665,
+    "pkt": 2,
+    "reb": 4,
+    "ast": 0,
+    "stl": 1,
+    "blk": 1,
+    "to": 0,
+    "fouls": 3,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 1,
+    "za": 3,
+    "dm": 0,
+    "da": 2
    }
   ],
   "jordan-zimmermann": [
@@ -2215,6 +2383,30 @@
     ],
     "quelle": "https://live.2basketballbundesliga.de/g/2006180",
     "sek": 232,
+    "pkt": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "fouls": 1,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 0,
+    "za": 0,
+    "dm": 0,
+    "da": 0
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 25,
     "pkt": 0,
     "reb": 0,
     "ast": 0,
@@ -2518,6 +2710,30 @@
     "za": 7,
     "dm": 1,
     "da": 1
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1333,
+    "pkt": 13,
+    "reb": 7,
+    "ast": 3,
+    "stl": 4,
+    "blk": 0,
+    "to": 2,
+    "fouls": 3,
+    "ftm": 5,
+    "fta": 7,
+    "zm": 4,
+    "za": 6,
+    "dm": 0,
+    "da": 2
    }
   ],
   "jacob-hadi": [
@@ -2759,6 +2975,30 @@
     "zm": 1,
     "za": 2,
     "dm": 0,
+    "da": 3
+   },
+   {
+    "datum": "2026-12-13",
+    "gegner": "TSV Oberhaching Tropics",
+    "heim": true,
+    "endstand": [
+     67,
+     77
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006220",
+    "sek": 1550,
+    "pkt": 5,
+    "reb": 5,
+    "ast": 3,
+    "stl": 0,
+    "blk": 1,
+    "to": 1,
+    "fouls": 4,
+    "ftm": 2,
+    "fta": 2,
+    "zm": 0,
+    "za": 2,
+    "dm": 1,
     "da": 3
    }
   ],
