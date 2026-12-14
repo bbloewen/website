@@ -245,6 +245,19 @@
     },
     {
       "datum": "13.12.2026",
+      "kategorie": "Spielbericht",
+      "tint": "tint-blue",
+      "icon": "trophy",
+      "titel": "67:77 gegen Oberhaching: Basketball Löwen Erfurt kämpfen sich im Schlussviertel heran",
+      "kurztext": "Basketball Löwen Erfurt verlieren 67:77 gegen die TSV Oberhaching Tropics. Samuel und Derek mit je 13 Punkten, starker 9:0-Lauf zum Schluss.",
+      "url": "/news/artikel/2026-12-13_profis_67-77-gegen-oberhaching-basketball-loewen-erfurt-kaempfen-si.html",
+      "bild": "/assets/img/news/305-256868-20261214002526.webp",
+      "topNews": false,
+      "team": "profis",
+      "thumb": "/assets/img/thumbs/news/305-256868-20261214002526.webp"
+    },
+    {
+      "datum": "13.12.2026",
       "kategorie": "Vorbericht",
       "tint": "tint-orange",
       "icon": "calendar",
