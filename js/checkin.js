@@ -2,7 +2,9 @@
    Seite setzt <script src="/js/checkin.js" data-modus="helfer|gast">. ?k=<Aushang-Code>, ?h=<persönlicher Code>.
    Helfer: Termin wählen, wenn mehrere; Unbekannte werden spontane Helfer (nur Name).
    Gäste: 305 sucht in allen Gästelisten von heute; Unbekannte werden spontane Gäste (Name Pflicht, E-Mail und Telefon freiwillig).
-   Gerätecode im localStorage nur nach Klick auf „Auf diesem Handy merken“ (Datenschutzerklärung Abschnitt 12), gleich für beide Modi. */
+   Gerätecode im localStorage nur nach Klick auf „Auf diesem Handy merken“ (Datenschutzerklärung Abschnitt 12), gleich für beide Modi.
+   Helfer (Idee 352, Migration 1031): nach dem Einchecken und bei erkannter Person „Heute für dich“ mit Spieltagsleitung (aus der Helferplanung, mit Telefon),
+   Erste Hilfe, Notruf, Link zum Unfallformular und dem Hinweis auf das Sicherheitstraining, solange es in dieser Saison fehlt. */
 (function () {
   var API = 'https://ticketing.basketball-loewen.com/webhook/helfen-checkin';
   var SPEICHER = 'loewen_helfer_checkin';
@@ -39,6 +41,23 @@
     return '<div class="feld"><label for="' + id + '">' + label + (frei ? ' <span class="frei">(freiwillig)</span>' : '') + '</label><input id="' + id + '" name="' + name + '" type="' + typ + '" autocomplete="' + ac + '"'
       + (frei ? '' : ' required') + ' maxlength="' + (typ === 'email' ? 120 : typ === 'tel' ? 30 : 80) + '"' + (typ === 'email' ? ' inputmode="email"' : '') + '></div>';
   }
+  // „Heute für dich“ (nur Helfer): r = Antwort mit leitung, saison, training_am
+  function sicherheit(r) {
+    if (GAST || !r || !r.saison) return '';
+    var lt = (r.leitung || []).map(function (x) {
+      var tel = String(x.telefon || '').replace(/[^0-9+]/g, '');
+      return '<div class="leitung"><b>' + e(x.name) + '</b>' + (tel ? '<a class="tel" href="tel:' + e(tel) + '">' + e(x.telefon) + '</a>' : '') + '</div>';
+    }).join('');
+    var m = /^(\d{2})\/(\d{2})$/.exec(r.saison), saison = m ? '20' + m[1] + '/' + m[2] : r.saison;
+    var qs = H ? '?h=' + H : '';
+    return '<div class="heute-fuer-dich"><p class="label">Heute für dich</p>'
+      + (lt ? '<p class="klein">Spieltagsleitung</p>' + lt : '<p class="klein">Spieltagsleitung: frag am Eingang nach.</p>')
+      + '<dl class="heute"><div><dt>Erste Hilfe, Defibrillator</dt><dd>Hallenwart, Untergeschoss</dd></div><div><dt>Notruf</dt><dd><a href="tel:112">112</a></dd></div></dl>'
+      + '<p class="hinweis">Kinder dabei? Sie stehen unter deiner Aufsicht und brauchen keinen eigenen Check-in.</p>'
+      + '<a class="knopf zweit" href="/fans/ehrenamt/helfen/unfall/?k=' + e(K) + (V ? '&amp;v=' + e(V) : '') + (H ? '&amp;h=' + e(H) : '') + '">Unfall melden</a></div>'
+      + (r.training_am ? '' : '<div class="training-fehlt"><p><b>Sicherheitstraining ' + e(saison) + ' fehlt noch.</b> Einmal pro Saison, rund 8 Minuten.</p>'
+        + '<a class="knopf" href="/fans/ehrenamt/helfen/sicher/' + qs + '">Jetzt machen</a></div>');
+  }
   function knoepfeWahl(l, fn) {
     el.innerHTML = KOPF + '<p><b>' + T.wahl + '</b></p><div class="wahl">' + l.map(function (x) {
       return '<button class="knopf zweit" type="button" data-v="' + e(x.v) + '">' + e(x.titel) + (x.beginn ? ' · ab ' + e(x.beginn) + ' Uhr' : '') + '</button>'; }).join('') + '</div>';
@@ -63,7 +82,8 @@
     var schon = GAST ? l.length && l.every(function (x) { return x.eingecheckt_um; }) : l.some(function (a) { return a.eingecheckt_um; });
     el.innerHTML = KOPF + termin(aktTermin()) + '<p>Hallo <b>' + e(ich.vorname) + '</b>!' + (l.length ? T.liste : '') + '</p>' + eintraege(l)
       + (schon ? '<p class="gemerkt">Du bist schon eingecheckt.</p>' : '<button class="knopf" type="button" id="los">Einchecken</button>')
-      + '<p class="hinweis">Nicht ' + e(ich.vorname) + '? <button class="link" type="button" id="anders">Anderen Namen eingeben</button></p>';
+      + '<p class="hinweis">Nicht ' + e(ich.vorname) + '? <button class="link" type="button" id="anders">Anderen Namen eingeben</button></p>'
+      + (schon ? sicherheit(INFO) : '');
     var los = document.getElementById('los'); if (los) los.addEventListener('click', function () { los.disabled = true; einchecken({}); });
     document.getElementById('anders').addEventListener('click', function () { vergessen(); H = ''; formular('', ''); });
   }
@@ -102,7 +122,7 @@
           : '<p>Du stehst heute nicht im Plan. Wir haben dich als spontane Hilfe eingetragen – sag bitte kurz der Schichtleitung Bescheid.</p>')
           + (r.auch_gast && r.auch_gast.length ? '<p class="hinweis">Auch auf der Gästeliste eingecheckt: ' + e(r.auch_gast.join(', ')) + '.</p>' : '');
       el.innerHTML = '<div class="mitte"><div class="ok" aria-hidden="true">✓</div><h1>' + T.danke + ', <em>' + e(r.vorname) + '</em>!</h1>'
-        + '<p class="unter">Du bist eingecheckt' + (um ? ' (' + e(um) + ' Uhr)' : '') + '.</p></div>' + text
+        + '<p class="unter">Du bist eingecheckt' + (um ? ' (' + e(um) + ' Uhr)' : '') + '.</p></div>' + text + sicherheit(r)
         + (r.t ? '<button class="knopf zweit" type="button" id="merk">Auf diesem Handy merken</button><p class="hinweis">Dann reicht beim nächsten Mal ein Tipp. '
           + 'Die Seite legt dafür einen zufälligen Code im Browser ab (<a href="/datenschutz.html#helfer-checkin">Datenschutz</a>).</p>' : '');
       var m = document.getElementById('merk');
