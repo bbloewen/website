@@ -1,0 +1,55 @@
+/* Turnierplan live, Seite /turnier/ (Migration 1030 in loewen-os, Idee 351): am Handy lesbar, eigenes Team orange markiert */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f4f6;color:#00122D;font-weight:300;line-height:1.45}
+  .kopf{background:radial-gradient(110% 100% at 100% 0%,#0028AA 0%,#00122D 100%);padding:20px 16px 40px;text-align:center;color:#fff}
+  .kopf img{display:block;margin:0 auto 10px;width:96px;height:auto}
+  .kopf h1{font-weight:900;font-size:26px;line-height:1.15;margin:0}
+  .kopf p{margin:6px 0 0;font-size:14px;opacity:.85}
+  main{max-width:760px;margin:-24px auto 40px;padding:0 12px}
+  .reiter{display:flex;gap:4px;background:#fff;border-radius:12px;padding:4px;box-shadow:0 6px 24px rgba(0,18,45,.08);margin:0 0 12px;position:sticky;top:6px;z-index:2}
+  .reiter button{flex:1;border:0;background:none;font:600 15px Lexend,system-ui,sans-serif;color:#4b5563;padding:11px 6px;border-radius:9px;cursor:pointer}
+  .reiter button[aria-selected="true"]{background:#00122D;color:#fff}
+  .karte{background:#fff;border-radius:14px;padding:16px 14px;box-shadow:0 6px 24px rgba(0,18,45,.08);margin:0 0 12px}
+  .karte[hidden]{display:none}
+  h2{font-weight:900;font-size:19px;margin:0 0 10px}h3{font-weight:600;font-size:16px;margin:16px 0 8px}h2+h3{margin-top:0}
+  .unter{color:#4b5563;margin:0;font-size:15px}
+  .fehler{background:#fef2f2;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+  .gut{background:#e6f4ea;color:#15803d;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+  .filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+  .filter select{font:400 15px Lexend,system-ui,sans-serif;padding:8px 10px;border:1px solid #cbd2dc;border-radius:8px;max-width:100%}
+  .slot{margin:0 0 4px;padding:8px 0 4px;font-weight:600;font-size:14px;color:#6b7280;border-top:1px solid #eef1f6}
+  .slot:first-child{border-top:0;padding-top:0}
+  .spiel{display:grid;grid-template-columns:52px 1fr auto 1fr;gap:6px;align-items:center;padding:8px 6px;border-radius:8px;font-size:15px}
+  .spiel .meta{font-size:12px;color:#6b7280;line-height:1.25}
+  .spiel .t1{text-align:right}.spiel .t2{text-align:left}
+  .spiel .erg{font-weight:900;font-size:17px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  .spiel .offen{color:#9ca3af;font-weight:300;font-size:15px}
+  .spiel .platz{color:#6b7280;font-style:italic;font-size:14px}
+  .spiel .sieg{font-weight:600}
+  .spiel.ko{background:#f6f7f9}
+  .spiel.mein{box-shadow:inset 3px 0 0 #E5710B;background:#fff7ed}
+  .spiel .phase{grid-column:2 / -1;font-size:12px;color:#6b7280;margin-top:-4px}
+  .mein-name{color:#B55709}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-weight:600;color:#6b7280;font-size:12px;text-align:right;padding:6px 4px;border-bottom:1px solid #e5e7eb}
+  td{padding:8px 4px;border-bottom:1px solid #eef1f6;text-align:right;font-variant-numeric:tabular-nums}
+  th:nth-child(2),td:nth-child(2){text-align:left}
+  tr.mein td{background:#fff7ed}tr.mein td:nth-child(2){font-weight:600;color:#B55709}
+  .erkl{font-size:13px;color:#6b7280;margin:10px 0 0}
+  .podest{list-style:none;padding:0;margin:0;font-size:16px}.podest li{padding:7px 0;border-bottom:1px solid #eef1f6}.podest b{display:inline-block;min-width:34px}
+  .regeln ul{padding-left:20px;margin:0 0 6px}.regeln li{margin:0 0 6px}
+  .fuss{text-align:center;font-size:13px;color:#6b7280;margin:14px 0 0}.fuss a{color:#0028AA}
+  /* Kampfgericht */
+  .kg{border:2px solid #E5710B}
+  .eingabe{display:flex;align-items:center;gap:6px;justify-content:center}
+  .eingabe input{width:58px;font:700 20px Lexend,system-ui,sans-serif;text-align:center;padding:8px 4px;border:1px solid #cbd2dc;border-radius:8px}
+  .eingabe input:focus{outline:2px solid #B55709;outline-offset:1px;border-color:#B55709}
+  .knopf{border:0;border-radius:10px;padding:11px 14px;font:700 15px Lexend,system-ui,sans-serif;background:#B55709;color:#fff;cursor:pointer}
+  .knopf:disabled{opacity:.6;cursor:wait}
+  .kg-spiel{border-bottom:1px solid #eef1f6;padding:12px 0}.kg-spiel:last-child{border-bottom:0}
+  .kg-kopf{font-size:13px;color:#6b7280;margin:0 0 6px}
+  .kg-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-weight:600;font-size:16px}
+  .kg-teams .t1{text-align:right}
+  .kg-zeile{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .link{background:none;border:0;padding:0;font:inherit;color:#0028AA;text-decoration:underline;cursor:pointer;font-size:14px}
+  @media (max-width:420px){.spiel{grid-template-columns:44px 1fr auto 1fr;font-size:14px}.spiel .erg{min-width:54px;font-size:16px}}

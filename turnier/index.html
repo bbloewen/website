@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Turnierplan live (Migration 1030 in loewen-os, Idee 351): Spielplan, Tabellen, Regeln, eigenes Team markieren; mit ?k= trägt das Kampfgericht Ergebnisse ein.
+     Logik in /js/turnier.js, Gestaltung in /css/turnier.css. Daten aus 305 über den Webhook turnier, ohne Namen der Spielenden. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="format-detection" content="telephone=no" />
+<title>Turnierplan — Basketball Löwen Erfurt</title>
+<link rel="icon" href="/assets/logo/loewen-logo-4c.svg" />
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+<link rel="stylesheet" href="/css/colors_and_type.css?v=1785398309" />
+<link rel="stylesheet" href="/css/turnier.css?v=1030" />
+<meta name="theme-color" content="#00122D" />
+<script>window.goatcounter = { path: function () { return location.pathname; } };</script>
+<script data-goatcounter="https://goatcounter-production-5d8c.up.railway.app/count"
+        async src="//goatcounter-production-5d8c.up.railway.app/count.js"></script>
+</head>
+<body>
+<div class="kopf"><a href="/"><img src="/assets/img/mail/loewen-logo-240.png" width="120" alt="Basketball Löwen" /></a>
+  <h1 id="tu-titel">Turnierplan</h1><p id="tu-unter"></p></div>
+<main>
+  <nav class="reiter" role="tablist" aria-label="Turnier" id="tu-reiter" hidden>
+    <button type="button" role="tab" id="r-plan" aria-controls="t-plan" aria-selected="true">Spielplan</button>
+    <button type="button" role="tab" id="r-tab" aria-controls="t-tab" aria-selected="false">Tabellen</button>
+    <button type="button" role="tab" id="r-regeln" aria-controls="t-regeln" aria-selected="false">Regeln</button>
+  </nav>
+  <div id="tu-meldung" aria-live="polite"></div>
+  <section id="t-plan" role="tabpanel" aria-labelledby="r-plan" class="karte"><p class="unter">Einen Moment …</p></section>
+  <section id="t-tab" role="tabpanel" aria-labelledby="r-tab" class="karte" hidden></section>
+  <section id="t-regeln" role="tabpanel" aria-labelledby="r-regeln" class="karte" hidden></section>
+  <p class="fuss" id="tu-fuss"></p>
+</main>
+<script src="/js/turnier.js?v=1030"></script>
+</body>
+</html>
