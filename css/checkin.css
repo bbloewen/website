@@ -24,3 +24,30 @@
   .gemerkt{font-size:14px;color:#15803d;margin:12px 0 0}
   .frei{font-weight:300;color:#6b7280}
   .versteckt{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  /* Sicherheit (Idee 352, Migration 1031): „Heute für dich“ im Check-in, Training /fans/ehrenamt/helfen/sicher/, Unfallformular /fans/ehrenamt/helfen/unfall/ */
+  a.knopf{text-align:center;text-decoration:none}
+  .label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#B55709;margin:18px 0 8px}
+  .klein{font-size:13px;color:#4b5563;margin:0 0 4px}
+  .heute-fuer-dich{border-top:1px solid #eef1f6;margin-top:20px;padding-top:4px}
+  .leitung{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:4px 0 10px;font-size:16px}.leitung b{font-weight:600}
+  .tel{color:#0028AA;font-weight:600;white-space:nowrap}
+  .heute{margin:0 0 6px;font-size:15px}.heute div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eef1f6}.heute dt{font-weight:600}.heute dd{margin:0;text-align:right}
+  .training-fehlt{background:#fff7ed;border:1px solid #f3c99b;border-radius:10px;padding:12px 14px;margin-top:16px;font-size:15px}.training-fehlt p{margin:0 0 8px}
+  .nr{font-size:13px;color:#4b5563;margin:0 0 6px}
+  .fortschritt{height:6px;background:#eef1f6;border-radius:3px;overflow:hidden;margin:0 0 6px}.fortschritt i{display:block;height:100%;background:#E5710B}
+  .regeln{margin:0 0 16px;padding-left:20px;font-size:16px}.regeln li{margin:0 0 10px}
+  .hinweis-box{border-left:4px solid #0028AA;background:#f6f7f9;border-radius:6px;padding:10px 14px;font-size:15px;margin:0 0 16px}
+  .zeile{display:grid;grid-template-columns:1fr 2fr;gap:10px}.zeile .knopf{margin-top:0}
+  .schritte{list-style:none;counter-reset:s;padding:0;margin:0 0 18px}.schritte li{counter-increment:s;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:15px}
+  .schritte li span:first-child::before{content:counter(s) ". ";font-weight:600;color:#B55709}.dauer{color:#6b7280;white-space:nowrap}
+  .frage{font-weight:800;font-size:21px;line-height:1.25;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 14px;border-radius:12px;font:400 15px/1.4 Lexend,system-ui,sans-serif;color:#00122D;cursor:pointer;background:#fff;border:1.5px solid #C2C8D5}
+  .opt b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:13px;background:#ECEEF2}
+  .opt.gut{background:#E6F4EC;border-color:#168A52}.opt.gut b{background:#168A52;color:#fff}.opt.schlecht{background:#FBEAEA;border-color:#C62828}.opt.schlecht b{background:#C62828;color:#fff}
+  .opt:disabled{cursor:default}
+  .bestaetigt{border:1.5px solid #168A52;background:#E6F4EC;border-radius:12px;padding:12px 14px;font-size:15px;margin:6px 0 4px}.bestaetigt .label{margin-top:0;color:#168A52}
+  fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;font-size:17px;margin:0 0 10px;padding:0}legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#00122D;color:#fff;font-size:13px;margin-right:6px}
+  .feld select,.feld textarea{width:100%;font:400 17px Lexend,system-ui,sans-serif;padding:12px;border:1px solid #cbd2dc;border-radius:8px;background:#fff}
+  .feld select:focus,.feld textarea:focus{outline:2px solid #B55709;outline-offset:1px;border-color:#B55709}
+  .zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pflicht{color:#B55709}
