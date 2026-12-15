@@ -39,7 +39,7 @@ window.goatcounter = { path: function (p) {
 <meta name="robots" content="noindex, nofollow, noai, noimageai" />
 <!-- SEO:auto END -->
 <style>
-#an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
+#an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], #an-turnier-zeile[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
 .an-infozeile { display: flex; gap: 6px; align-items: baseline; }
   #an-gastgeber { margin-bottom: 18px; }
   .an-begl { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 4px; margin: 0 0 12px; }
@@ -272,6 +272,11 @@ window.goatcounter = { path: function (p) {
           <i data-lucide="map-pin" class="icon-24"></i>
           <div class="cc-match-text"><strong id="an-ort"></strong><span id="an-offen"></span></div>
           <a class="cc-match-link" id="an-route" href="#" target="_blank" rel="noopener" title="Route in Google Maps öffnen" aria-label="Route in Google Maps öffnen"><i data-lucide="navigation" class="icon-18"></i></a>
+        </div>
+        <!-- Turnierplan live (Migration 1030 in loewen-os): nur, wenn 305 den Plan veröffentlicht hat (einladung-info liefert turnier) -->
+        <div class="cc-match-row" id="an-turnier-zeile" hidden>
+          <i data-lucide="trophy" class="icon-24"></i>
+          <div class="cc-match-text"><strong><a id="an-turnier" href="#">Turnierplan live</a></strong><span>Spielplan, Tabellen und Regeln</span></div>
         </div>
       </div>
 
@@ -521,6 +526,7 @@ window.goatcounter = { path: function (p) {
       $('an-route').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.ort);
     }
     $('an-offen').textContent = d.offen_fuer || '';
+    if (/^https:\/\/basketball-loewen\.com\/turnier\/\?v=[0-9]+$/.test(d.turnier || '')) { $('an-turnier').href = d.turnier; $('an-turnier-zeile').hidden = false; }
     $('an-ueberblick').hidden = false;
     landingpage(d);
     if (!d.offen) { zu('Der Anmeldeschluss war ' + tag(d.schluss) + '. Wenn du noch dabei sein möchtest, melde dich über unsere Kontaktseite.'); return; }
