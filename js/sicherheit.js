@@ -6,7 +6,7 @@
 (function () {
   var API = 'https://ticketing.basketball-loewen.com/webhook/helfen-sicherheit';
   var SPEICHER = 'loewen_helfer_checkin';
-  var SAMMELPLATZ = '';   // liefert Marko nach; leer: „nennt dir die Spieltagsleitung“
+  var SAMMELPLATZ = 'vor der Halle am Haupteingang';   // Marko 15.12.2026
   var ich0 = document.currentScript, SEITE = ich0 && ich0.getAttribute('data-seite') === 'unfall' ? 'unfall' : 'training';
   var q = new URLSearchParams(location.search);
   var K = (q.get('k') || '').replace(/[^0-9a-f]/g, ''), H = (q.get('h') || '').replace(/[^0-9a-f]/g, ''), V = (q.get('v') || '').replace(/[^0-9]/g, '');
@@ -22,7 +22,6 @@
   function oben() { try { window.scrollTo(0, 0); } catch (x) {} }
   function saisonLang(s) { var m = /^(\d{2})\/(\d{2})$/.exec(s || ''); return m ? { name: '20' + m[1] + '/' + m[2], bis: '30.06.20' + m[2] } : { name: s || '', bis: '' }; }
   function liste(l) { return '<ul class="regeln">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
-  var SAMMEL = SAMMELPLATZ ? e(SAMMELPLATZ) : 'nennt dir die Spieltagsleitung';
 
   // ---------- Training ----------
   var SCHRITTE = [
@@ -55,7 +54,7 @@
       'Bei einer Verletzung Erste Hilfe leisten, so gut du kannst, und Bescheid geben.',
       'Notruf 112: Wo ist es? Was ist passiert? Wie viele Verletzte? Auf Rückfragen warten.',
       'Erste-Hilfe-Koffer und Defibrillator: beim Hallenwart im Untergeschoss.',
-      'Muss die Halle geräumt werden: Gäste ruhig zu den Ausgängen leiten. Den Sammelplatz ' + SAMMEL + '.',
+      'Muss die Halle geräumt werden: Gäste ruhig zu den Ausgängen leiten. Sammelplatz ist ' + e(SAMMELPLATZ) + '.',
       'Jeden Unfall danach melden, auch kleine: mit dem Unfallformular, Link beim Einchecken.'],
       hinweis: 'Im Zweifel immer 112 rufen. Lieber einmal zu viel.' }
   ];
@@ -144,7 +143,7 @@
   }
   function heute() {
     return '<dl class="heute"><div><dt>Spieltagsleitung</dt><dd>beim Einchecken</dd></div><div><dt>Erste Hilfe und Defibrillator</dt><dd>Hallenwart, Untergeschoss</dd></div>' +
-      '<div><dt>Sammelplatz</dt><dd>' + (SAMMELPLATZ ? e(SAMMELPLATZ) : 'sagt dir die Spieltagsleitung') + '</dd></div><div><dt>Notruf</dt><dd><a href="tel:112">112</a></dd></div></dl>';
+      '<div><dt>Sammelplatz</dt><dd>' + e(SAMMELPLATZ) + '</dd></div><div><dt>Notruf</dt><dd><a href="tel:112">112</a></dd></div></dl>';
   }
 
   // ---------- Unfall ----------
