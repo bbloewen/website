@@ -516,6 +516,7 @@ window.goatcounter = { path: function (p) {
   var form = $('cc-form'), fehler = $('cc-error'), knopf = $('cc-submit'), info = null;
   var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   function tag(iso) { if (!iso) return ''; var t = String(iso).slice(0, 10).split('-'); var d = new Date(Date.UTC(+t[0], +t[1] - 1, +t[2])); return TAGE[d.getUTCDay()] + ', ' + t[2] + '.' + t[1] + '.' + t[0]; }
+  function zeitraum(d) { return tag(d.datum) + (d.datum_bis && d.datum_bis > d.datum ? ' bis ' + tag(d.datum_bis) : ''); }
   function zeige(id) { ['cc-state-laedt', 'cc-state-zu', 'cc-state-danke'].forEach(function (x) { $(x).hidden = x !== id; }); form.hidden = id !== 'form'; }
   function zu(text) { if (text) $('cc-zu-text').textContent = text; zeige('cc-state-zu'); }
   if (!V) { zu('Dieser Link ist unvollständig.'); return; }
@@ -526,8 +527,10 @@ window.goatcounter = { path: function (p) {
     $('an-titel').textContent = d.titel;
     $('an-text').textContent = d.text || '';
     if (/^https:\/\//.test(d.bild || '')) $('an-hero').style.setProperty('--hero-photo-url', 'url("' + d.bild.replace(/["\\\\]/g, '') + '")');
-    $('an-datum').textContent = tag(d.datum) + (d.beginn ? ' · ' + d.beginn + ' Uhr' : '');
-    $('an-zeit').textContent = d.beginn && d.ende ? 'bis etwa ' + d.ende + ' Uhr' : '';
+    /* Mehrere Tage (Migration 1052): Beginn am ersten, Ende am letzten Tag; die Zeiten dazwischen stehen in den Bloecken */
+    var mehr = d.datum_bis && d.datum_bis > d.datum;
+    $('an-datum').textContent = zeitraum(d) + (d.beginn && !mehr ? ' · ' + d.beginn + ' Uhr' : '');
+    $('an-zeit').textContent = !d.beginn ? '' : mehr ? 'Beginn am ersten Tag ' + d.beginn + ' Uhr' + (d.ende ? ', Ende am letzten Tag etwa ' + d.ende + ' Uhr' : '') : d.ende ? 'bis etwa ' + d.ende + ' Uhr' : '';
     if (d.ort) {
       $('an-ort').textContent = d.ort; $('an-ort-zeile').hidden = false;
       $('an-route').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.ort);
@@ -557,7 +560,7 @@ window.goatcounter = { path: function (p) {
   var LP = {}, BEGL_MAX = 0;
   function el(tag, attrs, text) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
   function ersetze(t, d) {
-    var w = { datum: tag(d.datum), beginn: d.beginn || '', ende: d.ende || '', ort: d.ort || '', schluss: tag(d.schluss), begleitung_max: String(BEGL_MAX) };
+    var w = { datum: zeitraum(d), beginn: d.beginn || '', ende: d.ende || '', ort: d.ort || '', schluss: tag(d.schluss), begleitung_max: String(BEGL_MAX) };
     return String(t || '').replace(/\{(datum|beginn|ende|ort|schluss|begleitung_max)\}/g, function (m, k) { return w[k]; });
   }
   function landingpage(d) {

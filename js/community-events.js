@@ -40,7 +40,11 @@ function initCommunityEvents(containerId, jsonPath) {
     var startTime = p.hour + ':' + p.minute;
     var endTime = '';
     if (ev.end) {
-      var pe = berlinParts(new Date(ev.end));
+      var ende = new Date(ev.end), pe = berlinParts(ende);
+      /* Mehrere Tage: "Sa, 19.12.26, 12:30 Uhr bis So, 20.12.26, 18:00 Uhr" */
+      if (pe.day + pe.month + pe.year !== p.day + p.month + p.year) {
+        return dateText + ', ' + startTime + ' Uhr bis ' + new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(ende) + ', ' + pe.day + '.' + pe.month + '.' + pe.year.slice(2) + ', ' + pe.hour + ':' + pe.minute + ' Uhr';
+      }
       endTime = '–' + pe.hour + ':' + pe.minute;
     }
     return dateText + ', ' + startTime + endTime + ' Uhr';
