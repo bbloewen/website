@@ -45,6 +45,7 @@ CATEGORY_ICON = {
     "Auswärtsspieltag": ("bus", "tint-orange"),
     "Fan-Event": ("bus", "tint-orange"),
     "Netzwerk": ("handshake", "tint-blue"),
+    "Fortbildung": ("graduation-cap", "tint-violet"),
 }
 FALLBACK_DESCRIPTION = "Die Basketball Löwen Erfurt sind mit dabei — Details folgen in Kürze."
 

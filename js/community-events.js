@@ -17,7 +17,8 @@ function initCommunityEvents(containerId, jsonPath) {
     'Vereinsfest': { icon: 'party-popper', tint: 'tint-violet' },
     'Auswärtsspieltag': { icon: 'bus', tint: 'tint-orange' },
     'Fan-Event': { icon: 'bus', tint: 'tint-orange' },
-    'Netzwerk': { icon: 'handshake', tint: 'tint-blue' }
+    'Netzwerk': { icon: 'handshake', tint: 'tint-blue' },
+    'Fortbildung': { icon: 'graduation-cap', tint: 'tint-violet' }
   };
   var FALLBACK_DESCRIPTION = 'Die Basketball Löwen Erfurt sind mit dabei — Details folgen in Kürze.';
 
