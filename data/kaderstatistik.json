@@ -1,0 +1,20 @@
+{
+  "hinweis": "Erzeugt von tools/build-kaderstatistik.py --abrufen, nicht von Hand ändern.",
+  "stand": "2026-12-16",
+  "staffel": "ProB Süd",
+  "teams": 15,
+  "wir": {
+    "spieler": 16,
+    "alter": 21.312,
+    "groesse": 1.95,
+    "gewicht": 91.75,
+    "u22": 9
+  },
+  "liga": {
+    "spieler": 15.267,
+    "alter": 21.91,
+    "groesse": 1.963,
+    "gewicht": 91.431,
+    "u22": 8.933
+  }
+}
