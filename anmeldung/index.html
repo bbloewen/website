@@ -42,6 +42,11 @@ window.goatcounter = { path: function (p) {
 #an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], #an-turnier-zeile[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
 .an-infozeile { display: flex; gap: 6px; align-items: baseline; }
   #an-gastgeber { margin-bottom: 18px; }
+  .an-mehrfach { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+  .an-mehrfach legend { padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: var(--weight-semibold); color: var(--text-primary); }
+  .an-mehrfach .field-checkbox { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .an-mehrfach .field-checkbox input { flex: none; margin-top: 4px; }
+  .an-mehrfach .field-checkbox label { font-size: 15px; line-height: 1.45; }
   .an-begl { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 4px; margin: 0 0 12px; }
   .an-begl legend { padding: 0 6px; font-weight: 600; }
   .an-begl-weg { font-size: 13px; }
@@ -573,6 +578,16 @@ window.goatcounter = { path: function (p) {
     $('an-faq-bereich').hidden = !faq.length;
     $('an-firma-feld').hidden = !LP.firma;
     (LP.felder || []).forEach(function (f) {
+      // Mehrfachauswahl (Migration 1050, z. B. Blöcke einer Fortbildung): Haken je Möglichkeit, gesendet wird eine Möglichkeit je Zeile
+      if (f.typ === 'mehrfach') {
+        var fs = el('fieldset', { 'class': 'an-mehrfach', 'data-mehrfach': f.id, 'data-label': f.label }); if (f.pflicht) fs.setAttribute('data-pflicht', '');
+        fs.appendChild(el('legend', {}, f.label + (f.pflicht ? ' *' : '')));
+        (f.optionen || []).forEach(function (o, n) {
+          var z = el('div', { 'class': 'field-checkbox' }), oid = 'an-f-' + f.id + '-' + n;
+          z.appendChild(el('input', { type: 'checkbox', id: oid, value: o })); z.appendChild(el('label', { 'for': oid }, o)); fs.appendChild(z);
+        });
+        $('an-felder').appendChild(fs); return;
+      }
       var id = 'an-f-' + f.id, box = el('div', { 'class': 'field' }), lab = el('label', { 'for': id }, f.label + (f.pflicht ? ' *' : '')), eing;
       if (f.typ === 'auswahl' || f.typ === 'janein') {
         eing = el('select', { id: id, 'data-feld': f.id });
@@ -612,10 +627,15 @@ window.goatcounter = { path: function (p) {
   form.addEventListener('submit', function (e) {
     e.preventDefault(); fehler.textContent = '';
     if (!form.checkValidity()) { fehler.textContent = 'Bitte fülle alle Pflichtfelder aus und bestätige die Datenschutzerklärung.'; return; }
+    var fehlt = Array.prototype.filter.call(form.querySelectorAll('[data-mehrfach][data-pflicht]'), function (x) { return !x.querySelector('input:checked'); })[0];
+    if (fehlt) { fehler.textContent = 'Bitte wähle bei „' + fehlt.getAttribute('data-label') + '“ mindestens eine Möglichkeit.'; return; }
     if ($('cc-website').value) return;
     var daten = {}; new FormData(form).forEach(function (v, k) { daten[k] = typeof v === 'string' ? v.trim() : v; });
     daten.veranstaltung_id = V; daten.h = ''; daten.antwort = 'kommt';
     daten.felder = {}; Array.prototype.forEach.call(form.querySelectorAll('[data-feld]'), function (x) { daten.felder[x.getAttribute('data-feld')] = x.value.trim(); });
+    Array.prototype.forEach.call(form.querySelectorAll('[data-mehrfach]'), function (x) {
+      daten.felder[x.getAttribute('data-mehrfach')] = Array.prototype.map.call(x.querySelectorAll('input:checked'), function (c) { return c.value; }).join('\n');
+    });
     daten.begleitpersonen = Array.prototype.map.call(form.querySelectorAll('[data-begl]'), function (z) {
       var w = function (k) { return z.querySelector('[data-k="' + k + '"]').value.trim(); };
       return { vorname: w('vorname'), nachname: w('nachname'), email: w('email') };
