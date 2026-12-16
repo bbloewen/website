@@ -15,6 +15,18 @@
   function datum(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : ''; }
   // Zahl der Spenderinnen und Spender (n8n zählt jede Person einmal); anzahlSpenden aus dem Briefing gilt als Rückfall
   function anzahl(stand) { return Number(stand.anzahlSpender != null ? stand.anzahlSpender : stand.anzahlSpenden || 0); }
+  /* Einstieg mit Abschnitt (#wunschliste, z. B. QR-Code auf den Gerüstplanen): Parkettwand und Spendenstand
+     kommen erst danach und schieben die Seite nach unten. Deshalb am Abschnitt bleiben, bis jemand selbst scrollt. */
+  (function () {
+    var ziel = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!ziel || !window.ResizeObserver) return;
+    var hin = function () { ziel.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    var beob = new ResizeObserver(hin), ende = function () { beob.disconnect(); };
+    beob.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, ende, { once: true, passive: true }); });
+    setTimeout(ende, 8000);
+  })();
+
   function laden(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function icons() { if (window.lucide && window.lucide.createIcons) window.lucide.createIcons(); }
 
