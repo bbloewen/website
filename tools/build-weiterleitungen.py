@@ -47,7 +47,7 @@ BASE = "https://basketball-loewen.com"
 
 
 def ziel_datei(nach):
-    p = nach.lstrip("/")
+    p = nach.split("?")[0].lstrip("/")
     if p.endswith("/") or not p:
         p += "index.html"
     return REPO / p
@@ -62,6 +62,11 @@ def quell_datei(von):
 
 def seite(nach):
     url = BASE + nach
+    # Ziele mit ?v=… sind Anmeldeseiten (Firmen-Events, 16.12.2026): die Herkunft aus dem alten Link (?ref=…) geht mit.
+    if "?" in nach:
+        weiter = f"location.replace({json.dumps(nach)} + (location.search ? '&' + location.search.slice(1).replace(/(^|&)v=[^&]*/g, '') : ''));"
+    else:
+        weiter = f"location.replace({json.dumps(nach)});"
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -75,7 +80,7 @@ def seite(nach):
 <body>
 <h1>Diese Seite ist umgezogen</h1>
 <p>Du wirst gleich weitergeleitet. Falls nicht: <a href="{html.escape(nach, quote=True)}">hier geht es weiter</a>.</p>
-<script>location.replace({json.dumps(nach)});</script>
+<script>{weiter}</script>
 </body>
 </html>
 """
