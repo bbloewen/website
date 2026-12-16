@@ -45,6 +45,7 @@ CATEGORY_ICON = {
     "Auswärtsspieltag": ("bus", "tint-orange"),
     "Fan-Event": ("bus", "tint-orange"),
     "Netzwerk": ("handshake", "tint-blue"),
+    "Fortbildung": ("graduation-cap", "tint-violet"),
 }
 FALLBACK_DESCRIPTION = "Die Basketball Löwen Erfurt sind mit dabei — Details folgen in Kürze."
 
@@ -71,7 +72,10 @@ def date_label(ev):
         return text
     zeit = f'{start:%H:%M}'
     if ev.get("end"):
-        zeit += f'–{berliner_zeit(ev["end"]):%H:%M}'
+        ende = berliner_zeit(ev["end"])
+        if ende.date() != start.date():
+            return f"{text}, {zeit} Uhr bis {WOCHENTAGE_KURZ[ende.weekday()]}, {ende:%d.%m.%y}, {ende:%H:%M} Uhr"
+        zeit += f'–{ende:%H:%M}'
     return f"{text}, {zeit} Uhr"
 
 
