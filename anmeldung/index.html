@@ -39,9 +39,10 @@ window.goatcounter = { path: function (p) {
 <meta name="robots" content="noindex, nofollow, noai, noimageai" />
 <!-- SEO:auto END -->
 <style>
-#an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], #an-turnier-zeile[hidden], .cc-state[hidden], #cc-stand[hidden] { display: none !important; }
+#an-anzahl-feld[hidden], #an-team-feld[hidden], #an-firma-feld[hidden], #an-begleitung[hidden], #an-gastgeber[hidden], #an-begl-neu[hidden], #an-faq-bereich[hidden], #an-turnier-zeile[hidden], .cc-state[hidden], #cc-stand[hidden], #fe-form [hidden], #fe-form[hidden] { display: none !important; }
 .an-infozeile { display: flex; gap: 6px; align-items: baseline; }
   #an-gastgeber { margin-bottom: 18px; }
+  #an-text { white-space: pre-line; }
   /* Infos links oben neben dem Formular, auch wenn das Formular lang ist (Marko 16.12.2026) */
   @media (min-width: 981px) { #an-hero .cc-hero-grid { align-items: start; align-content: start; grid-template-rows: auto 1fr; } #an-hero .cc-match { align-self: start; } }
   .an-mehrfach { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
@@ -299,6 +300,63 @@ window.goatcounter = { path: function (p) {
           <p class="t-body" id="cc-danke-text">Eine Bestätigung ist unterwegs an <strong id="cc-danke-mail"></strong>.</p>
         </div>
 
+        <!-- Firmen-Event (js/anmeldung-firma.js, Migration 1064): Anmeldung einer Firma mit Heimspiel und Ticketpaketen aus 305 -->
+        <div class="cc-state" id="fe-state-danke" hidden>
+          <div class="tile-icon cc-danke-icon"><i data-lucide="check" class="icon-24"></i></div>
+          <h2 class="t-h4">Vielen Dank, wir haben Ihre Anmeldung.</h2>
+          <p class="t-body"><strong id="fe-danke-spiel"></strong></p>
+          <p class="t-body">Eine Bestätigung ist unterwegs an <strong id="fe-danke-mail"></strong>. <span id="fe-danke-tickets">Ihre Tickets folgen in einer zweiten E-Mail, in der Regel wenige Minuten später.</span></p>
+          <p class="cc-kalender"><i data-lucide="calendar-plus" class="icon-18"></i> Termin speichern: <a id="fe-kal-google" href="#" target="_blank" rel="noopener">Google</a> · <a id="fe-kal-ics" href="#">Outlook / Apple</a></p>
+          <div id="fe-newsletter"></div>
+        </div>
+        <form id="fe-form" novalidate hidden>
+          <div class="cc-form-head"><h2 class="t-h4">Jetzt anmelden</h2><p id="fe-unter"></p></div>
+          <fieldset class="fe-spiele" id="fe-spiele"><legend>Ihr Wunschspiel *</legend></fieldset>
+          <input type="text" name="website" class="cc-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field"><label for="fe-firma">Firma *</label><input type="text" id="fe-firma" name="firma" maxlength="120" autocomplete="organization" required /></div>
+          <div class="cc-row">
+            <div class="field"><label for="fe-ap-vorname">Vorname Ansprechperson *</label><input type="text" id="fe-ap-vorname" name="ap_vorname" autocomplete="given-name" required /></div>
+            <div class="field"><label for="fe-ap-nachname">Nachname Ansprechperson *</label><input type="text" id="fe-ap-nachname" name="ap_nachname" autocomplete="family-name" required /></div>
+          </div>
+          <div class="field"><label for="fe-ap-mail">E-Mail *</label><input type="email" id="fe-ap-mail" name="ap_email" autocomplete="email" required /></div>
+          <div class="field"><label for="fe-ap-tel">Telefon</label><input type="tel" id="fe-ap-tel" name="ap_telefon" autocomplete="tel" /></div>
+          <div id="fe-vip-teil">
+            <div class="field-checkbox cc-wahl"><input type="checkbox" id="fe-will-vip" checked /><label for="fe-will-vip" id="fe-label-vip"></label></div>
+            <div id="fe-vip-block">
+              <div class="field-checkbox cc-same"><input type="checkbox" id="fe-gf-same" name="gf_same" /><label for="fe-gf-same">Die Ansprechperson ist die Geschäftsführung</label></div>
+              <div id="fe-gf-row">
+                <div class="cc-row">
+                  <div class="field"><label for="fe-gf-vorname">Vorname Geschäftsführung *</label><input type="text" id="fe-gf-vorname" name="gf_vorname" /></div>
+                  <div class="field"><label for="fe-gf-nachname">Nachname Geschäftsführung *</label><input type="text" id="fe-gf-nachname" name="gf_nachname" /></div>
+                </div>
+                <div class="field"><label for="fe-gf-mail">E-Mail Geschäftsführung</label><input type="email" id="fe-gf-mail" name="gf_email" /></div>
+              </div>
+            </div>
+          </div>
+          <div id="fe-ma-teil">
+            <div class="field-checkbox cc-wahl"><input type="checkbox" id="fe-will-ma" checked /><label for="fe-will-ma" id="fe-label-ma"></label></div>
+            <div class="cc-row cc-row-ma" id="fe-ma-block">
+              <div class="field">
+                <label for="fe-ma" id="fe-ma-label">Anzahl *</label>
+                <div class="cc-stepper">
+                  <button type="button" class="cc-step" id="fe-minus" aria-label="Eine Person weniger">−</button>
+                  <input type="number" id="fe-ma" name="mitarbeitende" min="1" step="1" value="1" inputmode="numeric" />
+                  <button type="button" class="cc-step" id="fe-plus" aria-label="Eine Person mehr">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="cc-summary" id="fe-summe" aria-live="polite"></p>
+          <p class="cc-form-hint" id="fe-rest" aria-live="polite"></p>
+          <div class="field-checkbox cc-consent">
+            <input type="checkbox" id="fe-datenschutz" name="datenschutz" required />
+            <label for="fe-datenschutz">Ich habe die <a href="/datenschutz.html#einladung-anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a> <span id="fe-datenschutz-text"></span></label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="fe-submit">Verbindlich anmelden</button>
+          <div class="form-status error" id="fe-error" role="alert"></div>
+          <p class="cc-form-hint cc-form-help">Falls etwas schiefgeht oder Sie Fragen haben, schreiben Sie uns an <a href="mailto:tickets@basketball-loewen.com">tickets@basketball-loewen.com</a>.</p>
+        </form>
+
         <form id="cc-form" novalidate hidden>
           <div class="cc-form-head">
             <h2 class="t-h4" id="cc-titel">Jetzt anmelden</h2>
@@ -507,6 +565,7 @@ window.goatcounter = { path: function (p) {
 <script src="/js/nav.js?v=1794410638"></script>
 <script src="/js/include.js?v=1787854261"></script>
 <script src="/js/newsletter-box.js"></script>
+<script src="/js/anmeldung-firma.js"></script>
 <script>
 (function () {
   /* Allgemeine Anmeldeseite (Migration 884): ?v=<Veranstaltung in 305>. Info und Anmeldung über die Einladungsstrecke. */
@@ -517,14 +576,16 @@ window.goatcounter = { path: function (p) {
   var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   function tag(iso) { if (!iso) return ''; var t = String(iso).slice(0, 10).split('-'); var d = new Date(Date.UTC(+t[0], +t[1] - 1, +t[2])); return TAGE[d.getUTCDay()] + ', ' + t[2] + '.' + t[1] + '.' + t[0]; }
   function zeitraum(d) { return tag(d.datum) + (d.datum_bis && d.datum_bis > d.datum ? ' bis ' + tag(d.datum_bis) : ''); }
-  function zeige(id) { ['cc-state-laedt', 'cc-state-zu', 'cc-state-danke'].forEach(function (x) { $(x).hidden = x !== id; }); form.hidden = id !== 'form'; }
+  function zeige(id) { ['cc-state-laedt', 'cc-state-zu', 'cc-state-danke', 'fe-state-danke', 'fe-form'].forEach(function (x) { $(x).hidden = x !== id; }); form.hidden = id !== 'form'; }
   function zu(text) { if (text) $('cc-zu-text').textContent = text; zeige('cc-state-zu'); }
   if (!V) { zu('Dieser Link ist unvollständig.'); return; }
   fetch(API + 'einladung-info?v=' + V).then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.ok) { zu((d && d.meldung) || 'Für diese Veranstaltung gibt es keine Anmeldung.'); return; }
     info = d;
-    document.title = 'Anmeldung: ' + d.titel + ' — Basketball Löwen';
-    $('an-titel').textContent = d.titel;
+    /* Überschrift der Seite, wenn der Name der Veranstaltung intern ist (Migration 1064) */
+    var titel = (d.landingpage || {}).titel || d.titel;
+    document.title = 'Anmeldung: ' + titel + ' — Basketball Löwen';
+    $('an-titel').textContent = titel;
     $('an-text').textContent = d.text || '';
     if (/^https:\/\//.test(d.bild || '')) $('an-hero').style.setProperty('--hero-photo-url', 'url("' + d.bild.replace(/["\\\\]/g, '') + '")');
     /* Mehrere Tage (Migration 1052): Beginn am ersten, Ende am letzten Tag; die Zeiten dazwischen stehen in den Bloecken */
@@ -539,6 +600,7 @@ window.goatcounter = { path: function (p) {
     if (/^https:\/\/basketball-loewen\.com\/turnier\/\?v=[0-9]+$/.test(d.turnier || '')) { $('an-turnier').href = d.turnier; $('an-turnier-zeile').hidden = false; }
     $('an-ueberblick').hidden = false;
     landingpage(d);
+    if (d.anmeldung === 'firma' && d.firmen) { AnmeldungFirma.start(d, { zeige: zeige }); return; }
     if (!d.offen) { zu('Der Anmeldeschluss war ' + tag(d.schluss) + '. Wenn du noch dabei sein möchtest, melde dich über unsere Kontaktseite.'); return; }
     var team = d.anmeldung === 'team';
     $('an-team-feld').hidden = !team; $('cc-team').required = team;
