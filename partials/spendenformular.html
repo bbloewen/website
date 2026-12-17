@@ -2,7 +2,10 @@
      Ablauf: Betrag, Zweck, Zahlweg, Spendenbescheinigung ja/nein und Angaben VOR dem Absprung zu PayPal;
      die Angaben gehen mit einer Spendennummer (SPENDE-…) an 305, danach PayPal oder direkt die Dankesseite mit Bankdaten.
      Eingebaut von tools/build-partials.py, Logik in js/spenden-formular.js. Seitenwerte am umgebenden Element:
-     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet). -->
+     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet).
+     GESPERRT seit 17.12.2026 (Marko): die Hülle <fieldset class="sf-sperre" disabled> sperrt alle Felder und den Knopf.
+     Wieder öffnen: "disabled" an der Hülle und den Satz .sf-pause entfernen, partials/spendenpause.html und seine Platzhalter auf beiden Seiten
+     löschen, tools/build-partials.py laufen lassen. -->
 <style>
   .spenden-formular .sf-wahl { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 400; margin-bottom: 8px; cursor: pointer; }
   .spenden-formular .sf-wahl input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
@@ -14,8 +17,15 @@
   .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
   .spenden-formular .sf-parkett { margin: 10px 0 0; font-size: 14px; font-weight: var(--weight-semibold); color: #8A5A12; }
   .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
+  .spenden-formular .sf-pause { margin: 0 0 18px; font-size: 15px; font-weight: var(--weight-semibold); }
+  .spenden-formular .sf-sperre { margin: 0; min-width: 0; }
+  .spenden-formular .sf-sperre:disabled :is(input, select, label, .filter-chip) { cursor: not-allowed; }
+  .spenden-formular .sf-sperre:disabled :is(input, select, .filter-chip, .sf-zahlweg label) { opacity: .6; }
+  .spenden-formular .sf-sperre:disabled .sf-zahlweg input { opacity: 1; }
 </style>
 <form class="form-panel spenden-formular" id="spenden-formular" novalidate>
+  <p class="sf-pause">Derzeit nehmen wir keine Spenden entgegen. Den Grund liest du <a href="#main">oben auf der Seite</a>.</p>
+  <fieldset class="sf-sperre" disabled>
   <fieldset>
     <legend>Betrag</legend>
     <div class="filter-row" id="sf-betraege" role="group" aria-label="Betrag auswählen">
@@ -111,4 +121,5 @@
   <p class="sf-klein">Wir nutzen deine Angaben nur für deine Spende, die Spendenbescheinigung und unseren Dank. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
   <button type="submit" class="btn btn-primary btn-block btn-lg" id="sf-absenden">Weiter zu PayPal</button>
   <div class="form-status" id="sf-status" role="status"></div>
+  </fieldset>
 </form>
