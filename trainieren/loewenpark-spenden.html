@@ -253,6 +253,17 @@
 </nav>
 <!--/PARTIAL:header--></div>
 <main id="main" class="ls-seite">
+  <div id="site-spendenpause-placeholder"><!--PARTIAL:spendenpause-->
+<!-- Hinweis oben auf beiden Spendenseiten, solange keine Spenden angenommen werden (Marko 17.12.2026), gehört zur Sperre in
+     partials/spendenformular.html. Eingebaut von tools/build-partials.py. -->
+<style>
+  .spendenpause { background: #FFF4E8; border-bottom: 4px solid var(--color-brand-orange); padding: 28px 0; }
+  .spendenpause p { margin: 0; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; font-weight: var(--weight-semibold); color: var(--text-primary); }
+</style>
+<section class="spendenpause" aria-label="Wichtiger Hinweis zu Spenden">
+  <div class="container"><p>Seit dem 10.12.2026 sind wir im Austausch und in Klärung mit dem Finanzamt Erfurt in Fragen rund um die Gemeinnützigkeit und können derzeit bis voraussichtlich Anfang 2027 keine Spenden mehr entgegennehmen.</p></div>
+</section>
+<!--/PARTIAL:spendenpause--></div>
   <section class="hero-photo hero-loewenpark hero-half">
     <div class="container">
       <div class="hero-lg-grid">
@@ -308,7 +319,10 @@
      Ablauf: Betrag, Zweck, Zahlweg, Spendenbescheinigung ja/nein und Angaben VOR dem Absprung zu PayPal;
      die Angaben gehen mit einer Spendennummer (SPENDE-…) an 305, danach PayPal oder direkt die Dankesseite mit Bankdaten.
      Eingebaut von tools/build-partials.py, Logik in js/spenden-formular.js. Seitenwerte am umgebenden Element:
-     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet). -->
+     data-spenden-quelle="spenden|loewenpark", data-spenden-zweck="loewenpark" (fester Zweck, Auswahl ausgeblendet).
+     GESPERRT seit 17.12.2026 (Marko): die Hülle <fieldset class="sf-sperre" disabled> sperrt alle Felder und den Knopf.
+     Wieder öffnen: "disabled" an der Hülle und den Satz .sf-pause entfernen, partials/spendenpause.html und seine Platzhalter auf beiden Seiten
+     löschen, tools/build-partials.py laufen lassen. -->
 <style>
   .spenden-formular .sf-wahl { display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 400; margin-bottom: 8px; cursor: pointer; }
   .spenden-formular .sf-wahl input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
@@ -320,8 +334,15 @@
   .spenden-formular .sf-zahlweg input { width: auto; margin: 0; accent-color: var(--color-brand-orange); }
   .spenden-formular .sf-parkett { margin: 10px 0 0; font-size: 14px; font-weight: var(--weight-semibold); color: #8A5A12; }
   .spenden-formular .sf-klein { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; }
+  .spenden-formular .sf-pause { margin: 0 0 18px; font-size: 15px; font-weight: var(--weight-semibold); }
+  .spenden-formular .sf-sperre { margin: 0; min-width: 0; }
+  .spenden-formular .sf-sperre:disabled :is(input, select, label, .filter-chip) { cursor: not-allowed; }
+  .spenden-formular .sf-sperre:disabled :is(input, select, .filter-chip, .sf-zahlweg label) { opacity: .6; }
+  .spenden-formular .sf-sperre:disabled .sf-zahlweg input { opacity: 1; }
 </style>
 <form class="form-panel spenden-formular" id="spenden-formular" novalidate>
+  <p class="sf-pause">Derzeit nehmen wir keine Spenden entgegen. Den Grund liest du <a href="#main">oben auf der Seite</a>.</p>
+  <fieldset class="sf-sperre" disabled>
   <fieldset>
     <legend>Betrag</legend>
     <div class="filter-row" id="sf-betraege" role="group" aria-label="Betrag auswählen">
@@ -417,6 +438,7 @@
   <p class="sf-klein">Wir nutzen deine Angaben nur für deine Spende, die Spendenbescheinigung und unseren Dank. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
   <button type="submit" class="btn btn-primary btn-block btn-lg" id="sf-absenden">Weiter zu PayPal</button>
   <div class="form-status" id="sf-status" role="status"></div>
+  </fieldset>
 </form>
 <!--/PARTIAL:spendenformular--></div>
       </div>
@@ -554,7 +576,9 @@
       <div class="footer-bottom-col footer-bottom-account">
         <div class="footer-donate-lines">
           <span>Basketball Löwen e.V.</span>
-          <span>DE68 8205 1000 0163 1313 76</span>
+          <!-- IBAN weichgezeichnet, solange keine Spenden angenommen werden (Marko 17.12.2026). Platzhalter statt der echten Nummer,
+               damit sie auch nicht im Quelltext steht; zurück: git log partials/footer.html -->
+          <span aria-hidden="true" style="filter:blur(5px);user-select:none;-webkit-user-select:none">DE00 0000 0000 0000 0000 00</span>
           <span>(HELADEF1WEM)</span>
         </div>
       </div>
