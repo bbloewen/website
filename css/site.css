@@ -2032,6 +2032,7 @@ a.impact-stat:hover { border-color: var(--color-brand-orange); box-shadow: var(-
 .hero-photo.hero-u19 { --hero-photo-url: url('/assets/img/team-nbbl-hero.webp'); background-position: center 55%; }
 
 /* Hero-Varianten für einzelne News-Artikel mit echtem Pressefoto */
+.hero-photo.hero-news-305-294919-20261219080138 { --hero-photo-url: url('/assets/img/news/305-294919-20261219080138.webp'); background-position: center center; }
 .hero-photo.hero-news-305-262239-20261218162229 { --hero-photo-url: url('/assets/img/news/305-262239-20261218162229.webp'); background-position: center center; }
 .hero-photo.hero-news-305-256868-20261214002526 { --hero-photo-url: url('/assets/img/news/305-256868-20261214002526.webp'); background-position: center center; }
 .hero-photo.hero-news-305-254268-20261213095110 { --hero-photo-url: url('/assets/img/news/305-254268-20261213095110.webp'); background-position: center center; }
