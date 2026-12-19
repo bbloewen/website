@@ -1,8 +1,8 @@
 {
  "hinweis": "Erzeugt von tools/build-spielerstatistik.py aus dem Liga-Liveticker, nicht von Hand ändern.",
  "saison": "2026/27",
- "stand": "2026-12-13",
- "spiele_gesamt": 13,
+ "stand": "2026-12-18",
+ "spiele_gesamt": 14,
  "spieler": {
   "anthony-watkins": [
    {
@@ -316,6 +316,30 @@
     "za": 6,
     "dm": 1,
     "da": 7
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 1658,
+    "pkt": 19,
+    "reb": 3,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0,
+    "to": 1,
+    "fouls": 1,
+    "ftm": 3,
+    "fta": 4,
+    "zm": 2,
+    "za": 6,
+    "dm": 4,
+    "da": 8
    }
   ],
   "tim-classen": [
@@ -582,6 +606,30 @@
     "za": 3,
     "dm": 3,
     "da": 6
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 840,
+    "pkt": 3,
+    "reb": 1,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0,
+    "to": 1,
+    "fouls": 2,
+    "ftm": 1,
+    "fta": 2,
+    "zm": 1,
+    "za": 3,
+    "dm": 0,
+    "da": 1
    }
   ],
   "ilias-amin": [
@@ -896,6 +944,30 @@
     "za": 4,
     "dm": 0,
     "da": 2
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 1610,
+    "pkt": 14,
+    "reb": 4,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0,
+    "to": 0,
+    "fouls": 2,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 7,
+    "za": 10,
+    "dm": 0,
+    "da": 2
    }
   ],
   "leonar-fliege": [
@@ -1186,6 +1258,30 @@
     "za": 0,
     "dm": 0,
     "da": 0
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 829,
+    "pkt": 5,
+    "reb": 3,
+    "ast": 0,
+    "stl": 0,
+    "blk": 1,
+    "to": 1,
+    "fouls": 4,
+    "ftm": 1,
+    "fta": 2,
+    "zm": 2,
+    "za": 3,
+    "dm": 0,
+    "da": 0
    }
   ],
   "derek-emelifeonwu": [
@@ -1404,6 +1500,30 @@
     "za": 8,
     "dm": 1,
     "da": 3
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 1631,
+    "pkt": 11,
+    "reb": 1,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0,
+    "to": 2,
+    "fouls": 1,
+    "ftm": 4,
+    "fta": 4,
+    "zm": 2,
+    "za": 7,
+    "dm": 1,
+    "da": 3
    }
   ],
   "friedrich-radefeld": [
@@ -1620,6 +1740,30 @@
     "fta": 4,
     "zm": 2,
     "za": 2,
+    "dm": 0,
+    "da": 0
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 940,
+    "pkt": 2,
+    "reb": 0,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0,
+    "to": 0,
+    "fouls": 3,
+    "ftm": 2,
+    "fta": 2,
+    "zm": 0,
+    "za": 0,
     "dm": 0,
     "da": 0
    }
@@ -1936,6 +2080,30 @@
     "za": 4,
     "dm": 2,
     "da": 7
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 911,
+    "pkt": 0,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "to": 0,
+    "fouls": 1,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 0,
+    "za": 2,
+    "dm": 0,
+    "da": 4
    }
   ],
   "marko-bacak": [
@@ -2248,6 +2416,30 @@
     "fta": 0,
     "zm": 1,
     "za": 3,
+    "dm": 0,
+    "da": 2
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 1589,
+    "pkt": 10,
+    "reb": 4,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "to": 4,
+    "fouls": 2,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 5,
+    "za": 8,
     "dm": 0,
     "da": 2
    }
@@ -2734,6 +2926,30 @@
     "za": 6,
     "dm": 0,
     "da": 2
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 708,
+    "pkt": 6,
+    "reb": 4,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "to": 2,
+    "fouls": 5,
+    "ftm": 0,
+    "fta": 0,
+    "zm": 3,
+    "za": 5,
+    "dm": 0,
+    "da": 0
    }
   ],
   "jacob-hadi": [
@@ -2999,6 +3215,30 @@
     "zm": 0,
     "za": 2,
     "dm": 1,
+    "da": 3
+   },
+   {
+    "datum": "2026-12-18",
+    "gegner": "BBC Coburg",
+    "heim": false,
+    "endstand": [
+     77,
+     80
+    ],
+    "quelle": "https://live.2basketballbundesliga.de/g/2006224",
+    "sek": 1284,
+    "pkt": 7,
+    "reb": 6,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "to": 3,
+    "fouls": 4,
+    "ftm": 1,
+    "fta": 2,
+    "zm": 0,
+    "za": 1,
+    "dm": 2,
     "da": 3
    }
   ],
